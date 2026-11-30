@@ -1,0 +1,154 @@
+name: Solis APK Derleme
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'APK sürüm numarası (ör. 6.0)'
+        required: false
+        default: '6.0'
+      release_note:
+        description: 'Güncelleme notu (version.json)'
+        required: false
+        default: '☀️ Solis 6.0: yepyeni tasarım, özel ikon, canlı otomatik güncelleme ve kritik hata düzeltmeleri.'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: JDK 17 hazırla
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Android SDK araçlarını tespit et
+        id: sdk
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT=$(ls -d "$SDK/build-tools/34."* "$SDK/build-tools/"* 2>/dev/null | sort -V | tail -n 1)
+          PL=$(ls -d "$SDK/platforms/android-34" "$SDK/platforms/android-"* 2>/dev/null | sort -V | tail -n 1)
+          echo "SDK=$SDK"
+          echo "BT=$BT"
+          echo "PL=$PL"
+          test -x "$BT/aapt2"
+          test -x "$BT/d8"
+          test -x "$BT/zipalign"
+          test -x "$BT/apksigner"
+          test -f "$PL/android.jar"
+          echo "bt=$BT" >> "$GITHUB_OUTPUT"
+          echo "jar=$PL/android.jar" >> "$GITHUB_OUTPUT"
+
+      - name: Solis APK'sını derle ve paketle
+        env:
+          BT: ${{ steps.sdk.outputs.bt }}
+          AJAR: ${{ steps.sdk.outputs.jar }}
+          VER_NAME: ${{ inputs.version_name || '6.0' }}
+          RELEASE_NOTE: ${{ inputs.release_note || '☀️ Solis 6.0: yepyeni tasarım, özel ikon, canlı otomatik güncelleme ve kritik hata düzeltmeleri.' }}
+          APK_KEYSTORE_B64: ${{ secrets.APK_KEYSTORE_B64 }}
+          APK_KEYSTORE_PASS: ${{ secrets.APK_KEYSTORE_PASS }}
+          APK_KEY_ALIAS: ${{ secrets.APK_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          rm -rf build_apk
+          mkdir -p build_apk/res_compiled build_apk/gen build_apk/classes build_apk/dex build_apk/assets
+
+          # Güncel index.html'i çevrimdışı yedek olarak APK içine koy
+          cp index.html build_apk/assets/index.html
+
+          # Manifest sürümünü ayarla
+          cp android/AndroidManifest.xml build_apk/AndroidManifest.xml
+          sed -i "s/android:versionName=\"[^\"]*\"/android:versionName=\"${VER_NAME}\"/" build_apk/AndroidManifest.xml
+
+          # Kaynakları derle (ikon + tema)
+          "$BT/aapt2" compile --dir android/res -o build_apk/res_compiled/res.zip
+
+          # Manifest + kaynaklar + assets bağla
+          "$BT/aapt2" link \
+            -I "$AJAR" \
+            --manifest build_apk/AndroidManifest.xml \
+            --java build_apk/gen \
+            -A build_apk/assets \
+            -o build_apk/unsigned.apk \
+            build_apk/res_compiled/res.zip
+
+          # Java kaynaklarını derle
+          javac --release 11 -cp "$AJAR" -d build_apk/classes \
+            $(find build_apk/gen android/src -name '*.java')
+
+          # DEX üret
+          "$BT/d8" --min-api 24 --lib "$AJAR" --output build_apk/dex \
+            $(find build_apk/classes -name '*.class')
+
+          # classes.dex'i APK içine ekle
+          (cd build_apk/dex && zip -q ../unsigned.apk classes.dex)
+
+          # Zipalign
+          "$BT/zipalign" -f -p 4 build_apk/unsigned.apk build_apk/aligned.apk
+
+          # İmza anahtarı: varsa repo secret (APK_KEYSTORE_B64), yoksa Solis anahtarı üret
+          if [ -n "${APK_KEYSTORE_B64}" ]; then
+            echo "${APK_KEYSTORE_B64}" | base64 -d > build_apk/solis.jks
+            KS_PASS="${APK_KEYSTORE_PASS:-solispass}"
+            KEY_ALIAS="${APK_KEY_ALIAS:-solis}"
+          else
+            keytool -genkeypair -noprompt \
+              -keystore build_apk/solis.jks \
+              -storepass solispass \
+              -keypass solispass \
+              -alias solis \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Solis Academy, OU=Mobile, O=Solis, L=Ayvalik, C=TR"
+            KS_PASS="solispass"
+            KEY_ALIAS="solis"
+          fi
+
+          # APK v2/v3 imzala ve doğrula
+          "$BT/apksigner" sign \
+            --ks build_apk/solis.jks \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "pass:$KS_PASS" \
+            --key-pass "pass:$KS_PASS" \
+            --out build_apk/Solis.apk \
+            build_apk/aligned.apk
+
+          "$BT/apksigner" verify --verbose build_apk/Solis.apk
+
+          # Hem ZihinSarayi.apk (mevcut link uyumu) hem Solis.apk olarak kopyala
+          cp build_apk/Solis.apk ZihinSarayi.apk
+          cp build_apk/Solis.apk Solis.apk
+
+          # version.json güncelle
+          python3 -c 'import json, os; data={"v": os.environ.get("VER_NAME","6.0"), "n": os.environ.get("RELEASE_NOTE","Solis 6.0"), "apk": "https://backpacker-dotcom.github.io/zihin-sarayi/Solis.apk"}; open("version.json","w",encoding="utf-8").write(json.dumps(data, ensure_ascii=False))'
+
+      - name: Solis.apk çıktısını kaydet (Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Solis-APK
+          path: |
+            Solis.apk
+            ZihinSarayi.apk
+
+      - name: Güncel APK ve version.json dosyalarını depoya işle
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ZihinSarayi.apk Solis.apk version.json
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+          else
+            git commit -m "APK: Solis ${{ inputs.version_name || '6.0' }} otomatik derleme [skip ci]"
+            git push origin HEAD:main
+          fi

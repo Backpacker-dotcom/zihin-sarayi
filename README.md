@@ -1,7 +1,7 @@
-# Zihin Sarayı · İngilizce
+# Solis · Otel & Dil Akademisi
 
-Ön büro ekibi için İngilizce eğitim uygulaması: A1 dersleri, Zeytin Otel hikâyesi, otel İngilizcesi, hafıza sarayı ve 64 hazır sınav, 8 Otel İngilizcesi dersi, 21 otel bölümü.
-Öğretmen not verir, mesajlaşır, ödev ve kendi sınavını verir. Veriler Firebase Realtime Database'te ekip koduyla tutulur (Turno ile aynı yapı).
+Ön büro ve otelcilik ekibi için İngilizce eğitim uygulaması *(eski adıyla Zihin Sarayı)*: A0–C1 konu anlatımı dersleri, Zeytin Otel hikâyesi, sesli hikâyeler, otel İngilizcesi, kelime kartları, hafıza sarayı, bulmacalar, takım düelloları ve 64+ hazır sınav.
+Öğretmen not verir, mesajlaşır, ödev ve kendi sınavını/yarışmasını oluşturur. Veriler Firebase Realtime Database'te ekip koduyla tutulur.
 
 - Uygulama: https://backpacker-dotcom.github.io/zihin-sarayi/
 - `index.html` uygulamanın kendisidir; bu dosya güncellenince herkes bir sonraki açılışta yeni sürümü görür.
@@ -62,3 +62,14 @@ Yöneticinin (owner) kendi sınav sonuçları, ilerlemesi, günün yarışması 
 - Yönetici: tüm verilerin yedeği ve eski günlük verilerin temizliği (Panel › Kullanıcılar).
 
 > `database.rules.json` güncellendi; Firebase'e yeniden yapıştırıp Publish edin.
+
+## 6.0 · Solis yenilemesi ve hata ayıklama
+
+- **Yeni marka & tasarım:** Özel SOLIS SVG amblemi, tek çizgi kalınlığında vektör ikon seti, dairesel XP halkalı Bento ana ekran, gradyan alan dolgulu SVG grafikler ve 4 kademeli çalışma ısı haritası.
+- **Kritik düzeltmeler:**
+  - Yönetici Bulmaca sekmesindeki takıma özel kilit açma hatası (`pzToggleTeam`) giderildi.
+  - Karne ve İlerleme Raporu artık A2, B1, B2 ve C1 sınavlarını/derslerini de kapsıyor; karne metin kontrastı düzeltildi.
+  - Aktif düello rozeti, masaüstü geniş panel menüsü, `.kh`/`.chips` CSS çakışmaları, `bulmaca` canlı yenileme, sekme değişiminde hikâye sesi durdurma, APK geri tuşu ve şifre yenilemede takım/lig veri aktarımı düzeltildi.
+  - Pasifleştirilen hesapların kendi `u/$uid` ve `st/$uid` dallarına erişimi `database.rules.json` içinde kapatıldı.
+
+> 6.0 ile `database.rules.json` güncellendi; Firebase › Realtime Database › Rules sekmesine yapıştırıp **Publish** edin. (Mevcut Firebase veri yolları ve kullanıcı girişleri aynen korunmuştur.)

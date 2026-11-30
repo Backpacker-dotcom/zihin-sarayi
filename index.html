@@ -9358,7 +9358,7 @@ function exportGb(){const R=gbRows(),q=v=>'"'+String(v==null?'':v).replace(/"/g,
   const rows=R.map(r=>[r.n,r.ls,r.k,r.xp,r.ex,r.exAvg,r.tg,r.hw,r.hd,r.hg,r.kc,r.kl,r.last?new Date(r.last).toLocaleString('tr-TR'):'']);
   const det=[];students().forEach(([id,u])=>resultsOf(id).forEach(r=>{const g=gradeOf(id,r.id);det.push([u.n,r.t,new Date(r.at).toLocaleString('tr-TR'),r.p,g?g.s:'',g?g.n:''])}));
   const csv='﻿'+[head,...rows].map(r=>r.map(q).join(';')).join('\n')+'\n\n'+[['Öğrenci','Sınav','Tarih','Otomatik puan','Öğretmen notu','Öğretmen yorumu'],...det].map(r=>r.map(q).join(';')).join('\n');
-  saveFile('zihin-sarayi-not-defteri-'+new Date().toISOString().slice(0,10)+'.csv','text/csv',csv)}
+  saveFile('solis-not-defteri-'+new Date().toISOString().slice(0,10)+'.csv','text/csv',csv)}
 
 
 /* ================= İLERLEME RAPORU ================= */

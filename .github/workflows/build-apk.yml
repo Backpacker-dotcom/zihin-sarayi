@@ -55,8 +55,8 @@ jobs:
         env:
           BT: ${{ steps.sdk.outputs.bt }}
           AJAR: ${{ steps.sdk.outputs.jar }}
-          VER_NAME: ${{ inputs.version_name || '6.0' }}
-          RELEASE_NOTE: ${{ inputs.release_note || '☀️ Solis 6.0: yepyeni tasarım, özel ikon, canlı otomatik güncelleme ve kritik hata düzeltmeleri.' }}
+          VER_NAME: "${{ github.event.inputs.version_name || '6.0' }}"
+          RELEASE_NOTE: "${{ github.event.inputs.release_note || 'Solis 6.0 — yepyeni tasarım, özel ikon, canlı otomatik güncelleme ve kritik hata düzeltmeleri.' }}"
           APK_KEYSTORE_B64: ${{ secrets.APK_KEYSTORE_B64 }}
           APK_KEYSTORE_PASS: ${{ secrets.APK_KEYSTORE_PASS }}
           APK_KEY_ALIAS: ${{ secrets.APK_KEY_ALIAS }}
@@ -149,6 +149,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Değişiklik yok."
           else
-            git commit -m "APK: Solis ${{ inputs.version_name || '6.0' }} otomatik derleme [skip ci]"
+            git commit -m "APK: Solis ${{ github.event.inputs.version_name || '6.0' }} otomatik derleme [skip ci]"
             git push origin HEAD:main
           fi

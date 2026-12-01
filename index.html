@@ -7639,7 +7639,17 @@ const WMAP={dont:'do not',doesnt:'does not',didnt:'did not',cant:'cannot',isnt:'
   apologise:'apologize',apologised:'apologized',organise:'organize',organised:'organized',realise:'realize',recognise:'recognize',jewellery:'jewelry',cheque:'check',okay:'ok',alright:'all right',wifi:'wifi',email:'email',elevator:'lift',lorry:'truck',flat:'flat'};
 const normS=s=>{s=norm(String(s==null?'':s).replace(/(\d)[.:](\d\d)\b/g,'$1:$2').replace(/(\d):00\b/g,'$1')).replace(/-/g,' ').replace(/\bwi fi\b/g,'wifi').replace(/\be mail\b/g,'email').replace(/(\d)\s?([ap])\s?m\b/g,'$1 $2m').replace(/\bo'?clock\b/g,'');
   CONTR.forEach(([a,b])=>{s=s.split(a).join(b)});return s.split(' ').map(w=>WMAP[w]||w).join(' ').replace(/\s+/g,' ').trim()};
-const same=(a,b)=>{const x=normS(a),y=normS(b);return !!x&&(x===y||ALT[x]===y||x===ALT[y])};
+const same0=(x,y)=>!!x&&(x===y||ALT[x]===y||x===ALT[y]);
+const artS=s=>s.replace(/^(a|an|the|to) (?=\S)/,'');
+function lev1(a,b){if(a===b)return 0;if(Math.abs(a.length-b.length)>1)return 2;let i=0;while(i<a.length&&a[i]===b[i])i++;
+  if(a.length===b.length){if(a.slice(i+1)===b.slice(i+1))return 1;return a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2)?1:2}
+  const L=a.length>b.length?a:b,S2=a.length>b.length?b:a;return L.slice(i+1)===S2.slice(i)?1:2}
+function wTypo(g,c){if(g===c)return true;if(c.length<5||lev1(g,c)>1)return false;
+  const sh=g.length<c.length?g:c,lo=g.length<c.length?c:g;if(lo===sh+'s'||lo===sh+'d'||lo===sh+'e')return false;return true}
+function typoOk(a,b){const x=artS(normS(a)).split(' '),y=artS(normS(b)).split(' ');if(!x[0]||x.length!==y.length)return false;
+  let n=0;for(let i=0;i<x.length;i++){if(x[i]===y[i]||ALT[x[i]]===y[i]||x[i]===ALT[y[i]])continue;if(!wTypo(y[i],x[i]))return false;n++}return n>0&&n<=Math.max(1,Math.floor(x.length/4))}
+const same=(a,b)=>{const x=normS(a),y=normS(b);return same0(x,y)||same0(artS(x),artS(y))||typoOk(a,b)};
+const isTypo=(a,b)=>{const x=normS(a),y=normS(b);return !(same0(x,y)||same0(artS(x),artS(y)))&&typoOk(a,b)};
 
 /* ---------- SRS ---------- */
 const dueList=()=>WORDS.filter(w=>S.c[w.w]&&S.c[w.w].d<=today()).map(w=>w.i);
@@ -7723,7 +7733,7 @@ function vSess(){if(V.sess.kind=='card')return vCard();const s=V.sess,n=s.q.leng
       :`<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="İngilizce yaz…" onkeydown="if(event.key=='Enter')reveal()"><button class="btn" onclick="reveal()">Kontrol et</button>`;
     return top+`<div class="card">${q}${a}</div>`}
   let verdict='';
-  if(md!='recall'){const ok=same(w.w,s.ans);verdict=`<div class="verdict ${ok?'good':'bad'}">${ok?'Doğru':'Senin cevabın: '+esc(s.ans||'—')}</div>`}
+  if(md!='recall'){const ok=same(w.w,s.ans);verdict=`<div class="verdict ${ok?'good':'bad'}">${ok?(isTypo(w.w,s.ans)?'Doğru sayıldı, küçük bir yazım hatası var. Doğrusu: '+esc(w.w):'Doğru'):'Senin cevabın: '+esc(s.ans||'—')}</div>`}
   const b=(q,t,cl)=>`<button class="rate ${cl}" onclick="grade(${q})"><b>${t}</b><span>${fmtI(nextI(c,q))}</span></button>`;
   return top+`<div class="card">${verdict}${full}<div class="rates">${b(0,'Bilemedim','r0')}${b(1,'Zor','r1')}${b(2,'İyi','r2')}${b(3,'Kolay','r3')}</div><p class="note center">Altındaki süre: kelimenin tekrar karşına çıkacağı aralık.</p></div>`}
 function reveal(){const i=document.getElementById('ans');V.sess.ans=i?i.value:null;V.sess.rev=true;render()}
@@ -7935,6 +7945,12 @@ function curTabs(){const t=[['today','sun','Bugün'],['gram','book','Ders'],['si
   if(T.uid){t.push(['sor','msg','Sor']);t.push(isStaff()?['panel','panel','Panel']:['kutu','inbox','Kutu'])}return t}
 function go(t){if(typeof stStop=='function')stStop();V.st=null;V.mv=null;V.pzs=null;V.rqf=null;V.kv=null;V.as=null;V.pr=null;V.gm=null;V.mt=null;V.dk=null;V.pal=0;V.room=null;V.rep=null;V.tab=t;V.sess=null;V.g=null;V.ls=null;V.ot=null;if(V.ex&&(V.ex.done||t!='sinav'))V.ex=null;render();window.scrollTo(0,0)}
 const needGate=()=>(T.cfg&&!T.uid)||(!T.cfg&&!loadJ('zs_solo',0));
+const EN_ID=/^(ans|mvin|cw\d|f-ex-|f-nw-w|f-ds-x|f-hs-|f-ede-|f-add-e|f-a-|f-o-|f-we-x|f-en)/,EN_PH=/İngilizce|cümleyi yaz|İngilizcesini|Cevabını yaz|Dönüştürülmüş|turndown/i;
+function enFix(root){(root||document).querySelectorAll('input:not([type]),input[type=text],input[type=search],textarea').forEach(e=>{
+  if(e.dataset.en)return;const id=e.id||'',ph=e.placeholder||'';if(!(EN_ID.test(id)||EN_PH.test(ph))||/Türkçe/.test(ph))return;
+  e.dataset.en=1;e.setAttribute('autocorrect','off');e.setAttribute('spellcheck','false');e.spellcheck=false;e.setAttribute('autocomplete','off');e.setAttribute('lang','en');e.setAttribute('translate','no');
+  if(!/^cw\d/.test(id))e.setAttribute('autocapitalize','off')})}
+try{new MutationObserver(()=>enFix()).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 function render(){const ae=document.activeElement,aid=ae&&ae.id&&/^f-/.test(ae.id)?ae.id:null;let ss=null,se=null;try{ss=ae.selectionStart;se=ae.selectionEnd}catch(e){}
   let v,nav=true;const gate=needGate();
   if(gate){v=vGate();nav=false}
@@ -7942,7 +7958,7 @@ function render(){const ae=document.activeElement,aid=ae&&ae.id&&/^f-/.test(ae.i
     v=V.as?vAnswerSheet():V.pr?vPrint():V.rep?vReport():V.kv&&T.uid?vKarneView():V.sess?vSess():V.tab=='today'?vToday():V.tab=='palace'?vPalace():V.tab=='gram'?vGram():V.tab=='otel'?vHotel():V.tab=='sinav'?vSinav():V.tab=='yaris'?vYaris():V.tab=='bulmaca'?vBulmaca():V.tab=='kutu'?vKutu():V.tab=='sor'?(T.uid?vSor():vToday()):V.tab=='panel'?vPanel():vRoad();
     if(V.sess||(V.tab=='sinav'&&V.ex&&!V.ex.done)||((V.tab=='yaris'||V.tab=='bulmaca')&&V.gm&&!V.gm.done))nav=false}
   if(v==='')return;const app=document.getElementById('app');app.className=!gate&&(V.tab=='panel'||V.pr)?'wide':'';
-  app.innerHTML=`<main>${v}</main>`+(nav?`<nav><div class="nav-brand">${solisLogo(28)}<span>SOLIS</span></div>${curTabs().map(t=>`<button class="${V.tab==t[0]?'on':''}" onclick="go('${t[0]}')"><i>${ico(t[1])}</i>${t[2]}${t[0]=='kutu'||t[0]=='panel'||t[0]=='sor'||t[0]=='yaris'||t[0]=='bulmaca'||t[0]=='sinav'?`<em class="bdg" id="bdg-${t[0]}" style="display:none"></em>`:''}</button>`).join('')}</nav>`:'');
+  app.innerHTML=`<main>${v}</main>`+(nav?`<nav><div class="nav-brand">${solisLogo(28)}<span>SOLIS</span></div>${curTabs().map(t=>`<button class="${V.tab==t[0]?'on':''}" onclick="go('${t[0]}')"><i>${ico(t[1])}</i>${t[2]}${t[0]=='kutu'||t[0]=='panel'||t[0]=='sor'||t[0]=='yaris'||t[0]=='bulmaca'||t[0]=='sinav'?`<em class="bdg" id="bdg-${t[0]}" style="display:none"></em>`:''}</button>`).join('')}</nav>`:'');enFix(app);
   if(aid){const e=document.getElementById(aid);if(e){e.focus();try{if(ss!=null)e.setSelectionRange(ss,se)}catch(x){}}}else{const a=document.getElementById('ans');if(a)a.focus()}
   badges()}
 function goBack(){if(V.as){V.as=null;render();return true}if(V.pr){V.pr=null;render();return true}if(V.rep){V.rep=null;render();return true}if(V.kv){V.kv=null;render();return true}if(V.st){if(typeof stStop=='function')stStop();V.st=null;render();return true}if(V.pzs){V.pzs=null;render();return true}if(V.rqf){V.rqf=null;render();return true}if(V.mv){V.mv=null;render();return true}if(V.mt){V.mt=null;render();return true}if(V.room!=null&&V.pal){V.room=null;render();return true}if(V.pal){V.pal=0;render();return true}if(V.dk){V.dk=null;render();return true}if(V.gm){V.gm=null;render();return true}if(V.ex){V.ex=null;render();return true}if(V.sess||V.g||V.ls||V.ot!=null||V.room!=null||(V.pn&&V.pn.sel)){V.sess=null;V.g=null;V.ls=null;V.ot=null;V.room=null;if(V.pn)V.pn.sel=null;render();return true}if(V.tab!='today'){go('today');return true}return false}
@@ -8902,7 +8918,7 @@ function exSubmit(){exDrop();const X=V.ex,items=X.qs.map((q,i)=>{const a=X.ans[i
     if(q.k=='mc'){g=a==null?'':q.o[a];ok=a===q.a;s=q.o[q.a];return {k:q.k,q:q.q,g,ok,s,w:q.w||'',o:q.o,a:q.a,p:a==null?-1:a}}
     else if(q.k=='ord'){const o=X.ord[i];g=a&&o?a.map(j=>o.tok[j]).join(' '):'';ok=g==q.a[0];s=q.a[0]}
     else if(q.k=='open'){g=a||'';ok=null}
-    else{g=a||'';ok=q.a.some(x=>same(x,g));s=q.a[0]}
+    else{g=a||'';const hit=q.a.find(x=>same(x,g));ok=!!hit;s=q.a[0];if(hit&&isTypo(hit,g)){s=hit;return {k:q.k,q:q.q,g,ok,s,w:q.w||'',ty:1}}}
     return {k:q.k,q:q.q,g,ok,s,w:q.w||''}});
   const auto=items.filter(x=>x.ok!==null),c=auto.filter(x=>x.ok).length,open=items.length-auto.length;
   const R={key:X.key,t:X.t,at:Date.now(),c,n:auto.length,p:auto.length?Math.round(100*c/auto.length):null,open,items,hw:X.hw||null};
@@ -8920,7 +8936,7 @@ function vExamRun(){const X=V.ex,n=X.qs.length;
     <div class="card center">${R.p!=null?`<div class="big">%${R.p}</div><h3>${R.c}/${R.n} doğru</h3>`:'<div class="big">✍</div>'}
     ${R.open?`<p>${R.open} yazılı cevabın öğretmenin tarafından değerlendirilecek.</p>`:''}
     <p class="note">${X.sent?'Sonuç öğretmenine gönderildi.':'Sonuç bu cihazda kaydedildi.'}</p></div>
-    <h2>Cevapların</h2>${R.items.map((it,i)=>`<div class="rv ${it.ok===true?'good':it.ok===false?'bad':''}"><small>${i+1}. ${esc(it.q)}</small><b>${it.ok===true?'✓':it.ok===false?'✗':'✍'} ${esc(it.g||'— boş —')}</b>${it.ok===false?`<span>Doğrusu: ${esc(it.s)}</span>`:''}</div>`).join('')}
+    <h2>Cevapların</h2>${R.items.map((it,i)=>`<div class="rv ${it.ok===true?'good':it.ok===false?'bad':''}"><small>${i+1}. ${esc(it.q)}</small><b>${it.ok===true?'✓':it.ok===false?'✗':'✍'} ${esc(it.g||'— boş —')}</b>${it.ok===false?`<span>Doğrusu: ${esc(it.s)}</span>`:it.ty?`<span>Küçük yazım hatası, doğru sayıldı. Doğru yazılışı: ${esc(it.s)}</span>`:''}</div>`).join('')}
     ${X.karne?`<button class="btn kbtn" onclick="openKarne('${T.uid||''}','${X.karne}')">🎓 Karnen çıktı! Hemen gör</button>`:''}<button class="btn ${X.karne?'ghost':''}" onclick="V.ex=null;render()">Sınavlara dön</button>`}
   if(X.confirm){const empty=X.qs.filter((q,i)=>!filled(q,X.ans[i])).length;
     return `<div class="card center"><h3>Sınavı bitir</h3><p>${n-empty}/${n} soruyu cevapladın.${empty?` <b>${empty} soru boş.</b>`:''}</p>
@@ -8929,8 +8945,8 @@ function vExamRun(){const X=V.ex,n=X.qs.length;
   const Q=`<div class="qq">${hlQ(q.q).replace('___','<u class="gapu"></u>')}</div>`;
   if(q.k=='mc')body=Q+q.o.map((o,k)=>`<button class="opt ${a===k?'sel':''}" onclick="exAns(${k});render()">${esc(o)}</button>`).join('');
   else if(q.k=='ord'){const o=exOrd(),used=new Set(X.ans[X.i]);body=Q+`<div class="slots">${X.ans[X.i].map((j,k)=>`<button class="tile" onclick="exUn(${k})">${esc(o.tok[j])}</button>`).join('')||'<span class="ph">Kelimelere sırayla dokun</span>'}</div><div class="pool">${o.pool.map(j=>`<button class="tile" ${used.has(j)?'disabled':''} onclick="exPick(${j})">${esc(o.tok[j])}</button>`).join('')}</div>`}
-  else if(q.k=='open')body=`<div class="qq sm">${esc(q.q)}</div><textarea id="f-ex-${X.i}" rows="9" placeholder="İngilizce yaz…" oninput="exAns(this.value)">${esc(a||'')}</textarea>`;
-  else body=Q+`<input id="f-ex-${X.i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.k=='tr'?'İngilizce cümleyi yaz…':'Cevabını yaz…'}" value="${esc(a||'')}" oninput="exAns(this.value)" onkeydown="if(event.key=='Enter')${X.i<n-1?'exGo(1)':'V.ex.confirm=true;render()'}">`;
+  else if(q.k=='open')body=`<div class="qq sm">${esc(q.q)}</div><textarea autocorrect="off" lang="en" spellcheck="false" id="f-ex-${X.i}" rows="9" placeholder="İngilizce yaz…" oninput="exAns(this.value)">${esc(a||'')}</textarea>`;
+  else body=Q+`<input id="f-ex-${X.i}" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" lang="en" placeholder="${q.k=='tr'?(/\s/.test(String(q.q||'').replace(/\(.*\)\s*$/,'').trim())?'İngilizce cümleyi yaz…':'İngilizcesini yaz…'):'Cevabını yaz…'}" value="${esc(a||'')}" oninput="exAns(this.value)" onkeydown="if(event.key=='Enter')${X.i<n-1?'exGo(1)':'V.ex.confirm=true;render()'}">`;
   const dots=X.qs.map((qq,i)=>`<button class="dot ${i==X.i?'cur':''} ${filled(qq,X.ans[i])?'ok':''}" onclick="V.ex.i=${i};render()">${i+1}</button>`).join('');
   return `<div class="bar"><button class="back" onclick="exQuit(this)">‹ Çık</button><span class="grow">${esc(X.t)}</span><span>${X.i+1}/${n}</span></div>
   <div class="dots">${dots}</div><div class="card"><span class="tag">${lab}</span>${body}</div>

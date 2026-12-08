@@ -1,0 +1,76 @@
+/* ================= EGE GÜNEŞİ · Aşama 7: kalan ekranlar ================= */
+/* emoji yerine gelen tek çizgi ikonlar */
+.ic.eic{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:.4em;flex:none}
+.ic.eic.solo{margin-right:0}
+h1>.ic.eic,h2>.ic.eic,h3>.ic.eic,summary .ic.eic,.card>b>.ic.eic{color:var(--color-primary)}
+.num>.ic{width:22px;height:22px}
+.rbtn{border-color:var(--border-default)}
+.rbtn .num{border-color:transparent;background:var(--color-aegean-soft);color:var(--aegean-ink)}
+/* çok sekmeli şeritler */
+.seg{position:relative;scroll-padding:0 16px}
+/* sınav listesi: ünite kartları */
+.ucard{background:var(--bg-surface);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip);border-radius:var(--radius-lg);padding:14px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.ucard>b{font-size:16px;font-weight:800;margin-bottom:10px}
+.lvs{gap:8px}
+.lvb{background:var(--bg-subtle);border:1.5px solid var(--border-default);border-radius:var(--radius-md);padding:10px 2px 8px;gap:4px;color:var(--ink-primary);transition:transform var(--dur-press) var(--ease-spring)}
+.lvb:active{transform:translateY(2px)}
+.lvb i.lvn{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bg-surface);border:1.5px solid var(--border-lip);font-size:13px;font-weight:800;font-style:normal;color:var(--ink-secondary)}
+.lvb span{font-size:12.5px;font-weight:800}
+.lvb small{font-size:11px;color:var(--ink-muted);font-weight:600}
+.lvb.nx{background:var(--color-primary-soft);border-color:var(--color-primary);border-bottom:3px solid var(--color-primary-lip)}
+.lvb.nx i.lvn{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+.lvb.ok{background:var(--color-olive-soft);border-color:var(--color-olive)}
+.lvb.ok i.lvn{background:var(--color-olive);border-color:var(--color-olive);color:#fff}
+.lvb.ok small{color:var(--color-olive)}
+.ucard .lnk{display:inline-flex;align-items:center;margin-top:10px;font-weight:700}
+.resume{border-color:var(--color-gold);border-bottom-color:var(--color-gold-lip);background:linear-gradient(155deg,var(--bg-surface),var(--color-gold-soft))}
+/* ödev, kullanıcı ve sonuç satırları */
+.hwc{background:var(--bg-surface);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip);border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+.hwc b{font-weight:800}
+.hwc.done{opacity:1;background:var(--bg-subtle);border-bottom-width:1.5px}
+.hwc.done b{color:var(--ink-secondary)}
+.hwc .grow{min-width:55%}
+.ua{max-width:none;flex:1 1 100%;justify-content:flex-start;gap:8px;padding-top:4px}
+.ua .btn{padding:7px 12px;font-size:12.5px}
+.reon{background:var(--color-gold-soft);border-radius:var(--radius-md);padding:8px 10px;margin:6px 0;font-size:13.5px;color:var(--ink-primary)}
+.gr{margin-top:6px;font-size:13.5px}
+.pubbox{border-color:var(--color-gold);border-bottom-color:var(--color-gold-lip);background:linear-gradient(155deg,var(--bg-surface),var(--color-gold-soft))}
+.num.av{background:var(--color-aegean-soft);color:var(--aegean-ink);border-color:transparent;font-weight:800}
+/* mesajlar ve Hocaya Sor */
+.chat{gap:10px;padding:6px 2px;margin-bottom:10px}
+.cm{background:var(--bg-surface);border:1.5px solid var(--border-default);border-radius:6px 18px 18px 18px;padding:10px 14px;font-size:15px;line-height:1.5;color:var(--ink-primary);box-shadow:var(--shadow-sm)}
+.cm.me{background:var(--color-primary-soft);border-color:var(--color-primary);border-radius:18px 6px 18px 18px}
+.cm small{font-size:11.5px;font-weight:700;color:var(--ink-muted);margin-bottom:3px}
+.cm.me small{color:var(--color-primary)}
+.qa{border-left:4px solid var(--color-gold)}
+.qa.ans{border-color:var(--border-default);border-left-color:var(--color-olive)}
+.qa .qh b{font-weight:800}
+.qa .qx{font-size:16px;font-weight:600;color:var(--ink-primary)}
+.qa-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qa-a .btn{margin:0;width:auto}
+.pill{font-weight:700}
+/* giriş ve kurulum */
+.gate .card{box-shadow:var(--shadow-md)}
+.cred{background:var(--bg-subtle);border:1.5px solid var(--border-default);border-radius:var(--radius-md);color:var(--ink-primary)}
+ol.steps li{margin-bottom:8px;line-height:1.5}
+.chk{align-items:flex-start;line-height:1.4}
+.chk input{margin-top:3px;accent-color:var(--color-primary);width:18px;height:18px;flex:none}
+/* ayarlar */
+.setcard>label{display:block;margin-top:14px;font-weight:700;color:var(--ink-secondary)}
+.setcard>label:first-child{margin-top:0}
+.setcard .seg{margin:8px 0 0;padding:0}
+.road-h{margin-top:28px}
+.phase{background:var(--bg-surface);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip);border-radius:var(--radius-lg)}
+/* hikâyeler */
+.stc{border-bottom:3px solid var(--border-lip);transition:transform var(--dur-press) var(--ease-spring)}
+.stc:active{transform:translateY(2px);border-bottom-width:1.5px}
+.stc b{font-weight:800}
+.stm{font-weight:700}
+.stbar{border:1.5px solid var(--border-default);box-shadow:var(--shadow-lg)}
+/* not defteri ve tablolar (ekranda) */
+main table:not(.karne table):not(.rpt table){border-collapse:separate;border-spacing:0}
+/* kâğıt görünümleri: koyu temada da açık kalır */
+[data-theme="dark"] .karne,[data-theme="dark"] .sheet,[data-theme="dark"] .pt2,[data-theme="dark"] .cwc{color-scheme:light}
+@media (prefers-reduced-motion:reduce){.lvb,.stc{transition:none}}
+.hwc>.pill{flex:0 0 auto;margin-left:auto}.hwc .grow{flex:1 1 60%}
+@media (min-width:700px){#app.wide main>.seg{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0}#app.wide main>.seg button{flex:0 0 auto}}

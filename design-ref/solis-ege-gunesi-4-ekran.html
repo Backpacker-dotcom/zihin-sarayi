@@ -1,0 +1,2758 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Solis — Ege Güneşi · Otel, Kelime, Yarış, Bulmaca</title>
+  <style>
+    /* ==========================================================================
+       1. TASARIM SİSTEMİ DEĞİŞKENLERİ (EGE GÜNEŞİ · AÇIK & KOYU TEMA)
+       ========================================================================== */
+    :root {
+      /* Sistem Yazı Tipleri */
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      /* Tipografi Ölçeği */
+      --text-xs: 11.5px;
+      --text-sm: 13px;
+      --text-base: 15px;
+      --text-lg: 18px;
+      --text-xl: 22px;
+      --text-2xl: 26px;
+
+      /* Açık Tema — Ege Güneşi */
+      --bg-canvas: #FBF7F0;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3ECE1;
+      --bg-glass: rgba(251, 247, 240, 0.86);
+      --border-default: #E6DDD0;
+      --border-lip: #D6C9B8;
+
+      --text-primary: #241D18;
+      --text-secondary: #6B5E52;
+      --text-muted: #8C7F72;
+      --text-on-accent: #FFFFFF;
+
+      --terracotta: #C85A32;
+      --terracotta-lip: #9B3F1F;
+      --terracotta-soft: #FBEAE2;
+
+      --olive: #586F42;
+      --olive-lip: #3F522E;
+      --olive-soft: #EBF1E4;
+
+      --gold: #D69524;
+      --gold-lip: #A67013;
+      --gold-soft: #FDF3DC;
+
+      --teal: #2B6F7E;
+      --teal-lip: #1D515D;
+      --teal-soft: #E4F2F5;
+
+      --plum: #7A4B76;
+      --plum-soft: #F4EAF3;
+
+      --coral: #C9423B;
+      --coral-lip: #9A2E28;
+      --coral-soft: #FCE8E6;
+
+      --pamuk-halo: #F4E9D8;
+
+      /* Boşluklar */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      /* Köşe Yarıçapları */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
+
+      /* Gölgeler */
+      --shadow-sm: 0 2px 8px rgba(36, 29, 24, 0.05);
+      --shadow-md: 0 8px 22px rgba(36, 29, 24, 0.08);
+      --shadow-float: 0 14px 34px rgba(36, 29, 24, 0.14);
+
+      /* Hareket */
+      --dur-fast: 150ms;
+      --dur-med: 280ms;
+      --dur-slow: 480ms;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Yerleşim */
+      --proto-h: 48px;
+      --nav-h: 66px;
+      --sidebar-w: 240px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Koyu Tema — Sıcak Ege Gecesi */
+    [data-theme="dark"] {
+      --bg-canvas: #161311;
+      --bg-card: #211C19;
+      --bg-subtle: #2C2521;
+      --bg-glass: rgba(22, 19, 17, 0.86);
+      --border-default: #3A322C;
+      --border-lip: #100D0B;
+
+      --text-primary: #F6EFE6;
+      --text-secondary: #B4A698;
+      --text-muted: #8C7E71;
+      --text-on-accent: #FFFFFF;
+
+      --terracotta: #E07249;
+      --terracotta-lip: #A64825;
+      --terracotta-soft: rgba(224, 114, 73, 0.18);
+
+      --olive: #83A166;
+      --olive-lip: #556D3F;
+      --olive-soft: rgba(131, 161, 102, 0.18);
+
+      --gold: #EBB346;
+      --gold-lip: #A8791B;
+      --gold-soft: rgba(235, 179, 70, 0.18);
+
+      --teal: #58A6B7;
+      --teal-lip: #316E7C;
+      --teal-soft: rgba(88, 166, 183, 0.18);
+
+      --plum: #B784B3;
+      --plum-soft: rgba(183, 132, 179, 0.18);
+
+      --coral: #E66B64;
+      --coral-lip: #A33A34;
+      --coral-soft: rgba(230, 107, 100, 0.18);
+
+      --pamuk-halo: #2F2823;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.44);
+      --shadow-float: 0 16px 38px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       2. TEMEL SIFIRLAMA & GÖVDE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 92% 5%, var(--gold-soft), transparent 36%),
+        radial-gradient(circle at 6% 24%, var(--terracotta-soft), transparent 34%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.48;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color var(--dur-med) var(--ease-smooth), color var(--dur-med) var(--ease-smooth);
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input { font-family: inherit; color: inherit; }
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. ÜST PROTOTİP KONTROL ÇUBUĞU (BUZLU CAM)
+       ========================================================================== */
+    .proto-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      height: var(--proto-h);
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-default);
+      padding: 0 var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      view-transition-name: proto-bar;
+    }
+
+    @supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
+      .proto-bar {
+        background: var(--bg-glass);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+    }
+
+    .proto-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+    }
+    .proto-tabs::-webkit-scrollbar { display: none; }
+
+    .proto-btn {
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+    }
+    .proto-btn:active { transform: scale(0.94); }
+    .proto-btn[aria-current="page"] {
+      background: var(--terracotta);
+      color: var(--text-on-accent);
+    }
+
+    .theme-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: transform var(--dur-fast) var(--ease-spring);
+    }
+    .theme-btn:active { transform: scale(0.92); }
+    .theme-btn-label { display: none; }
+    @media (min-width: 480px) { .theme-btn-label { display: inline; } }
+
+    /* ==========================================================================
+       4. UYGULAMA KABUĞU & 7 SEKMELİ NAVİGASYON
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: calc(100dvh - var(--proto-h));
+    }
+
+    .side-nav { display: none; }
+
+    .screen-stage {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-4) calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-4);
+      animation: screenIn var(--dur-med) var(--ease-smooth);
+    }
+    .screen.is-active { display: flex; }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobil Alt Menü */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-default);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+    }
+
+    @supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
+      .bottom-nav {
+        background: var(--bg-glass);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+    }
+
+    .bottom-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      max-width: 560px;
+      margin: 0 auto;
+      gap: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: var(--radius-sm);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: transform var(--dur-fast) var(--ease-spring), color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    }
+    .nav-item:active { transform: scale(0.9); }
+    .nav-item.is-active {
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+    }
+
+    /* Masaüstü Düzeni (>= 1024px) */
+    @media (min-width: 1024px) {
+      .bottom-nav { display: none; }
+
+      .side-nav {
+        display: flex;
+        flex-direction: column;
+        width: var(--sidebar-w);
+        flex-shrink: 0;
+        position: sticky;
+        top: var(--proto-h);
+        height: calc(100dvh - var(--proto-h));
+        background: var(--bg-card);
+        border-right: 1px solid var(--border-default);
+        padding: var(--space-5) var(--space-4);
+        gap: var(--space-4);
+      }
+
+      .side-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: var(--space-4);
+        border-bottom: 1px solid var(--border-default);
+      }
+
+      .side-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+      }
+
+      .side-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: var(--radius-md);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-secondary);
+        transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring);
+      }
+      .side-nav-item:hover { background: var(--bg-subtle); color: var(--text-primary); }
+      .side-nav-item:active { transform: scale(0.98); }
+      .side-nav-item.is-active {
+        background: var(--terracotta-soft);
+        color: var(--terracotta);
+      }
+
+      .screen-stage {
+        max-width: 980px;
+        padding: var(--space-6) var(--space-8) var(--space-8);
+      }
+    }
+
+    /* ==========================================================================
+       5. ORTAK DOKUNSAL BİLEŞENLER
+       ========================================================================== */
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 0 var(--terracotta-lip);
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-bottom: 3px solid var(--border-lip);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+      container-type: inline-size;
+      transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+    }
+
+    .card-interactive {
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .card-interactive:active {
+      transform: translateY(2px);
+      border-bottom-width: 1.5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.1;
+      transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    }
+
+    .btn--terracotta {
+      background: var(--terracotta);
+      color: var(--text-on-accent);
+      box-shadow: 0 3px 0 var(--terracotta-lip);
+    }
+    .btn--terracotta:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--terracotta-lip); }
+
+    .btn--olive {
+      background: var(--olive);
+      color: var(--text-on-accent);
+      box-shadow: 0 3px 0 var(--olive-lip);
+    }
+    .btn--olive:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--olive-lip); }
+
+    .btn--gold {
+      background: var(--gold);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--gold-lip);
+    }
+    .btn--gold:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--gold-lip); }
+
+    .btn--soft {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-default);
+      box-shadow: 0 3px 0 var(--border-lip);
+    }
+    .btn--soft:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-lip); }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--terracotta);
+      padding: 8px 12px;
+    }
+    .btn--ghost:active { transform: scale(0.95); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .badge--terracotta { background: var(--terracotta-soft); color: var(--terracotta); }
+    .badge--olive { background: var(--olive-soft); color: var(--olive); }
+    .badge--gold { background: var(--gold-soft); color: var(--gold-lip); }
+    [data-theme="dark"] .badge--gold { color: var(--gold); }
+    .badge--teal { background: var(--teal-soft); color: var(--teal); }
+    .badge--pro { background: var(--teal); color: #FFFFFF; letter-spacing: 0.04em; }
+    .badge--subtle { background: var(--bg-subtle); color: var(--text-secondary); }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--olive), var(--gold));
+      border-radius: var(--radius-pill);
+      transition: width var(--dur-slow) var(--ease-spring);
+    }
+
+    .pamuk-tip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Ses Düğmesi */
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease;
+    }
+    .audio-btn:active { transform: scale(0.92); }
+    .audio-btn.is-speaking {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      animation: pulseRing 750ms ease-in-out infinite;
+    }
+    .audio-btn--slow {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-default);
+    }
+    .audio-btn--slow.is-speaking {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200, 90, 50, 0.38); }
+      50% { box-shadow: 0 0 0 7px rgba(200, 90, 50, 0); }
+    }
+
+    /* ==========================================================================
+       6. EKRAN 1: OTEL İNGİLİZCESİ
+       ========================================================================== */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+    .search-input {
+      width: 100%;
+      padding: 13px 40px 13px 42px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px var(--terracotta-soft);
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      display: none;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .search-clear.is-visible { display: grid; }
+
+    .filter-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0 4px;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+    }
+    .filter-pill:active { transform: scale(0.94); }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--terracotta);
+      border-color: var(--terracotta-lip);
+      color: #FFFFFF;
+    }
+
+    .otel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .otel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .section-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: var(--space-4);
+    }
+
+    .detail-sticky-bar {
+      position: sticky;
+      top: var(--proto-h);
+      z-index: 40;
+      background: var(--bg-glass);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) 0;
+      padding: 12px var(--space-4);
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phrase-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: var(--space-4);
+    }
+    .phrase-card.is-learned {
+      border-color: var(--olive);
+      background: linear-gradient(160deg, var(--bg-card) 0%, var(--olive-soft) 100%);
+    }
+    .phrase-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-default);
+    }
+    .learned-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+    }
+    .learned-btn:active { transform: scale(0.93); }
+    .learned-btn.is-active {
+      background: var(--olive);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       7. EKRAN 2: KELİME KARTLARI (3B DÖNEN KART & DESTELER)
+       ========================================================================== */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      gap: 4px;
+    }
+    .seg-btn {
+      padding: 9px 10px;
+      border-radius: calc(var(--radius-md) - 3px);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+    }
+    .seg-btn[aria-selected="true"] {
+      background: var(--bg-card);
+      color: var(--terracotta);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flashcard-stage {
+      position: relative;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .flashcard-3d {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 620ms var(--ease-spring);
+    }
+    .flashcard-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-3d.is-swiping {
+      opacity: 0;
+      transform: translateX(-28px) scale(0.96);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-bottom: 4px solid var(--border-lip);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flashcard-face--back {
+      transform: rotateY(180deg);
+      background: linear-gradient(165deg, var(--bg-card) 0%, var(--gold-soft) 100%);
+      border-color: var(--gold);
+      border-bottom-color: var(--gold-lip);
+    }
+
+    .xp-float {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      z-index: 20;
+      background: var(--olive);
+      color: #FFFFFF;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 800;
+      pointer-events: none;
+      animation: floatXp 900ms var(--ease-smooth) forwards;
+    }
+    @keyframes floatXp {
+      0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+      25% { opacity: 1; transform: translateY(-4px) scale(1.06); }
+      100% { opacity: 0; transform: translateY(-34px) scale(1); }
+    }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 460px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .rate-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 12px 8px;
+      border-radius: var(--radius-md);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+      transition: transform var(--dur-fast) var(--ease-spring), opacity var(--dur-fast) ease;
+    }
+    .rate-btn small { font-size: 11px; font-weight: 600; opacity: 0.9; }
+    .rate-btn--again { background: var(--terracotta); box-shadow: 0 3px 0 var(--terracotta-lip); }
+    .rate-btn--hard { background: var(--gold); box-shadow: 0 3px 0 var(--gold-lip); }
+    .rate-btn--good { background: var(--olive); box-shadow: 0 3px 0 var(--olive-lip); }
+    .rate-btn:active { transform: translateY(2px); }
+
+    .deck-stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .deck-stat-box {
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       8. EKRAN 3: YARIŞ (GÜNÜN YARIŞMASI, LİG KÜRSÜSÜ, UNVAN, ROZET VİTRİNİ)
+       ========================================================================== */
+    .challenge-hero {
+      background: linear-gradient(145deg, var(--terracotta-soft) 0%, var(--gold-soft) 100%);
+      border-color: var(--terracotta);
+      border-bottom-color: var(--terracotta-lip);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    /* İlk 3 Kürsü */
+    .podium-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: end;
+      gap: 10px;
+      padding-top: 14px;
+    }
+    .podium-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .podium-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #FFFFFF;
+      border: 3px solid var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+    .podium-pedestal {
+      width: 100%;
+      border-radius: 14px 14px 8px 8px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-weight: 800;
+    }
+    .podium-pedestal--1 {
+      min-height: 98px;
+      background: linear-gradient(180deg, var(--gold) 0%, var(--gold-lip) 100%);
+      color: #FFFFFF;
+    }
+    .podium-pedestal--2 {
+      min-height: 76px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-default);
+      color: var(--text-primary);
+    }
+    .podium-pedestal--3 {
+      min-height: 64px;
+      background: var(--terracotta-soft);
+      border: 1.5px solid var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .league-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+    }
+    .league-row--me {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+    }
+    .promo-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--olive);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .promo-divider::before, .promo-divider::after {
+      content: "";
+      flex: 1;
+      border-top: 1.5px dashed var(--olive);
+      opacity: 0.55;
+    }
+
+    /* Unvan Merdiveni */
+    .ladder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ladder-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      text-align: left;
+      width: 100%;
+      transition: transform var(--dur-fast) var(--ease-spring);
+    }
+    .ladder-step:active { transform: scale(0.98); }
+    .ladder-step--active {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+    }
+    .ladder-step--done {
+      border-color: var(--olive);
+    }
+    .ladder-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+    .ladder-step--done .ladder-dot { background: var(--olive); color: #FFFFFF; }
+    .ladder-step--active .ladder-dot { background: var(--terracotta); color: #FFFFFF; }
+
+    /* Rozet Vitrini */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .trophy-card {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 12px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-bottom: 3px solid var(--border-lip);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      transition: transform var(--dur-fast) var(--ease-spring);
+    }
+    .trophy-card:active { transform: translateY(2px); border-bottom-width: 1.5px; }
+    .trophy-card--legendary {
+      background: linear-gradient(155deg, var(--gold-soft) 0%, var(--terracotta-soft) 100%);
+      border-color: var(--gold);
+      border-bottom-color: var(--gold-lip);
+    }
+    .trophy-card--legendary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+      transform: translateX(-130%);
+      animation: sheenSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sheenSweep {
+      0%, 62% { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
+    .trophy-card--locked {
+      background: var(--bg-subtle);
+      opacity: 0.78;
+    }
+
+    /* ==========================================================================
+       9. EKRAN 4: BULMACA (KİLİT AÇMA ANİMASYONU & 8x8 KELİME AVI IZGARASI)
+       ========================================================================== */
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .puzzle-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .puzzle-card {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-bottom: 3px solid var(--border-lip);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      text-align: left;
+      min-height: 146px;
+      transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-med) ease, border-color var(--dur-med) ease;
+    }
+    .puzzle-card:active { transform: translateY(2px); border-bottom-width: 1.5px; }
+    .puzzle-card--active-board {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px var(--terracotta-soft);
+    }
+    .puzzle-card--locked {
+      background: var(--bg-subtle);
+    }
+
+    /* Kilit Açılma Animasyonu Katmanı */
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(243, 236, 225, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 380ms ease, transform 380ms ease;
+    }
+    [data-theme="dark"] .lock-overlay {
+      background: rgba(22, 19, 17, 0.72);
+    }
+    .lock-svg { overflow: visible; }
+    .lock-shackle {
+      transform-origin: 16px 11px;
+      transition: transform 360ms var(--ease-spring);
+    }
+    .puzzle-card.is-unlocking .lock-svg {
+      animation: padlockShake 260ms ease;
+    }
+    .puzzle-card.is-unlocking .lock-shackle {
+      transform: translateY(-5px) rotate(-28deg);
+    }
+    .puzzle-card.is-unlocking .lock-overlay {
+      opacity: 0;
+      transform: scale(1.18);
+    }
+    .puzzle-card.is-just-unlocked {
+      animation: unlockPop 520ms var(--ease-spring);
+    }
+    @keyframes padlockShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      55% { transform: rotate(10deg); }
+      80% { transform: rotate(-5deg); }
+    }
+    @keyframes unlockPop {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .sun-ripple {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      margin: -12px 0 0 -12px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      pointer-events: none;
+      animation: rippleOut 620ms ease-out forwards;
+    }
+    @keyframes rippleOut {
+      0% { transform: scale(0.5); opacity: 1; }
+      100% { transform: scale(7.5); opacity: 0; }
+    }
+
+    /* 8x8 Kelime Avı Izgarası */
+    .ws-board {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .ws-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-default);
+      border-bottom: 3px solid var(--border-lip);
+      display: grid;
+      place-items: center;
+      font-size: clamp(14px, 3.8vw, 18px);
+      font-weight: 800;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 120ms var(--ease-spring), background-color 140ms ease, color 140ms ease;
+    }
+    .ws-cell.is-selecting {
+      background: var(--terracotta);
+      border-color: var(--terracotta-lip);
+      color: #FFFFFF;
+      transform: scale(1.06);
+    }
+    .ws-cell.is-hint {
+      animation: hintPulse 1.1s ease-in-out 2;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+    @keyframes hintPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); background: var(--gold); color: #FFFFFF; }
+    }
+
+    /* 6 Bulunan Kelime Rengi */
+    .ws-cell.found-0 { background: var(--terracotta); border-color: var(--terracotta-lip); color: #FFFFFF; }
+    .ws-cell.found-1 { background: var(--olive); border-color: var(--olive-lip); color: #FFFFFF; }
+    .ws-cell.found-2 { background: var(--gold); border-color: var(--gold-lip); color: #FFFFFF; }
+    .ws-cell.found-3 { background: var(--teal); border-color: var(--teal-lip); color: #FFFFFF; }
+    .ws-cell.found-4 { background: var(--plum); border-color: var(--plum); color: #FFFFFF; }
+    .ws-cell.found-5 { background: var(--coral); border-color: var(--coral-lip); color: #FFFFFF; }
+
+    .word-bank {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 560px) {
+      .word-bank { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .word-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-default);
+      font-size: 13px;
+    }
+    .word-chip.is-found {
+      background: var(--olive-soft);
+      border-color: var(--olive);
+    }
+    .word-chip.is-found .word-en {
+      text-decoration: line-through;
+      color: var(--olive);
+    }
+
+    /* ==========================================================================
+       10. MODAL & TOAST & ERİŞİLEBİLİRLİK
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(24, 19, 15, 0.54);
+      display: grid;
+      place-items: center;
+      padding: var(--space-4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-med) ease;
+    }
+    @supports (backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px)) {
+      .modal-backdrop {
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      transform: translateY(16px) scale(0.95);
+      transition: transform var(--dur-slow) var(--ease-spring);
+    }
+    .modal-backdrop.is-open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .mini-choice {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-default);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) ease;
+    }
+    .mini-choice:active { transform: scale(0.98); }
+    .mini-choice.is-correct { background: var(--olive-soft); border-color: var(--olive); color: var(--olive); }
+    .mini-choice.is-wrong { background: var(--coral-soft); border-color: var(--coral); color: var(--coral); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 18px);
+      transform: translateX(-50%) translateY(24px);
+      z-index: 130;
+      max-width: calc(100vw - 32px);
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 280ms var(--ease-spring);
+    }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (min-width: 1024px) { .toast { bottom: 26px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST PROTOTİP KONTROL ÇUBUĞU -->
+  <div class="proto-bar" role="region" aria-label="Prototip ekran ve tema kontrolü">
+    <div class="proto-tabs">
+      <button class="proto-btn" type="button" data-screen="otel" aria-current="page">1. Otel</button>
+      <button class="proto-btn" type="button" data-screen="kelime">2. Kelime</button>
+      <button class="proto-btn" type="button" data-screen="yaris">3. Yarış</button>
+      <button class="proto-btn" type="button" data-screen="bulmaca">4. Bulmaca</button>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Açık ve koyu tema arasında geçiş yap">
+      <span id="themeIcon" aria-hidden="true"></span>
+      <span class="theme-btn-label" id="themeLabel">Açık</span>
+    </button>
+  </div>
+
+  <!-- UYGULAMA KABUĞU -->
+  <div class="app-shell">
+    <!-- MASAÜSTÜ SOL SABİT YAN MENÜ -->
+    <aside class="side-nav" aria-label="Masaüstü ana menü">
+      <div class="side-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="11" r="4"/><path d="M12 3v2M4.5 11H3M21 11h-1.5M6.7 5.7 5.6 4.6M17.3 5.7l1.1-1.1M7 19h10M12 15v4"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size:16px;font-weight:800;letter-spacing:0.06em">SOLIS</div>
+          <div style="font-size:11px;color:var(--text-muted);font-weight:600">Otel &amp; Dil Akademisi</div>
+        </div>
+      </div>
+      <nav class="side-nav-list" id="sideNavList"></nav>
+    </aside>
+
+    <!-- ANA EKRAN SAHNESİ -->
+    <main class="screen-stage">
+
+      <!-- ====================================================================
+           EKRAN 1: OTEL İNGİLİZCESİ
+           ==================================================================== -->
+      <section class="screen is-active" id="screen-otel" aria-label="Otel İngilizcesi">
+        <!-- 1A. Ana Liste Görünümü -->
+        <div id="otelListView" style="display:flex;flex-direction:column;gap:var(--space-4)">
+          <div>
+            <h1 style="font-size:var(--text-2xl);font-weight:800;letter-spacing:-0.02em">Otel İngilizcesi</h1>
+            <p style="font-size:var(--text-sm);color:var(--text-secondary);margin-top:4px">
+              Departmanlara göre mesleki İngilizce: <strong>363</strong> temel cümle, <strong>196</strong> profesyonel cümle, <strong>320</strong> kelime.
+            </p>
+          </div>
+
+          <!-- Canlı Arama -->
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input class="search-input" id="otelSearchInput" type="search" placeholder="Cümle veya konu ara: ör. check-out, havlu, fatura...">
+            <button class="search-clear" id="otelSearchClear" type="button" aria-label="Aramayı temizle">✕</button>
+          </div>
+
+          <!-- Departman Filtreleri -->
+          <div class="filter-strip" id="otelDeptBar" role="group" aria-label="Departman filtreleri"></div>
+
+          <!-- Hızlı Öne Çıkan CTA -->
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <span style="font-size:13px;font-weight:700;color:var(--text-secondary)" id="otelResultCount">10 bölüm</span>
+            <button class="btn btn--ghost" type="button" id="quickCheckinBtn" style="font-size:13px;padding:6px 10px">
+              Giriş (check-in) içine bak →
+            </button>
+          </div>
+
+          <!-- Bölüm Kartları veya Arama Eşleşmeleri -->
+          <div id="otelContentArea"></div>
+        </div>
+
+        <!-- 1B. Bölüm İçi Detay Görünümü -->
+        <div id="otelDetailView" style="display:none;flex-direction:column;gap:var(--space-4)"></div>
+      </section>
+
+      <!-- ====================================================================
+           EKRAN 2: KELİME KARTLARI (3B KART & DESTELER)
+           ==================================================================== -->
+      <section class="screen" id="screen-kelime" aria-label="Kelime kartları">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <h1 style="font-size:var(--text-2xl);font-weight:800;letter-spacing:-0.02em">Kelime Kartları</h1>
+          <span class="badge badge--olive" id="kelimeSummaryPill">Biliyorsun: 142 · Öğreniyorsun: 28 · Yeni: 1.715</span>
+        </div>
+
+        <!-- Alt Görünüm Sekmeleri -->
+        <div class="segmented" role="tablist">
+          <button class="seg-btn" id="tabSessionBtn" role="tab" aria-selected="true" type="button">Aktif Oturum</button>
+          <button class="seg-btn" id="tabDecksBtn" role="tab" aria-selected="false" type="button">Destelerim (5)</button>
+        </div>
+
+        <!-- 2A. 3B Aktif Oturum -->
+        <div id="kelimeSessionView" style="display:flex;flex-direction:column;gap:var(--space-4)"></div>
+
+        <!-- 2B. Destelerim -->
+        <div id="kelimeDecksView" style="display:none;flex-direction:column;gap:var(--space-4)"></div>
+      </section>
+
+      <!-- ====================================================================
+           EKRAN 3: YARIŞ (GÜNÜN YARIŞMASI, LİG, UNVAN, ROZET VİTRİNİ)
+           ==================================================================== -->
+      <section class="screen" id="screen-yaris" aria-label="Yarış">
+        <h1 style="font-size:var(--text-2xl);font-weight:800;letter-spacing:-0.02em">Yarış</h1>
+
+        <!-- 1. Günün Yarışması Hero -->
+        <article class="card challenge-hero">
+          <div style="flex:1;min-width:210px;display:flex;flex-direction:column;gap:8px">
+            <span class="badge badge--terracotta" style="width:fit-content">GÜNÜN YARIŞMASI</span>
+            <h2 style="font-size:20px;font-weight:800">Ekip Meydan Okuması</h2>
+            <p style="font-size:13.5px;color:var(--text-secondary)">
+              Bugün herkes aynı 10 soruyu çözer. Tek hak, süre yok. Doğru başına <strong>3 XP</strong>.
+            </p>
+            <div>
+              <button class="btn btn--terracotta" id="openDailyChallengeBtn" type="button">Yarışmaya katıl →</button>
+            </div>
+          </div>
+          <div id="yarisPamukWrap" aria-hidden="true"></div>
+        </article>
+
+        <!-- 2. Haftalık Lig Sıralaması -->
+        <section class="card" style="display:flex;flex-direction:column;gap:var(--space-4)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <div>
+              <span class="badge badge--olive">Zeytin Ligi · Haftalık Sıralama</span>
+              <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;font-weight:600">İlk 3 üst lige çıkar · Hafta sonu yenilenir</p>
+            </div>
+            <span class="badge badge--gold" id="myLeagueXpBadge">Senin XP: 315</span>
+          </div>
+          <div class="podium-wrap" id="leaguePodium"></div>
+          <div class="promo-divider">Yükselme Bölgesi</div>
+          <div id="leagueList" style="display:flex;flex-direction:column;gap:8px"></div>
+        </section>
+
+        <!-- 3. Unvan Merdiveni -->
+        <section style="display:flex;flex-direction:column;gap:var(--space-3)">
+          <div style="display:flex;align-items:baseline;justify-content:space-between">
+            <h2 style="font-size:var(--text-lg);font-weight:800">Unvan Merdiveni</h2>
+            <span style="font-size:12px;color:var(--text-muted);font-weight:700">Detay için dokun</span>
+          </div>
+          <div class="ladder-list" id="titleLadder"></div>
+        </section>
+
+        <!-- 4. Rozet Vitrini -->
+        <section style="display:flex;flex-direction:column;gap:var(--space-3)">
+          <div style="display:flex;align-items:baseline;justify-content:space-between">
+            <h2 style="font-size:var(--text-lg);font-weight:800">Rozet Vitrini</h2>
+            <span class="badge badge--gold">12 / 91 Rozet</span>
+          </div>
+          <div class="filter-strip" id="badgeFilterBar" role="group" aria-label="Rozet filtreleri"></div>
+          <div class="badge-grid" id="badgeGrid"></div>
+        </section>
+      </section>
+
+      <!-- ====================================================================
+           EKRAN 4: BULMACA (KİLİT AÇMA ANİMASYONU & 8x8 KELİME AVI)
+           ==================================================================== -->
+      <section class="screen" id="screen-bulmaca" aria-label="Bulmacalar">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div>
+            <h1 style="font-size:var(--text-2xl);font-weight:800;letter-spacing:-0.02em">Bulmacalar</h1>
+            <p style="font-size:var(--text-sm);color:var(--text-secondary);margin-top:4px">
+              Kilitli bulmacalara dokunup kendin açabilirsin. Süre yok, keyifle çöz.
+            </p>
+          </div>
+          <span class="badge badge--olive" id="puzzleUnlockCount">Açık: 2 / 6</span>
+        </div>
+
+        <!-- 6 Bulmaca Kartı -->
+        <div class="puzzle-grid" id="puzzleCardsGrid"></div>
+
+        <!-- Oynanabilir 8x8 Kelime Avı Izgarası -->
+        <section class="card" id="wordSearchSection" style="display:flex;flex-direction:column;gap:var(--space-4)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <div>
+              <span class="badge badge--terracotta" id="wsLevelBadge">Kelime avı · A1</span>
+              <h2 id="wsTitle" style="font-size:20px;font-weight:800;margin-top:4px">Resepsiyon Avı</h2>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn--soft" id="wsHintBtn" type="button" style="padding:8px 12px;font-size:13px">İpucu</button>
+              <button class="btn btn--soft" id="wsResetBtn" type="button" style="padding:8px 12px;font-size:13px">Sıfırla</button>
+            </div>
+          </div>
+
+          <!-- Açık Kelime Avı Seçici -->
+          <div class="filter-strip" id="wsBoardSwitcher"></div>
+
+          <p style="font-size:12.5px;color:var(--text-secondary);font-weight:600">
+            Parmağınla sürükle veya kelimenin ilk ve son harfine sırayla dokun.
+          </p>
+
+          <!-- 8x8 Izgara -->
+          <div class="ws-board" id="wsBoard" role="grid" aria-label="Kelime avı harf ızgarası"></div>
+
+          <!-- Pamuk Tebrik Banner'ı (6/6 olunca açılır) -->
+          <div id="wsCompleteBanner" style="display:none"></div>
+
+          <!-- Hedef Kelime Listesi -->
+          <div>
+            <div style="font-size:12px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px" id="wsFoundCounter">
+              Bulunan: 0 / 6 kelime
+            </div>
+            <div class="word-bank" id="wsWordBank"></div>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MOBİL 7 SEKMELİ ALT MENÜ -->
+  <nav class="bottom-nav" aria-label="Mobil alt menü">
+    <div class="bottom-nav-grid" id="bottomNavGrid"></div>
+  </nav>
+
+  <!-- GENEL MODAL (GÜNÜN YARIŞMASI & ROZET DETAYI) -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <!-- TOAST BİLDİRİMİ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. YARDIMCI ARAÇLAR (HAPTIC, TOAST, VIEW TRANSITIONS, SES, PAMUK SVG)
+         ====================================================================== */
+      const root = document.documentElement;
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function haptic(pattern) {
+        try { navigator.vibrate && navigator.vibrate(pattern || 12); } catch (e) {}
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 2600);
+      }
+
+      function withTransition(fn) {
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (document.startViewTransition && !reduce) {
+          document.startViewTransition(fn);
+        } else {
+          fn();
+        }
+      }
+
+      window.speakPhrase = function (text, rate, btn) {
+        haptic(10);
+        if (btn) btn.classList.add("is-speaking");
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "en-US";
+            u.rate = rate || 0.96;
+            u.onend = function () { btn && btn.classList.remove("is-speaking"); };
+            u.onerror = function () { btn && btn.classList.remove("is-speaking"); };
+            window.speechSynthesis.speak(u);
+          } else {
+            showToast("Sesli okuma: " + text);
+            setTimeout(function () { btn && btn.classList.remove("is-speaking"); }, 850);
+          }
+        } catch (e) {
+          showToast("Sesli okuma: " + text);
+          setTimeout(function () { btn && btn.classList.remove("is-speaking"); }, 850);
+        }
+      };
+
+      function pamukSvg(pose, size) {
+        const s = size || 56;
+        if (pose === "celebrate") {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+            '<circle cx="60" cy="62" r="50" fill="var(--pamuk-halo)"/>' +
+            '<path d="M22 28 L24 22 L26 28 L32 30 L26 32 L24 38 L22 32 L16 30 Z" fill="#D69524"/>' +
+            '<path d="M96 26 L98 21 L100 26 L105 28 L100 30 L98 35 L96 30 L91 28 Z" fill="#C85A32"/>' +
+            '<ellipse cx="60" cy="84" rx="28" ry="21" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<ellipse cx="32" cy="68" rx="7" ry="11" transform="rotate(-28 32 68)" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<ellipse cx="88" cy="68" rx="7" ry="11" transform="rotate(28 88 68)" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<path d="M40 52 L36 28 L54 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+            '<path d="M80 52 L84 28 L66 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+            '<ellipse cx="60" cy="54" rx="24" ry="20" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<path d="M47 53 Q52 47 57 53" stroke="#241D18" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<path d="M63 53 Q68 47 73 53" stroke="#241D18" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<path d="M54 61 Q60 67 66 61" stroke="#6B5E52" stroke-width="2" stroke-linecap="round"/>' +
+            '<path d="M50 72 L60 76 L50 80 Z M70 72 L60 76 L70 80 Z" fill="#C85A32"/>' +
+            '<circle cx="60" cy="76" r="3" fill="#D69524"/>' +
+          '</svg>';
+        }
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+          '<circle cx="60" cy="62" r="50" fill="var(--pamuk-halo)"/>' +
+          '<ellipse cx="60" cy="84" rx="28" ry="21" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+          '<path d="M40 52 L36 28 L54 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M80 52 L84 28 L66 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+          '<ellipse cx="60" cy="54" rx="24" ry="20" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+          '<circle cx="52" cy="52" r="3.4" fill="#241D18"/><circle cx="53.2" cy="50.8" r="1.1" fill="#FFF"/>' +
+          '<circle cx="68" cy="52" r="3.4" fill="#241D18"/><circle cx="69.2" cy="50.8" r="1.1" fill="#FFF"/>' +
+          '<ellipse cx="44" cy="58" rx="4" ry="2.4" fill="#F6B9C3" opacity="0.75"/>' +
+          '<ellipse cx="76" cy="58" rx="4" ry="2.4" fill="#F6B9C3" opacity="0.75"/>' +
+          '<path d="M58 57 L62 57 L60 60 Z" fill="#F08A9B"/>' +
+          '<path d="M56 62 Q60 65 64 62" stroke="#6B5E52" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<path d="M50 72 L60 76 L50 80 Z M70 72 L60 76 L70 80 Z" fill="#C85A32"/>' +
+          '<circle cx="60" cy="76" r="3" fill="#D69524"/>' +
+        '</svg>';
+      }
+
+      const sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      const moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      const speakerSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+
+      /* ======================================================================
+         2. TEMA & 7 SEKMELİ NAVİGASYON + MODAL
+         ====================================================================== */
+      function updateThemeUI() {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        document.getElementById("themeIcon").innerHTML = isDark ? moonSvg : sunSvg;
+        document.getElementById("themeLabel").textContent = isDark ? "Koyu" : "Açık";
+      }
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        haptic(12);
+        withTransition(function () {
+          root.setAttribute("data-theme", root.getAttribute("data-theme") === "light" ? "dark" : "light");
+          updateThemeUI();
+        });
+      });
+      updateThemeUI();
+
+      const navTabs = [
+        { id: "bugun", label: "Bugün", target: null, icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>' },
+        { id: "ders", label: "Ders", target: null, icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+        { id: "sinav", label: "Sınav", target: null, icon: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>' },
+        { id: "otel", label: "Otel", target: "otel", icon: '<path d="M18 16a6 6 0 0 0-12 0"/><path d="M12 7v3M2 16h20M4 20h16"/>' },
+        { id: "kelime", label: "Kelime", target: "kelime", icon: '<rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 4h11a2 2 0 0 1 2 2v11"/>' },
+        { id: "yaris", label: "Yarış", target: "yaris", icon: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+        { id: "bulmaca", label: "Bulmaca", target: "bulmaca", icon: '<path d="M15 4a2 2 0 1 1 2 2h3v5a2 2 0 1 1 0 4v5h-5a2 2 0 1 1-4 0H6v-5a2 2 0 1 0 0-4V6h5a2 2 0 1 1 4-2z"/>' }
+      ];
+
+      const bottomNavGrid = document.getElementById("bottomNavGrid");
+      const sideNavList = document.getElementById("sideNavList");
+
+      navTabs.forEach(function (t) {
+        const svg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.icon + '</svg>';
+        [bottomNavGrid, sideNavList].forEach(function (container, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = idx === 0 ? "nav-item" : "side-nav-item";
+          btn.dataset.navId = t.id;
+          if (t.id === "otel") btn.classList.add("is-active");
+          btn.innerHTML = svg + '<span>' + t.label + '</span>';
+          btn.addEventListener("click", function () {
+            if (t.target) goToScreen(t.target);
+            else { haptic(10); showToast("Bu ekran ilk prototipte yer alıyor."); }
+          });
+          container.appendChild(btn);
+        });
+      });
+
+      function goToScreen(id) {
+        haptic(12);
+        withTransition(function () {
+          document.querySelectorAll(".screen").forEach(function (s) { s.classList.toggle("is-active", s.id === "screen-" + id); });
+          document.querySelectorAll(".proto-btn").forEach(function (b) {
+            if (b.dataset.screen === id) b.setAttribute("aria-current", "page");
+            else b.removeAttribute("aria-current");
+          });
+          document.querySelectorAll("[data-nav-id]").forEach(function (el) {
+            el.classList.toggle("is-active", el.dataset.navId === id);
+          });
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+      }
+
+      document.querySelectorAll(".proto-btn").forEach(function (b) {
+        b.addEventListener("click", function () { goToScreen(b.dataset.screen); });
+      });
+
+      /* Modal Kontrolleri */
+      const appModal = document.getElementById("appModal");
+      const modalContent = document.getElementById("modalContent");
+      function openModal(html) {
+        modalContent.innerHTML = html;
+        appModal.classList.add("is-open");
+      }
+      function closeModal() { appModal.classList.remove("is-open"); }
+      appModal.addEventListener("click", function (e) { if (e.target === appModal) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+
+      /* ======================================================================
+         3. EKRAN 1: OTEL İNGİLİZCESİ
+         ====================================================================== */
+      const otelDepts = ["Tümü", "Resepsiyon", "Rezervasyon", "Satış", "Restoran", "Kat Hizmetleri", "Teknik Servis", "Genel"];
+      const otelSections = [
+        {
+          id: "checkin", title: "Giriş (check-in)", dept: "Resepsiyon", pro: true,
+          meta: "20 temel · 19 profesyonel · 17 kelime",
+          tip: "İpucu: 'Would you like...' kalıbı her zaman 'Do you want...' kalıbından daha naziktir.",
+          phrases: [
+            { id: "c1", level: "Temel", en: "Welcome to Solis Hotel. How may I help you?", tr: "Solis Otel'e hoş geldiniz. Size nasıl yardımcı olabilirim?", note: "İlk karşılama · Sıcak gülümsemeyle" },
+            { id: "c2", level: "Temel", en: "May I see your passport and reservation, please?", tr: "Pasaportunuzu ve rezervasyonunuzu görebilir miyim lütfen?", note: "Kimlik ve rezervasyon doğrulama" },
+            { id: "c3", level: "Temel", en: "Your room is on the third floor, facing the sea.", tr: "Odanız üçüncü katta, deniz manzaralı.", note: "Kat ve manzara bilgisi" },
+            { id: "c4", level: "Temel", en: "Here is your key card. Breakfast is served from 7 to 10.", tr: "Oda kartınız burada. Kahvaltı 07:00–10:00 arası servis edilir.", note: "Anahtar teslimi" },
+            { id: "c5", level: "Profesyonel", en: "We have upgraded your room to a sea-view suite, complimentary.", tr: "Odanızı ücretsiz olarak deniz manzaralı süite yükselttik.", note: "Complimentary = Otel ikramı / ücretsiz" },
+            { id: "c6", level: "Profesyonel", en: "Would you like our bellboy to assist you with your luggage?", tr: "Bellboy arkadaşımızın bagajınıza yardımcı olmasını ister misiniz?", note: "Nazik teklif kalıbı" },
+            { id: "c7", level: "Profesyonel", en: "Please let us know if you need anything during your stay.", tr: "Konaklamanız boyunca herhangi bir şeye ihtiyacınız olursa lütfen bize bildirin.", note: "Kapanış nezaketi" },
+            { id: "c8", level: "Temel", en: "The Wi-Fi password is written on your key sleeve.", tr: "Wi-Fi şifresi anahtar kılıfınızın üzerinde yazılıdır.", note: "Sık sorulan bilgi" }
+          ]
+        },
+        {
+          id: "bellboy", title: "Bellboy ve bagaj", dept: "Resepsiyon", pro: true,
+          meta: "17 temel · 3 profesyonel · 12 kelime",
+          tip: "İpucu: Bagaj fişini verirken 'luggage tag' ifadesini kullanabilirsin.",
+          phrases: [
+            { id: "b1", level: "Temel", en: "May I take your bags to your room?", tr: "Çantalarınızı odanıza götürebilir miyim?", note: "Bagaj yardımı" },
+            { id: "b2", level: "Temel", en: "Here is your luggage tag. Please keep it safe.", tr: "Bagaj fişiniz burada. Lütfen saklayınız.", note: "Emanet teslimi" },
+            { id: "b3", level: "Profesyonel", en: "We can store your luggage securely until your flight.", tr: "Uçuşunuza kadar bagajınızı güvenle muhafaza edebiliriz.", note: "Check-out sonrası emanet" },
+            { id: "b4", level: "Temel", en: "How many pieces of luggage do you have?", tr: "Kaç parça bagajınız var?", note: "Sayım onayı" }
+          ]
+        },
+        {
+          id: "checkout", title: "Çıkış (check-out)", dept: "Resepsiyon", pro: true,
+          meta: "18 temel · 8 profesyonel · 14 kelime",
+          tip: "İpucu: Faturayı sunarken 'Would you like to review your bill?' demek çok profesyoneldir.",
+          phrases: [
+            { id: "co1", level: "Temel", en: "Did you enjoy your stay with us?", tr: "Otelimizdeki konaklamanızdan memnun kaldınız mı?", note: "Çıkış sohbeti" },
+            { id: "co2", level: "Temel", en: "Would you like to pay by card or cash?", tr: "Kartla mı yoksa nakit mi ödemek istersiniz?", note: "Ödeme tercihi" },
+            { id: "co3", level: "Profesyonel", en: "Here is your itemized invoice. Please let me know if everything is in order.", tr: "Detaylı faturanız burada. Her şeyin uygun olup olmadığını lütfen belirtin.", note: "Itemized = kalem kalem dökümlü" },
+            { id: "co4", level: "Profesyonel", en: "We hope to welcome you back to Solis Hotel soon.", tr: "Sizi yakında yeniden Solis Otel'de ağırlamayı dileriz.", note: "Uğurlama" }
+          ]
+        },
+        {
+          id: "night", title: "Gece vardiyası", dept: "Resepsiyon", pro: false,
+          meta: "16 temel · 12 kelime",
+          tip: "İpucu: Geç gelen misafire 'late check-in' sürecinin hazır olduğunu söylemek onu rahatlatır.",
+          phrases: [
+            { id: "n1", level: "Temel", en: "Good evening. Welcome, we were expecting you.", tr: "İyi akşamlar. Hoş geldiniz, sizi bekliyorduk.", note: "Geç giriş karşılaması" },
+            { id: "n2", level: "Temel", en: "Room service is available twenty-four hours a day.", tr: "Oda servisi günde 24 saat hizmet vermektedir.", note: "Gece bilgisi" },
+            { id: "n3", level: "Temel", en: "Would you like a wake-up call tomorrow morning?", tr: "Yarın sabah için uyandırma servisi ister misiniz?", note: "Wake-up call" },
+            { id: "n4", level: "Temel", en: "I can arrange an airport taxi for 5 a.m.", tr: "Sabah 05:00 için havalimanı taksisi ayarlayabilirim.", note: "Erken transfer" }
+          ]
+        },
+        {
+          id: "rez", title: "Fiyat ve müsaitlik", dept: "Rezervasyon", pro: false,
+          meta: "14 temel · 11 profesyonel · 10 kelime",
+          tip: "İpucu: 'Room rate' oda fiyatı, 'bed and breakfast' ise oda-kahvaltı demektir.",
+          phrases: [
+            { id: "r1", level: "Temel", en: "For which dates would you like to book a room?", tr: "Hangi tarihler için oda ayırtmak istersiniz?", note: "Tarih sorgusu" },
+            { id: "r2", level: "Temel", en: "The nightly rate includes breakfast and Wi-Fi.", tr: "Gecelik fiyata kahvaltı ve Wi-Fi dahildir.", note: "Fiyat kapsamı" },
+            { id: "r3", level: "Profesyonel", en: "Free cancellation is available up to 48 hours before arrival.", tr: "Varıştan 48 saat öncesine kadar ücretsiz iptal mümkündür.", note: "İptal koşulu" },
+            { id: "r4", level: "Profesyonel", en: "We require a credit card to guarantee your reservation.", tr: "Rezervasyonunuzu garanti altına almak için kredi kartı bilgisi rica ediyoruz.", note: "Ön provizyon" }
+          ]
+        },
+        {
+          id: "satis", title: "Grup ve toplantı talebi", dept: "Satış", pro: true,
+          meta: "12 temel · 15 profesyonel · 9 kelime",
+          tip: "İpucu: 'Conference hall' toplantı salonu, 'coffee break' ise kahve molasıdır.",
+          phrases: [
+            { id: "s1", level: "Profesyonel", en: "Our main ballroom can accommodate up to 150 guests.", tr: "Ana balo salonumuz 150 misafire kadar ağırlayabilir.", note: "Kapasite bilgisi" },
+            { id: "s2", level: "Profesyonel", en: "I will send you a tailored proposal by this afternoon.", tr: "Bu öğleden sonraya kadar size özel bir teklif göndereceğim.", note: "Teklif takibi" },
+            { id: "s3", level: "Temel", en: "The meeting room includes a projector and sound system.", tr: "Toplantı odasında projektör ve ses sistemi mevcuttur.", note: "Teknik donanım" },
+            { id: "s4", level: "Temel", en: "We offer special corporate rates for group bookings.", tr: "Grup rezervasyonları için özel kurumsal fiyatlar sunuyoruz.", note: "Kurumsal indirim" }
+          ]
+        },
+        {
+          id: "restoran", title: "Kahvaltı ve alerjenler", dept: "Restoran", pro: false,
+          meta: "19 temel · 10 profesyonel · 16 kelime",
+          tip: "İpucu: Alerjen sorarken 'Do you have any dietary restrictions?' en güvenli sorudur.",
+          phrases: [
+            { id: "fb1", level: "Temel", en: "Good morning! May I have your room number, please?", tr: "Günaydın! Oda numaranızı alabilir miyim lütfen?", note: "Kahvaltı girişi" },
+            { id: "fb2", level: "Temel", en: "Would you like freshly brewed coffee or Turkish tea?", tr: "Taze demlenmiş kahve mi yoksa Türk çayı mı istersiniz?", note: "İçecek servisi" },
+            { id: "fb3", level: "Profesyonel", en: "Do you have any food allergies or dietary restrictions?", tr: "Herhangi bir gıda alerjiniz veya beslenme kısıtınız var mı?", note: "Alerjen güvenliği" },
+            { id: "fb4", level: "Profesyonel", en: "We have gluten-free bread available upon request.", tr: "Talep üzerine glutensiz ekmeğimiz mevcuttur.", note: "Özel menü" }
+          ]
+        },
+        {
+          id: "kat", title: "Oda talepleri ve temizlik", dept: "Kat Hizmetleri", pro: false,
+          meta: "15 temel · 6 profesyonel · 14 kelime",
+          tip: "İpucu: 'Fresh towels' temiz havlu, 'extra pillow' ekstra yastık demektir.",
+          phrases: [
+            { id: "hk1", level: "Temel", en: "I will send fresh towels to your room right away.", tr: "Odanıza hemen temiz havlu gönderiyorum.", note: "Hızlı yanıt" },
+            { id: "hk2", level: "Temel", en: "What time would you like your room to be cleaned?", tr: "Odanızın saat kaçta temizlenmesini istersiniz?", note: "Temizlik planı" },
+            { id: "hk3", level: "Profesyonel", en: "We have prepared a hypoallergenic pillow for your comfort.", tr: "Konforunuz için hipoalerjenik bir yastık hazırladık.", note: "Özel yastık menüsü" },
+            { id: "hk4", level: "Temel", en: "Housekeeping is at your door. May I come in?", tr: "Kat hizmetleri geldi. Girebilir miyim?", note: "Kapı çalma nezaketi" }
+          ]
+        },
+        {
+          id: "teknik", title: "Klima ve teknik arıza", dept: "Teknik Servis", pro: false,
+          meta: "12 temel · 7 profesyonel · 11 kelime",
+          tip: "İpucu: Teknik sorunlarda önce özür dileyip hemen çözüm zamanı vermek güven verir.",
+          phrases: [
+            { id: "t1", level: "Temel", en: "I am sorry for the inconvenience. Our technician is on the way.", tr: "Rahatsızlık için üzgünüm. Teknisyenimiz yola çıktı.", note: "Hızlı yönlendirme" },
+            { id: "t2", level: "Temel", en: "Please keep the balcony door closed for the AC to work.", tr: "Klimanın çalışması için lütfen balkon kapısını kapalı tutun.", note: "Sık yaşanan durum" },
+            { id: "t3", level: "Profesyonel", en: "The issue has been resolved. Is everything working properly now?", tr: "Sorun giderildi. Şu an her şey düzgün çalışıyor mu?", note: "Kontrol onayı" },
+            { id: "t4", level: "Temel", en: "We can provide a power adapter for your charger.", tr: "Şarj cihazınız için priz adaptörü sağlayabiliriz.", note: "Adaptör talebi" }
+          ]
+        },
+        {
+          id: "genel", title: "Yön tarifi ve çevre önerileri", dept: "Genel", pro: false,
+          meta: "16 temel · 8 profesyonel · 13 kelime",
+          tip: "İpucu: 'Just a five-minute walk' (sadece 5 dakikalık yürüme mesafesi) çok kullanışlıdır.",
+          phrases: [
+            { id: "g1", level: "Temel", en: "The beach is just a five-minute walk from the lobby.", tr: "Plaj lobiden sadece beş dakikalık yürüme mesafesindedir.", note: "Mesafe tarifi" },
+            { id: "g2", level: "Temel", en: "Turn left outside the main gate and go straight ahead.", tr: "Ana kapıdan çıkınca sola dönün ve düz devam edin.", note: "Yön tarifi" },
+            { id: "g3", level: "Profesyonel", en: "I highly recommend the seafood restaurant by the marina.", tr: "Marina kenarındaki deniz ürünleri restoranını kesinlikle öneririm.", note: "Yerel öneri" },
+            { id: "g4", level: "Temel", en: "Here is a map of the town with our favorite spots marked.", tr: "Favori noktalarımızın işaretli olduğu şehir haritası burada.", note: "Harita sunumu" }
+          ]
+        }
+      ];
+
+      let selectedDept = "Tümü";
+      let otelQuery = "";
+      let activeOtelSectionId = null;
+      let detailLevelFilter = "Tümü";
+      const learnedPhrases = new Set(["c1", "c2", "c3", "c4", "c8"]);
+
+      const otelDeptBar = document.getElementById("otelDeptBar");
+      const otelContentArea = document.getElementById("otelContentArea");
+      const otelSearchInput = document.getElementById("otelSearchInput");
+      const otelSearchClear = document.getElementById("otelSearchClear");
+      const otelResultCount = document.getElementById("otelResultCount");
+      const otelListView = document.getElementById("otelListView");
+      const otelDetailView = document.getElementById("otelDetailView");
+
+      function renderOtelDepts() {
+        otelDeptBar.innerHTML = "";
+        otelDepts.forEach(function (d) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-pill";
+          btn.setAttribute("aria-pressed", d === selectedDept ? "true" : "false");
+          btn.textContent = d;
+          btn.addEventListener("click", function () {
+            haptic(10);
+            selectedDept = d;
+            renderOtelDepts();
+            renderOtelList();
+          });
+          otelDeptBar.appendChild(btn);
+        });
+      }
+
+      function renderOtelList() {
+        const q = otelQuery.trim().toLowerCase();
+        otelSearchClear.classList.toggle("is-visible", q.length > 0);
+
+        const filteredSections = otelSections.filter(function (s) {
+          const deptMatch = selectedDept === "Tümü" || s.dept === selectedDept;
+          if (!deptMatch) return false;
+          if (!q) return true;
+          const inSec = s.title.toLowerCase().includes(q) || s.dept.toLowerCase().includes(q);
+          const inPhrases = s.phrases.some(function (p) { return p.en.toLowerCase().includes(q) || p.tr.toLowerCase().includes(q); });
+          return inSec || inPhrases;
+        });
+
+        otelResultCount.textContent = filteredSections.length + " bölüm" + (q ? " bulundu" : "");
+
+        if (filteredSections.length === 0) {
+          otelContentArea.innerHTML =
+            '<div class="card" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">' +
+              pamukSvg("welcome", 64) +
+              '<strong>Aramana uygun bölüm bulunamadı</strong>' +
+              '<p style="font-size:13px;color:var(--text-secondary)">Farklı bir kelime dene veya departman filtresini "Tümü" yap.</p>' +
+            '</div>';
+          return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "otel-grid";
+
+        filteredSections.forEach(function (sec) {
+          const doneCount = sec.phrases.filter(function (p) { return learnedPhrases.has(p.id); }).length;
+          const pct = Math.round((doneCount / sec.phrases.length) * 100);
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "card card-interactive section-card";
+          card.innerHTML =
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%">' +
+              '<span class="badge badge--subtle">' + sec.dept + '</span>' +
+              (sec.pro ? '<span class="badge badge--pro">PRO</span>' : '') +
+            '</div>' +
+            '<div style="font-size:17px;font-weight:800">' + sec.title + '</div>' +
+            '<div style="font-size:12.5px;color:var(--text-secondary);font-weight:600">' + sec.meta + '</div>' +
+            '<div style="width:100%;margin-top:4px">' +
+              '<div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:4px">' +
+                '<span>' + doneCount + '/' + sec.phrases.length + ' öğrenildi</span><span>%' + pct + '</span>' +
+              '</div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+            '</div>';
+          card.addEventListener("click", function () { openOtelDetail(sec.id); });
+          grid.appendChild(card);
+        });
+
+        otelContentArea.innerHTML = "";
+        otelContentArea.appendChild(grid);
+      }
+
+      function openOtelDetail(secId) {
+        haptic(12);
+        activeOtelSectionId = secId;
+        detailLevelFilter = "Tümü";
+        withTransition(function () {
+          otelListView.style.display = "none";
+          otelDetailView.style.display = "flex";
+          renderOtelDetail();
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+      }
+
+      function closeOtelDetail() {
+        haptic(10);
+        withTransition(function () {
+          otelDetailView.style.display = "none";
+          otelListView.style.display = "flex";
+          renderOtelList();
+        });
+      }
+
+      function renderOtelDetail() {
+        const sec = otelSections.find(function (s) { return s.id === activeOtelSectionId; });
+        if (!sec) return;
+        const doneCount = sec.phrases.filter(function (p) { return learnedPhrases.has(p.id); }).length;
+        const list = sec.phrases.filter(function (p) { return detailLevelFilter === "Tümü" || p.level === detailLevelFilter; });
+
+        otelDetailView.innerHTML =
+          '<div class="detail-sticky-bar">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+              '<button class="btn btn--soft" id="backToOtelBtn" type="button" style="padding:7px 12px;font-size:13px">← Bölümlere dön</button>' +
+              '<span class="badge badge--olive">' + doneCount + '/' + sec.phrases.length + ' öğrenildi</span>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+              '<h2 style="font-size:20px;font-weight:800">' + sec.title + '</h2>' +
+              '<div style="display:flex;gap:6px"><span class="badge badge--subtle">' + sec.dept + '</span>' + (sec.pro ? '<span class="badge badge--pro">PRO</span>' : '') + '</div>' +
+            '</div>' +
+            '<div class="filter-strip" id="detailLevelBar"></div>' +
+          '</div>' +
+          '<div class="pamuk-tip">' + pamukSvg("welcome", 48) + '<span>' + sec.tip + '</span></div>' +
+          '<div id="detailPhrasesList" style="display:flex;flex-direction:column;gap:12px"></div>';
+
+        document.getElementById("backToOtelBtn").addEventListener("click", closeOtelDetail);
+
+        const lvlBar = document.getElementById("detailLevelBar");
+        ["Tümü", "Temel", "Profesyonel"].forEach(function (lv) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "filter-pill";
+          b.setAttribute("aria-pressed", lv === detailLevelFilter ? "true" : "false");
+          b.textContent = lv;
+          b.addEventListener("click", function () {
+            haptic(10);
+            detailLevelFilter = lv;
+            renderOtelDetail();
+          });
+          lvlBar.appendChild(b);
+        });
+
+        const listWrap = document.getElementById("detailPhrasesList");
+        list.forEach(function (p) {
+          const isLearned = learnedPhrases.has(p.id);
+          const row = document.createElement("article");
+          row.className = "card phrase-card" + (isLearned ? " is-learned" : "");
+          const safeEn = p.en.replace(/'/g, "\\'");
+          row.innerHTML =
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+              '<span class="badge ' + (p.level === "Temel" ? "badge--olive" : "badge--teal") + '">' + p.level + '</span>' +
+              '<span style="font-size:11.5px;color:var(--text-muted);font-weight:600">' + p.note + '</span>' +
+            '</div>' +
+            '<div style="font-size:16.5px;font-weight:800;line-height:1.35">' + p.en + '</div>' +
+            '<div style="font-size:14px;color:var(--text-secondary);font-weight:500">' + p.tr + '</div>' +
+            '<div class="phrase-actions">' +
+              '<div style="display:flex;gap:8px">' +
+                '<button class="audio-btn" type="button" onclick="speakPhrase(\'' + safeEn + '\', 0.96, this)">' + speakerSvg + ' Dinle</button>' +
+                '<button class="audio-btn audio-btn--slow" type="button" onclick="speakPhrase(\'' + safeEn + '\', 0.72, this)">0.75x Yavaş</button>' +
+              '</div>' +
+              '<button class="learned-btn' + (isLearned ? " is-active" : "") + '" type="button" data-pid="' + p.id + '">' +
+                (isLearned ? "✓ Öğrendim" : "Öğrendim işaretle") +
+              '</button>' +
+            '</div>';
+          row.querySelector(".learned-btn").addEventListener("click", function () {
+            haptic(12);
+            if (learnedPhrases.has(p.id)) learnedPhrases.delete(p.id);
+            else learnedPhrases.add(p.id);
+            renderOtelDetail();
+          });
+          listWrap.appendChild(row);
+        });
+      }
+
+      otelSearchInput.addEventListener("input", function () { otelQuery = otelSearchInput.value; renderOtelList(); });
+      otelSearchClear.addEventListener("click", function () { otelQuery = ""; otelSearchInput.value = ""; renderOtelList(); });
+      document.getElementById("quickCheckinBtn").addEventListener("click", function () { openOtelDetail("checkin"); });
+
+      /* ======================================================================
+         4. EKRAN 2: KELİME KARTLARI (3B FLIP & DESTELER)
+         ====================================================================== */
+      const flashcardDecks = [
+        {
+          id: "today", name: "Bugünün Kartları", desc: "Resepsiyon ve ön büro karması", done: 14, total: 20,
+          cards: [
+            { dept: "Resepsiyon · A1", en: "Complimentary", ipa: "/ˌkɒm.plɪˈmen.tər.i/", tr: "Ücretsiz / Otel ikramı", exEn: "Breakfast is complimentary for all guests.", exTr: "Kahvaltı tüm misafirler için ücretsizdir.", hint: "Kompliman yapmak gibi düşün: otelin misafire yaptığı ücretsiz jest." },
+            { dept: "Resepsiyon · A1", en: "Late check-out", ipa: "/leɪt ˈtʃek.aʊt/", tr: "Geç çıkış", exEn: "Would you like to request a late check-out?", exTr: "Geç çıkış talep etmek ister misiniz?", hint: "Late (geç) + check-out (çıkış): odadan normal saatten sonra ayrılmak." },
+            { dept: "Ödeme · A2", en: "Deposit", ipa: "/dɪˈpɒz.ɪt/", tr: "Depozito / Ön ödeme", exEn: "We require a small deposit upon arrival.", exTr: "Varışta küçük bir depozito rica ediyoruz.", hint: "Türkçedeki 'depozito' ile neredeyse aynı telaffuz." },
+            { dept: "Ön Büro · B1", en: "Occupancy", ipa: "/ˈɒk.jʊ.pən.si/", tr: "Doluluk oranı", exEn: "Our hotel occupancy is ninety percent this week.", exTr: "Bu hafta otelimizin doluluk oranı yüzde doksan.", hint: "Occupied (dolu/meşgul) kelimesinden gelir; otelin ne kadar dolu olduğunu anlatır." },
+            { dept: "Bellboy · A1", en: "Luggage tag", ipa: "/ˈlʌɡ.ɪdʒ tæɡ/", tr: "Bagaj etiketi / fişi", exEn: "Please keep your luggage tag safe.", exTr: "Lütfen bagaj fişinizi saklayınız.", hint: "Bagaja takılan küçük etiket (tag)." },
+            { dept: "Kat Hizmetleri · A2", en: "Vacant", ipa: "/ˈveɪ.kənt/", tr: "Boş / Müsait oda", exEn: "Room 304 is vacant and clean.", exTr: "304 numaralı oda boş ve temiz.", hint: "Vacation (tatil) ile aynı kökten: içi boş, yeni misafire hazır." },
+            { dept: "Kat Hizmetleri · A1", en: "Housekeeping", ipa: "/ˈhaʊsˌkiː.pɪŋ/", tr: "Kat hizmetleri", exEn: "Housekeeping will bring fresh towels.", exTr: "Kat hizmetleri temiz havlu getirecek.", hint: "House (ev/oda) + keeping (bakım): odayı tertemiz tutan ekip." },
+            { dept: "Genel · A2", en: "Amenities", ipa: "/əˈmiː.nə.tiz/", tr: "Oda olanakları / İkramlıklar", exEn: "All rooms include luxury bath amenities.", exTr: "Tüm odalarda lüks banyo ikramlıkları bulunur.", hint: "Şampuan, terlik, kahve seti gibi misafiri mutlu eden tüm ekstralar." }
+          ]
+        },
+        { id: "rec", name: "Resepsiyon Temelleri", desc: "Karşılama, anahtar ve oda bilgileri", done: 38, total: 45, cards: null },
+        { id: "pay", name: "Ödeme ve Fatura", desc: "Kredi kartı, ön provizyon, iade", done: 22, total: 30, cards: null },
+        { id: "fb", name: "Restoran & Mutfak", desc: "Kahvaltı, menü ve alerjenler", done: 31, total: 40, cards: null },
+        { id: "comp", name: "Misafir Şikâyet Yönetimi", desc: "Empati, özür ve hızlı çözüm", done: 12, total: 25, cards: null }
+      ];
+
+      let activeDeck = flashcardDecks[0];
+      let sessionQueue = activeDeck.cards.slice();
+      let isCardFlipped = false;
+      let sessionStats = { good: 0, hard: 0, again: 0, xp: 0 };
+      let knownTotal = 142;
+      let learningTotal = 28;
+
+      const tabSessionBtn = document.getElementById("tabSessionBtn");
+      const tabDecksBtn = document.getElementById("tabDecksBtn");
+      const kelimeSessionView = document.getElementById("kelimeSessionView");
+      const kelimeDecksView = document.getElementById("kelimeDecksView");
+      const kelimeSummaryPill = document.getElementById("kelimeSummaryPill");
+
+      function updateKelimeSummary() {
+        kelimeSummaryPill.textContent = "Biliyorsun: " + knownTotal + " · Öğreniyorsun: " + learningTotal + " · Yeni: 1.715";
+      }
+
+      function setKelimeTab(tab) {
+        haptic(10);
+        const isSession = tab === "session";
+        tabSessionBtn.setAttribute("aria-selected", isSession ? "true" : "false");
+        tabDecksBtn.setAttribute("aria-selected", isSession ? "false" : "true");
+        kelimeSessionView.style.display = isSession ? "flex" : "none";
+        kelimeDecksView.style.display = isSession ? "none" : "flex";
+        if (!isSession) renderDecksView();
+      }
+      tabSessionBtn.addEventListener("click", function () { setKelimeTab("session"); });
+      tabDecksBtn.addEventListener("click", function () { setKelimeTab("decks"); });
+
+      function startDeckSession(deck) {
+        activeDeck = deck;
+        sessionQueue = (deck.cards || flashcardDecks[0].cards).slice();
+        isCardFlipped = false;
+        sessionStats = { good: 0, hard: 0, again: 0, xp: 0 };
+        setKelimeTab("session");
+        renderSessionView();
+      }
+
+      function renderSessionView() {
+        const total = (activeDeck.cards || flashcardDecks[0].cards).length;
+        if (sessionQueue.length === 0) {
+          kelimeSessionView.innerHTML =
+            '<article class="card" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px">' +
+              pamukSvg("celebrate", 84) +
+              '<span class="badge badge--gold">+' + sessionStats.xp + ' XP kazanıldı</span>' +
+              '<h2 style="font-size:22px;font-weight:800">Oturum tamamlandı!</h2>' +
+              '<p style="font-size:14px;color:var(--text-secondary)">' + activeDeck.name + ' destesindeki tüm kartları bitirdin.</p>' +
+              '<div class="deck-stats-3" style="width:100%">' +
+                '<div class="card deck-stat-box"><strong style="font-size:20px;color:var(--olive)">' + sessionStats.good + '</strong><div style="font-size:11.5px;color:var(--text-secondary)">Bildim</div></div>' +
+                '<div class="card deck-stat-box"><strong style="font-size:20px;color:var(--gold-lip)">' + sessionStats.hard + '</strong><div style="font-size:11.5px;color:var(--text-secondary)">Zorlandım</div></div>' +
+                '<div class="card deck-stat-box"><strong style="font-size:20px;color:var(--terracotta)">' + sessionStats.again + '</strong><div style="font-size:11.5px;color:var(--text-secondary)">Tekrar</div></div>' +
+              '</div>' +
+              '<div style="display:flex;gap:10px;width:100%">' +
+                '<button class="btn btn--terracotta" id="restartDeckBtn" type="button" style="flex:1">Oturumu Tekrarla</button>' +
+                '<button class="btn btn--soft" id="goDecksBtn" type="button" style="flex:1">Destelere Geç</button>' +
+              '</div>' +
+            '</article>';
+          document.getElementById("restartDeckBtn").addEventListener("click", function () { startDeckSession(activeDeck); });
+          document.getElementById("goDecksBtn").addEventListener("click", function () { setKelimeTab("decks"); });
+          return;
+        }
+
+        const card = sessionQueue[0];
+        const doneSoFar = Math.min(total, total - sessionQueue.length + 1);
+        const pct = Math.round(((total - sessionQueue.length) / total) * 100);
+        const safeEn = card.en.replace(/'/g, "\\'");
+        const safeEx = card.exEn.replace(/'/g, "\\'");
+
+        kelimeSessionView.innerHTML =
+          '<div style="display:flex;flex-direction:column;gap:6px;max-width:460px;width:100%;margin:0 auto">' +
+            '<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--text-secondary)">' +
+              '<span>' + activeDeck.name + '</span><span>' + doneSoFar + ' / ' + total + '</span>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+          '</div>' +
+          '<div class="flashcard-stage" id="fcStage">' +
+            '<div class="flashcard-3d' + (isCardFlipped ? " is-flipped" : "") + '" id="fc3d" role="button" tabindex="0" aria-label="Kartı çevirmek için dokun">' +
+              /* Ön Yüz */
+              '<div class="flashcard-face">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between">' +
+                  '<span class="badge badge--teal">' + card.dept + '</span>' +
+                  '<button class="audio-btn" type="button" id="fcFrontAudio">' + speakerSvg + ' Dinle</button>' +
+                '</div>' +
+                '<div style="text-align:center;padding:24px 8px">' +
+                  '<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.15">' + card.en + '</div>' +
+                  '<div style="font-size:14px;color:var(--text-muted);margin-top:8px;font-family:monospace">' + card.ipa + '</div>' +
+                '</div>' +
+                '<div style="text-align:center;font-size:12.5px;font-weight:700;color:var(--terracotta)">↻ Çevirmek için karta dokun</div>' +
+              '</div>' +
+              /* Arka Yüz */
+              '<div class="flashcard-face flashcard-face--back">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between">' +
+                  '<span class="badge badge--gold">Türkçe Anlamı</span>' +
+                  '<button class="audio-btn" type="button" id="fcBackAudio">' + speakerSvg + ' Örnek</button>' +
+                '</div>' +
+                '<div>' +
+                  '<div style="font-size:24px;font-weight:800;color:var(--text-primary)">' + card.tr + '</div>' +
+                  '<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-default)">' +
+                    '<div style="font-size:14px;font-weight:700">' + card.exEn + '</div>' +
+                    '<div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px">' + card.exTr + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg-card);border:1.5px solid var(--gold)">' +
+                  pamukSvg("welcome", 42) +
+                  '<div style="font-size:12px;line-height:1.35"><strong style="color:var(--gold-lip)">Hafıza İpucu:</strong> ' + card.hint + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="rating-grid">' +
+            '<button class="rate-btn rate-btn--again" type="button" id="rateAgain"><span>Bilmedim</span><small>Birazdan tekrar</small></button>' +
+            '<button class="rate-btn rate-btn--hard" type="button" id="rateHard"><span>Zorlandım</span><small>Yarın sor · +2 XP</small></button>' +
+            '<button class="rate-btn rate-btn--good" type="button" id="rateGood"><span>Bildim</span><small>4 gün sonra · +5 XP</small></button>' +
+          '</div>';
+
+        const fc3d = document.getElementById("fc3d");
+        fc3d.addEventListener("click", function () {
+          haptic(10);
+          isCardFlipped = !isCardFlipped;
+          fc3d.classList.toggle("is-flipped", isCardFlipped);
+        });
+        fc3d.addEventListener("keydown", function (e) {
+          if (e.key === " " || e.key === "Enter") { e.preventDefault(); fc3d.click(); }
+        });
+
+        document.getElementById("fcFrontAudio").addEventListener("click", function (e) {
+          e.stopPropagation();
+          window.speakPhrase(card.en, 0.94, this);
+        });
+        document.getElementById("fcBackAudio").addEventListener("click", function (e) {
+          e.stopPropagation();
+          window.speakPhrase(card.exEn, 0.94, this);
+        });
+
+        function handleRate(type) {
+          haptic(14);
+          const stage = document.getElementById("fcStage");
+          if (type === "good" || type === "hard") {
+            const pts = type === "good" ? 5 : 2;
+            sessionStats.xp += pts;
+            const pill = document.createElement("div");
+            pill.className = "xp-float";
+            pill.textContent = "+" + pts + " XP";
+            stage.appendChild(pill);
+          }
+          fc3d.classList.add("is-swiping");
+          setTimeout(function () {
+            const current = sessionQueue.shift();
+            if (type === "again") {
+              sessionStats.again++;
+              sessionQueue.splice(Math.min(2, sessionQueue.length), 0, current);
+              showToast("Kart birkaç kart sonra tekrar sorulacak.");
+            } else if (type === "hard") {
+              sessionStats.hard++;
+              learningTotal++;
+            } else {
+              sessionStats.good++;
+              knownTotal++;
+            }
+            updateKelimeSummary();
+            isCardFlipped = false;
+            renderSessionView();
+          }, 190);
+        }
+
+        document.getElementById("rateAgain").addEventListener("click", function () { handleRate("again"); });
+        document.getElementById("rateHard").addEventListener("click", function () { handleRate("hard"); });
+        document.getElementById("rateGood").addEventListener("click", function () { handleRate("good"); });
+      }
+
+      function renderDecksView() {
+        kelimeDecksView.innerHTML =
+          '<div class="deck-stats-3">' +
+            '<div class="card deck-stat-box"><strong style="font-size:22px;color:var(--olive)">' + knownTotal + '</strong><div style="font-size:12px;color:var(--text-secondary)">biliyorsun</div></div>' +
+            '<div class="card deck-stat-box"><strong style="font-size:22px;color:var(--gold-lip)">' + learningTotal + '</strong><div style="font-size:12px;color:var(--text-secondary)">öğreniyorsun</div></div>' +
+            '<div class="card deck-stat-box"><strong style="font-size:22px;color:var(--teal)">1.715</strong><div style="font-size:12px;color:var(--text-secondary)">yeni</div></div>' +
+          '</div>' +
+          '<div id="decksListWrap" style="display:flex;flex-direction:column;gap:12px"></div>';
+
+        const wrap = document.getElementById("decksListWrap");
+        flashcardDecks.forEach(function (d) {
+          const pct = Math.round((d.done / d.total) * 100);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "card card-interactive";
+          btn.style.display = "flex";
+          btn.style.flexDirection = "column";
+          btn.style.gap = "8px";
+          btn.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;width:100%">' +
+              '<strong style="font-size:16px">' + d.name + '</strong>' +
+              '<span class="badge badge--terracotta">Çalış →</span>' +
+            '</div>' +
+            '<p style="font-size:13px;color:var(--text-secondary)">' + d.desc + '</p>' +
+            '<div style="width:100%">' +
+              '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);font-weight:700;margin-bottom:4px"><span>' + d.done + ' / ' + d.total + ' kart</span><span>%' + pct + '</span></div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+            '</div>';
+          btn.addEventListener("click", function () { startDeckSession(d); });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ======================================================================
+         5. EKRAN 3: YARIŞ (GÜNÜN YARIŞMASI, LİG, UNVAN MERDİVENİ, ROZETLER)
+         ====================================================================== */
+      document.getElementById("yarisPamukWrap").innerHTML = pamukSvg("celebrate", 76);
+
+      let myLeagueXp = 315;
+      const leagueMembers = [
+        { name: "Zeynep K.", dept: "Resepsiyon", xp: 420, initials: "ZK", color: "#D69524" },
+        { name: "Mert A.", dept: "Ön Büro", xp: 385, initials: "MA", color: "#2B6F7E" },
+        { name: "Selin D.", dept: "Rezervasyon", xp: 360, initials: "SD", color: "#C85A32" },
+        { name: "Sen", dept: "Resepsiyon", xp: 315, initials: "SN", color: "#C85A32", isMe: true },
+        { name: "Emre T.", dept: "Restoran", xp: 290, initials: "ET", color: "#586F42" },
+        { name: "Ayşe B.", dept: "Kat Hizmetleri", xp: 265, initials: "AB", color: "#7A4B76" },
+        { name: "Can Y.", dept: "Satış", xp: 240, initials: "CY", color: "#6B5E52" },
+        { name: "Elif N.", dept: "Teknik Servis", xp: 210, initials: "EN", color: "#2B6F7E" }
+      ];
+
+      function renderLeague() {
+        const sorted = leagueMembers.map(function (m) {
+          return m.isMe ? Object.assign({}, m, { xp: myLeagueXp }) : m;
+        }).sort(function (a, b) { return b.xp - a.xp; });
+
+        document.getElementById("myLeagueXpBadge").textContent = "Senin XP: " + myLeagueXp;
+
+        const podium = document.getElementById("leaguePodium");
+        const order = [1, 0, 2]; // 2., 1., 3.
+        podium.innerHTML = order.map(function (idx) {
+          const p = sorted[idx];
+          const rank = idx + 1;
+          return '<div class="podium-col">' +
+            (rank === 1 ? '<span style="font-size:16px" aria-hidden="true">👑</span>' : '') +
+            '<div class="podium-avatar" style="background:' + p.color + '">' + p.initials + '</div>' +
+            '<div style="font-size:12.5px;font-weight:800;line-height:1.2">' + p.name + '</div>' +
+            '<div style="font-size:10.5px;color:var(--text-muted);font-weight:600">' + p.dept + '</div>' +
+            '<div class="podium-pedestal podium-pedestal--' + rank + '">' +
+              '<span style="font-size:18px">' + rank + '</span>' +
+              '<span style="font-size:11.5px">' + p.xp + ' XP</span>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        const listEl = document.getElementById("leagueList");
+        listEl.innerHTML = sorted.slice(3).map(function (m, i) {
+          const rank = i + 4;
+          return '<div class="league-row' + (m.isMe ? " league-row--me" : "") + '">' +
+            '<div style="display:flex;align-items:center;gap:10px">' +
+              '<strong style="width:20px;text-align:center;color:var(--text-muted)">' + rank + '</strong>' +
+              '<div><strong style="font-size:14px">' + m.name + (m.isMe ? ' <span class="badge badge--terracotta" style="margin-left:4px">Sen</span>' : '') + '</strong>' +
+              '<div style="font-size:11.5px;color:var(--text-muted)">' + m.dept + '</div></div>' +
+            '</div>' +
+            '<strong style="font-size:14px;color:var(--terracotta)">' + m.xp + ' XP</strong>' +
+          '</div>';
+        }).join("");
+      }
+
+      /* Günün Yarışması 3 Soruluk Mini Tur Modalı */
+      const dailyMiniQs = [
+        { q: "Misafire ücretsiz oda yükseltmesi yaptığını nasıl söylersin?", opts: ["It is complimentary.", "It is deposit.", "It is vacant."], ans: 0 },
+        { q: "'Geç çıkış' ifadesinin İngilizcesi hangisidir?", opts: ["Early arrival", "Late check-out", "Room rate"], ans: 1 },
+        { q: "Pasaport istemenin en nazik yolu hangisidir?", opts: ["Give passport.", "May I see your passport, please?", "Where is passport?"], ans: 1 }
+      ];
+
+      document.getElementById("openDailyChallengeBtn").addEventListener("click", function () {
+        haptic(12);
+        let qIdx = 0;
+        let earned = 0;
+        function renderMiniQ() {
+          if (qIdx >= dailyMiniQs.length) {
+            myLeagueXp += earned;
+            renderLeague();
+            openModal(
+              '<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">' +
+                pamukSvg("celebrate", 76) +
+                '<span class="badge badge--gold">+' + earned + ' XP eklendi</span>' +
+                '<h2 id="modalTitle" style="font-size:20px;font-weight:800">Mini Tur Tamamlandı!</h2>' +
+                '<p style="font-size:13.5px;color:var(--text-secondary)">Haftalık lig puanın güncellendi: <strong>' + myLeagueXp + ' XP</strong>.</p>' +
+                '<button class="btn btn--olive" type="button" id="closeMiniBtn" style="width:100%">Harika, Kapat</button>' +
+              '</div>'
+            );
+            document.getElementById("closeMiniBtn").addEventListener("click", closeModal);
+            return;
+          }
+          const item = dailyMiniQs[qIdx];
+          openModal(
+            '<div style="display:flex;justify-content:space-between;align-items:center">' +
+              '<span class="badge badge--terracotta">Günün Yarışması · ' + (qIdx + 1) + '/3</span>' +
+              '<span style="font-size:12px;color:var(--olive);font-weight:700">Süre yok</span>' +
+            '</div>' +
+            '<h2 id="modalTitle" style="font-size:17px;font-weight:800">' + item.q + '</h2>' +
+            '<div style="display:flex;flex-direction:column;gap:8px" id="miniOpts">' +
+              item.opts.map(function (o, i) {
+                return '<button class="mini-choice" type="button" data-i="' + i + '">' + o + '</button>';
+              }).join("") +
+            '</div>' +
+            '<button class="btn btn--ghost" type="button" id="cancelMiniBtn" style="align-self:center;font-size:13px">Vazgeç</button>'
+          );
+          document.getElementById("cancelMiniBtn").addEventListener("click", closeModal);
+          document.querySelectorAll("#miniOpts .mini-choice").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const pick = Number(btn.dataset.i);
+              haptic(12);
+              if (pick === item.ans) {
+                btn.classList.add("is-correct");
+                earned += 3;
+                showToast("Doğru! +3 XP");
+              } else {
+                btn.classList.add("is-wrong");
+                showToast("Doğru cevap: " + item.opts[item.ans]);
+              }
+              setTimeout(function () { qIdx++; renderMiniQ(); }, 650);
+            });
+          });
+        }
+        renderMiniQ();
+      });
+
+      /* Unvan Merdiveni */
+      const titlesData = [
+        { name: "Kayıp Turist", xp: "0 XP", status: "done", desc: "Yolculuğun ilk adımı. Temel selamlaşmaları tamamladın." },
+        { name: "Anahtar Avcısı", xp: "150 XP", status: "active", desc: "Aktif unvanın! Bir sonraki unvana sadece 35 XP kaldı (315 / 350 XP)." },
+        { name: "Resepsiyon Çırağı", xp: "350 XP", status: "next", desc: "Check-in ve temel misafir sorularını akıcı yanıtlar." },
+        { name: "Check-in Ninjası", xp: "750 XP", status: "locked", desc: "Yoğun sezon girişlerini sıfır stresle yönetir." },
+        { name: "Lobi Diplomatı", xp: "1.500 XP", status: "locked", desc: "Şikâyet yönetimi ve VIP iletişiminde usta." },
+        { name: "Grand Concierge", xp: "3.000 XP", status: "locked", desc: "Solis Akademi'nin en yüksek onur unvanı." }
+      ];
+
+      const ladderEl = document.getElementById("titleLadder");
+      titlesData.forEach(function (t, i) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ladder-step" + (t.status === "active" ? " ladder-step--active" : "") + (t.status === "done" ? " ladder-step--done" : "");
+        btn.innerHTML =
+          '<div class="ladder-dot">' + (t.status === "done" ? "✓" : (i + 1)) + '</div>' +
+          '<div style="flex:1">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
+              '<strong style="font-size:15px">' + t.name + '</strong>' +
+              '<span style="font-size:12px;font-weight:700;color:var(--text-muted)">' + t.xp + '</span>' +
+            '</div>' +
+            (t.status === "active"
+              ? '<div class="progress-track" style="margin-top:6px"><div class="progress-fill" style="width:90%"></div></div>'
+              : '') +
+          '</div>';
+        btn.addEventListener("click", function () {
+          haptic(10);
+          showToast(t.name + ": " + t.desc);
+        });
+        ladderEl.appendChild(btn);
+      });
+
+      /* Rozet Vitrini */
+      const badgesData = [
+        { id: "b1", name: "İlk Check-in", state: "earned", sub: "12 Kas 2026", desc: "İlk resepsiyon bölümünü tamamladın.", icon: "🔑" },
+        { id: "b2", name: "7 Günlük Seri", state: "earned", sub: "28 Kas 2026", desc: "7 gün üst üste pratik yaptın.", icon: "🔥" },
+        { id: "b3", name: "Gece Vardiyası Dostu", state: "earned", sub: "2 Ara 2026", desc: "Gece vardiyası cümlelerini bitirdin.", icon: "🌙" },
+        { id: "b4", name: "Ege Misafirperveri", state: "legendary", sub: "EFSANE", desc: "100 otel cümlesini sesli dinleyip pekiştirdin.", icon: "☀️" },
+        { id: "b5", name: "Pamuk'un Favorisi", state: "legendary", sub: "EFSANE", desc: "Haftalık ligde ilk 3'e girerek altın pati kazandın.", icon: "🐾" },
+        { id: "b6", name: "30 Günlük Seri", state: "locked", sub: "7 / 30 gün", pct: 23, desc: "30 gün aralıksız pratik yaparak açılır.", icon: "🔒" },
+        { id: "b7", name: "500 Kelime", state: "locked", sub: "142 / 500", pct: 28, desc: "500 kelimeyi 'Bildim' olarak işaretle.", icon: "🔒" },
+        { id: "b8", name: "Bulmaca Kurdu", state: "locked", sub: "2 / 10", pct: 20, desc: "10 farklı bulmacayı tamamla.", icon: "🔒" }
+      ];
+
+      let badgeFilter = "Tümü";
+      const badgeFilterBar = document.getElementById("badgeFilterBar");
+      const badgeGrid = document.getElementById("badgeGrid");
+
+      function renderBadges() {
+        badgeFilterBar.innerHTML = "";
+        ["Tümü", "Kazanılan", "Efsane", "Kilitli"].forEach(function (f) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "filter-pill";
+          b.setAttribute("aria-pressed", f === badgeFilter ? "true" : "false");
+          b.textContent = f;
+          b.addEventListener("click", function () { haptic(10); badgeFilter = f; renderBadges(); });
+          badgeFilterBar.appendChild(b);
+        });
+
+        const list = badgesData.filter(function (x) {
+          if (badgeFilter === "Tümü") return true;
+          if (badgeFilter === "Kazanılan") return x.state === "earned";
+          if (badgeFilter === "Efsane") return x.state === "legendary";
+          return x.state === "locked";
+        });
+
+        badgeGrid.innerHTML = "";
+        list.forEach(function (bg) {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "trophy-card" + (bg.state === "legendary" ? " trophy-card--legendary" : "") + (bg.state === "locked" ? " trophy-card--locked" : "");
+          card.innerHTML =
+            '<div style="font-size:28px" aria-hidden="true">' + bg.icon + '</div>' +
+            (bg.state === "legendary" ? '<span class="badge badge--gold">EFSANE</span>' : '') +
+            '<strong style="font-size:13.5px;line-height:1.25">' + bg.name + '</strong>' +
+            '<span style="font-size:11.5px;color:var(--text-muted);font-weight:700">' + bg.sub + '</span>' +
+            (bg.state === "locked" ? '<div class="progress-track" style="width:100%"><div class="progress-fill" style="width:' + bg.pct + '%"></div></div>' : '');
+          card.addEventListener("click", function () {
+            haptic(10);
+            openModal(
+              '<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">' +
+                '<div style="font-size:42px">' + bg.icon + '</div>' +
+                '<span class="badge ' + (bg.state === "legendary" ? "badge--gold" : bg.state === "earned" ? "badge--olive" : "badge--subtle") + '">' +
+                  (bg.state === "legendary" ? "EFSANE ROZET" : bg.state === "earned" ? "Kazanıldı · " + bg.sub : "Kilitli · " + bg.sub) +
+                '</span>' +
+                '<h2 id="modalTitle" style="font-size:20px;font-weight:800">' + bg.name + '</h2>' +
+                '<p style="font-size:14px;color:var(--text-secondary)">' + bg.desc + '</p>' +
+                '<button class="btn btn--soft" type="button" id="closeBadgeModal" style="width:100%;margin-top:6px">Kapat</button>' +
+              '</div>'
+            );
+            document.getElementById("closeBadgeModal").addEventListener("click", closeModal);
+          });
+          badgeGrid.appendChild(card);
+        });
+      }
+
+      /* ======================================================================
+         6. EKRAN 4: BULMACA (KİLİT AÇMA ANİMASYONU & 8x8 KELİME AVI IZGARASI)
+         ====================================================================== */
+      const puzzlesData = [
+        { id: "resepsiyon", title: "Resepsiyon Avı", meta: "Kelime avı · A1", unlocked: true, hasBoard: true },
+        { id: "kahvalti", title: "Kahvaltı Masası", meta: "Kelime avı · A1", unlocked: true, hasBoard: true },
+        { id: "temizlik", title: "Oda Temizliği", meta: "Kelime avı · A2", unlocked: false, hasBoard: true },
+        { id: "restoran", title: "Restoranda Karışıklık", meta: "Harf karmaca · A1", unlocked: false, hasBoard: false },
+        { id: "ayvalik", title: "Ayvalık Karmacası", meta: "Harf karmaca · A2", unlocked: false, hasBoard: false },
+        { id: "cengel", title: "Otel Çengeli", meta: "Çengel bulmaca · B1", unlocked: false, hasBoard: false }
+      ];
+
+      /* Programatik 8x8 Izgara Üretici (100% çakışmasız ve doğrulanmış koordinatlar) */
+      function buildMatrix(words, filler) {
+        const grid = Array.from({ length: 8 }, function () { return Array(8).fill(""); });
+        words.forEach(function (w) {
+          for (let i = 0; i < w.word.length; i++) {
+            grid[w.r + w.dr * i][w.c + w.dc * i] = w.word[i];
+          }
+        });
+        let fIdx = 0;
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            if (!grid[r][c]) {
+              grid[r][c] = filler[fIdx % filler.length];
+              fIdx++;
+            }
+          }
+        }
+        return grid;
+      }
+
+      const wsBoards = {
+        resepsiyon: {
+          title: "Resepsiyon Avı", badge: "Kelime avı · A1",
+          words: [
+            { word: "KEY", tr: "Anahtar", r: 0, c: 0, dr: 0, dc: 1 },
+            { word: "LOBBY", tr: "Lobi", r: 1, c: 2, dr: 0, dc: 1 },
+            { word: "GUEST", tr: "Misafir", r: 2, c: 0, dr: 1, dc: 0 },
+            { word: "ROOM", tr: "Oda", r: 3, c: 3, dr: 0, dc: 1 },
+            { word: "WIFI", tr: "İnternet", r: 5, c: 2, dr: 0, dc: 1 },
+            { word: "BILL", tr: "Fatura", r: 7, c: 4, dr: 0, dc: 1 }
+          ],
+          filler: "MNPRSTACDEHIKLNOUVZABDFGJKMNPQRSTWXY"
+        },
+        kahvalti: {
+          title: "Kahvaltı Masası", badge: "Kelime avı · A1",
+          words: [
+            { word: "TEA", tr: "Çay", r: 0, c: 1, dr: 0, dc: 1 },
+            { word: "COFFEE", tr: "Kahve", r: 1, c: 0, dr: 0, dc: 1 },
+            { word: "BREAD", tr: "Ekmek", r: 2, c: 7, dr: 1, dc: 0 },
+            { word: "EGG", tr: "Yumurta", r: 3, c: 1, dr: 0, dc: 1 },
+            { word: "HONEY", tr: "Bal", r: 5, c: 0, dr: 0, dc: 1 },
+            { word: "OLIVE", tr: "Zeytin", r: 7, c: 2, dr: 0, dc: 1 }
+          ],
+          filler: "KLMPQRSTUVXYZABCDFGHJMNPRSTW"
+        },
+        temizlik: {
+          title: "Oda Temizliği", badge: "Kelime avı · A2",
+          words: [
+            { word: "TOWEL", tr: "Havlu", r: 0, c: 2, dr: 0, dc: 1 },
+            { word: "SOAP", tr: "Sabun", r: 1, c: 0, dr: 1, dc: 0 },
+            { word: "PILLOW", tr: "Yastık", r: 2, c: 2, dr: 0, dc: 1 },
+            { word: "SHEET", tr: "Çarşaf", r: 4, c: 3, dr: 0, dc: 1 },
+            { word: "CLEAN", tr: "Temiz", r: 6, c: 0, dr: 0, dc: 1 },
+            { word: "BED", tr: "Yatak", r: 7, c: 5, dr: 0, dc: 1 }
+          ],
+          filler: "MNPRSTUVZABDFGHJKLOQWXY"
+        }
+      };
+
+      let activeBoardId = "resepsiyon";
+      let foundWordsMap = { resepsiyon: new Set(), kahvalti: new Set(), temizlik: new Set() };
+      let currentMatrix = [];
+      let dragStart = null;
+      let tapStart = null;
+      let selectingCells = [];
+
+      const puzzleCardsGrid = document.getElementById("puzzleCardsGrid");
+      const puzzleUnlockCount = document.getElementById("puzzleUnlockCount");
+      const wsBoardEl = document.getElementById("wsBoard");
+      const wsWordBankEl = document.getElementById("wsWordBank");
+      const wsBoardSwitcher = document.getElementById("wsBoardSwitcher");
+      const wsCompleteBanner = document.getElementById("wsCompleteBanner");
+
+      function renderPuzzleCards() {
+        const unlockedCount = puzzlesData.filter(function (p) { return p.unlocked; }).length;
+        puzzleUnlockCount.textContent = "Açık: " + unlockedCount + " / " + puzzlesData.length;
+        puzzleCardsGrid.innerHTML = "";
+
+        puzzlesData.forEach(function (p) {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "puzzle-card" + (!p.unlocked ? " puzzle-card--locked" : "") + (p.id === activeBoardId ? " puzzle-card--active-board" : "");
+          card.innerHTML =
+            '<span class="badge ' + (p.unlocked ? "badge--olive" : "badge--subtle") + '">' + p.meta + '</span>' +
+            '<strong style="font-size:15.5px;line-height:1.25">' + p.title + '</strong>' +
+            '<span style="font-size:12px;color:var(--text-secondary);font-weight:600;margin-top:auto">' +
+              (p.unlocked ? (p.hasBoard ? "Oynanabilir · 6 kelime →" : "Açık · Yakında") : "Açmak için dokun") +
+            '</span>' +
+            (!p.unlocked
+              ? '<div class="lock-overlay">' +
+                  '<svg class="lock-svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                    '<path class="lock-shackle" d="M7 11V7a5 5 0 0 1 10 0v4"/>' +
+                    '<rect x="3" y="11" width="18" height="11" rx="2.5" fill="var(--bg-card)"/>' +
+                    '<circle cx="12" cy="16" r="1.4" fill="var(--terracotta)"/>' +
+                  '</svg>' +
+                  '<span class="badge badge--terracotta">Kilidi Aç</span>' +
+                '</div>'
+              : '');
+
+          card.addEventListener("click", function () {
+            if (!p.unlocked) {
+              haptic([15, 30, 20]);
+              card.classList.add("is-unlocking");
+              const ripple = document.createElement("span");
+              ripple.className = "sun-ripple";
+              card.appendChild(ripple);
+              setTimeout(function () {
+                p.unlocked = true;
+                if (p.hasBoard) activeBoardId = p.id;
+                renderPuzzleCards();
+                renderWordSearch();
+                showToast("Bulmaca kilidi açıldı! Artık çözebilirsin.");
+                const newly = puzzleCardsGrid.querySelectorAll(".puzzle-card")[puzzlesData.indexOf(p)];
+                newly && newly.classList.add("is-just-unlocked");
+              }, 390);
+            } else if (p.hasBoard) {
+              haptic(10);
+              activeBoardId = p.id;
+              renderPuzzleCards();
+              renderWordSearch();
+              document.getElementById("wordSearchSection").scrollIntoView({ behavior: "smooth", block: "start" });
+            } else {
+              haptic(10);
+              showToast(p.title + " açıldı! Bu bulmaca türü bir sonraki güncellemede oynanabilecek.");
+            }
+          });
+          puzzleCardsGrid.appendChild(card);
+        });
+      }
+
+      function getLineCells(r1, c1, r2, c2) {
+        const dr = r2 - r1;
+        const dc = c2 - c1;
+        const stepR = Math.sign(dr);
+        const stepC = Math.sign(dc);
+        if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return null;
+        const len = Math.max(Math.abs(dr), Math.abs(dc));
+        const cells = [];
+        for (let i = 0; i <= len; i++) {
+          cells.push([r1 + stepR * i, c1 + stepC * i]);
+        }
+        return cells;
+      }
+
+      function renderWordSearch() {
+        const board = wsBoards[activeBoardId];
+        const foundSet = foundWordsMap[activeBoardId];
+        currentMatrix = buildMatrix(board.words, board.filler);
+
+        document.getElementById("wsTitle").textContent = board.title;
+        document.getElementById("wsLevelBadge").textContent = board.badge;
+        document.getElementById("wsFoundCounter").textContent = "Bulunan: " + foundSet.size + " / " + board.words.length + " kelime";
+
+        /* Açık Kelime Avı Seçici */
+        wsBoardSwitcher.innerHTML = "";
+        puzzlesData.filter(function (p) { return p.unlocked && p.hasBoard; }).forEach(function (p) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "filter-pill";
+          b.setAttribute("aria-pressed", p.id === activeBoardId ? "true" : "false");
+          b.textContent = p.title;
+          b.addEventListener("click", function () {
+            haptic(10);
+            activeBoardId = p.id;
+            tapStart = null;
+            renderPuzzleCards();
+            renderWordSearch();
+          });
+          wsBoardSwitcher.appendChild(b);
+        });
+
+        /* Hücre renk haritası (bulunan kelimeler için) */
+        const cellColorMap = {};
+        board.words.forEach(function (w, wIdx) {
+          if (foundSet.has(w.word)) {
+            for (let i = 0; i < w.word.length; i++) {
+              cellColorMap[(w.r + w.dr * i) + "," + (w.c + w.dc * i)] = wIdx % 6;
+            }
+          }
+        });
+
+        wsBoardEl.innerHTML = "";
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const cell = document.createElement("div");
+            cell.className = "ws-cell";
+            cell.dataset.r = r;
+            cell.dataset.c = c;
+            cell.textContent = currentMatrix[r][c];
+            const colorIdx = cellColorMap[r + "," + c];
+            if (colorIdx !== undefined) cell.classList.add("found-" + colorIdx);
+            wsBoardEl.appendChild(cell);
+          }
+        }
+
+        /* Kelime Bankası */
+        wsWordBankEl.innerHTML = board.words.map(function (w) {
+          const isFound = foundSet.has(w.word);
+          return '<div class="word-chip' + (isFound ? " is-found" : "") + '">' +
+            '<div><strong class="word-en">' + w.word + '</strong><div style="font-size:11px;color:var(--text-secondary)">' + w.tr + '</div></div>' +
+            '<button class="audio-btn" type="button" style="height:28px;padding:0 8px" aria-label="' + w.word + ' dinle" onclick="speakPhrase(\'' + w.word.toLowerCase() + '\', 0.92, this)">' + speakerSvg + '</button>' +
+          '</div>';
+        }).join("");
+
+        /* Tamamlandı Kutlaması */
+        if (foundSet.size === board.words.length) {
+          wsCompleteBanner.style.display = "block";
+          wsCompleteBanner.innerHTML =
+            '<div class="pamuk-tip" style="background:var(--olive-soft);border-color:var(--olive)">' +
+              pamukSvg("celebrate", 56) +
+              '<div><strong style="color:var(--olive);display:block">Harika! Tüm kelimeleri buldun · +15 XP</strong><span>Süre baskısı olmadan harika bir iş çıkardın.</span></div>' +
+            '</div>';
+        } else {
+          wsCompleteBanner.style.display = "none";
+        }
+      }
+
+      function highlightSelection(cells) {
+        wsBoardEl.querySelectorAll(".ws-cell.is-selecting").forEach(function (el) { el.classList.remove("is-selecting"); });
+        selectingCells = cells || [];
+        selectingCells.forEach(function (pair) {
+          const el = wsBoardEl.querySelector('.ws-cell[data-r="' + pair[0] + '"][data-c="' + pair[1] + '"]');
+          el && el.classList.add("is-selecting");
+        });
+      }
+
+      function checkSelectedWord(cells) {
+        if (!cells || cells.length < 2) return false;
+        const str = cells.map(function (p) { return currentMatrix[p[0]][p[1]]; }).join("");
+        const rev = str.split("").reverse().join("");
+        const board = wsBoards[activeBoardId];
+        const foundSet = foundWordsMap[activeBoardId];
+        const match = board.words.find(function (w) { return !foundSet.has(w.word) && (w.word === str || w.word === rev); });
+        if (match) {
+          haptic([14, 24, 14]);
+          foundSet.add(match.word);
+          showToast("Bulundu: " + match.word + " (" + match.tr + ")");
+          renderWordSearch();
+          return true;
+        }
+        return false;
+      }
+
+      /* Sürükle + İki Dokunuş Seçimi */
+      wsBoardEl.addEventListener("pointerdown", function (e) {
+        const cell = e.target.closest(".ws-cell");
+        if (!cell) return;
+        e.preventDefault();
+        const r = Number(cell.dataset.r), c = Number(cell.dataset.c);
+        dragStart = [r, c];
+        highlightSelection([[r, c]]);
+      });
+
+      wsBoardEl.addEventListener("pointermove", function (e) {
+        if (!dragStart) return;
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const cell = el && el.closest && el.closest(".ws-cell");
+        if (!cell) return;
+        const line = getLineCells(dragStart[0], dragStart[1], Number(cell.dataset.r), Number(cell.dataset.c));
+        if (line) highlightSelection(line);
+      });
+
+      window.addEventListener("pointerup", function () {
+        if (!dragStart) return;
+        const cells = selectingCells.slice();
+        const start = dragStart;
+        dragStart = null;
+
+        if (cells.length >= 2) {
+          tapStart = null;
+          if (!checkSelectedWord(cells)) highlightSelection([]);
+        } else {
+          /* İki dokunuş modu */
+          if (!tapStart) {
+            tapStart = start;
+            highlightSelection([start]);
+          } else {
+            const line = getLineCells(tapStart[0], tapStart[1], start[0], start[1]);
+            tapStart = null;
+            if (!line || !checkSelectedWord(line)) highlightSelection([]);
+          }
+        }
+      });
+
+      document.getElementById("wsHintBtn").addEventListener("click", function () {
+        haptic(10);
+        const board = wsBoards[activeBoardId];
+        const foundSet = foundWordsMap[activeBoardId];
+        const nextW = board.words.find(function (w) { return !foundSet.has(w.word); });
+        if (!nextW) { showToast("Tüm kelimeleri zaten buldun!"); return; }
+        const cell = wsBoardEl.querySelector('.ws-cell[data-r="' + nextW.r + '"][data-c="' + nextW.c + '"]');
+        if (cell) {
+          cell.classList.remove("is-hint");
+          void cell.offsetWidth;
+          cell.classList.add("is-hint");
+          showToast("İpucu: '" + nextW.tr + "' kelimesinin ilk harfi parladı!");
+        }
+      });
+
+      document.getElementById("wsResetBtn").addEventListener("click", function () {
+        haptic(10);
+        foundWordsMap[activeBoardId] = new Set();
+        tapStart = null;
+        renderWordSearch();
+        showToast("Izgara sıfırlandı.");
+      });
+
+      /* Başlangıç Render */
+      renderOtelDepts();
+      renderOtelList();
+      renderSessionView();
+      renderLeague();
+      renderBadges();
+      renderPuzzleCards();
+      renderWordSearch();
+    })();
+  </script>
+</body>
+</html>

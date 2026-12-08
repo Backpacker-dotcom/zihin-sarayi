@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light" data-reduced-motion="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Solis · Hareket Vitrini — Ege Güneşi Sistemi</title>
+  <style>
+    /* ==========================================================================
+       1. TASARIM SİSTEMİ & HAREKET TOKEN'LARI (EGE GÜNEŞİ)
+       ========================================================================== */
+    :root {
+      /* Sistem Yazı Tipleri */
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Açık Tema — Ege Güneşi */
+      --bg-canvas: #FAF6EE;
+      --bg-card: #FFFFFF;
+      --bg-card-warm: #FFFDF9;
+      --bg-subtle: #F2EAE0;
+      --bg-glass: rgba(250, 246, 238, 0.86);
+      --border-default: #E6DCCE;
+      --border-lip: #D4C6B4;
+
+      --text-primary: #2A241E;
+      --text-secondary: #6B6157;
+      --text-muted: #8C8074;
+      --text-on-accent: #FFFFFF;
+
+      --terracotta: #C85A32;
+      --terracotta-lip: #9E4221;
+      --terracotta-soft: #FBEAE2;
+
+      --olive: #56663A;
+      --olive-lip: #3E4A29;
+      --olive-soft: #EBF0E2;
+
+      --gold: #D99B26;
+      --gold-lip: #AE7916;
+      --gold-soft: #FDF3DC;
+
+      --aegean: #3B7A8C;
+      --aegean-lip: #295967;
+      --aegean-soft: #E5F1F4;
+
+      --coral-gentle: #C46A5A;
+      --coral-gentle-soft: #FAF0ED;
+
+      --pamuk-halo: #F4E9D8;
+      --skeleton-base: #EDE4D8;
+      --skeleton-shine: #FAF6EE;
+
+      /* Boşluklar */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      /* Köşe Yarıçapları */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
+
+      /* Gölgeler */
+      --shadow-sm: 0 2px 8px rgba(42, 36, 30, 0.05);
+      --shadow-md: 0 8px 24px rgba(42, 36, 30, 0.07);
+      --shadow-lg: 0 14px 36px rgba(42, 36, 30, 0.12);
+
+      /* Hareket Süreleri (--dur-*) */
+      --dur-press: 130ms;
+      --dur-reduced: 180ms;
+      --dur-correct: 420ms;
+      --dur-check-draw: 360ms;
+      --dur-gentle-nudge: 440ms;
+      --dur-hint-reveal: 320ms;
+      --dur-xp-ring: 720ms;
+      --dur-xp-float: 750ms;
+      --dur-level-up: 680ms;
+      --dur-sunburst: 8000ms;
+      --dur-streak-ignite: 560ms;
+      --dur-streak-digit: 420ms;
+      --dur-badge-unlock: 640ms;
+      --dur-sheen: 900ms;
+      --dur-lesson-celebrate: 620ms;
+      --dur-pamuk-hop: 760ms;
+      --dur-tab-indicator: 360ms;
+      --dur-tab-content: 280ms;
+      --dur-card-enter: 460ms;
+      --dur-card-expand: 380ms;
+      --dur-card-stagger: 75ms;
+      --dur-skeleton-shimmer: 1500ms;
+      --dur-skeleton-reveal: 360ms;
+
+      /* Geçiş Eğrileri (--ease-*) */
+      --ease-spring-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-gentle-sway: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      --ease-xp-fill: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-celebrate: cubic-bezier(0.28, 1.48, 0.52, 1);
+      --ease-flame-bounce: cubic-bezier(0.32, 1.62, 0.56, 1);
+      --ease-badge-pop: cubic-bezier(0.34, 1.52, 0.64, 1);
+      --ease-pamuk-joy: cubic-bezier(0.36, 1.58, 0.58, 1);
+      --ease-tab-spring: cubic-bezier(0.32, 1.38, 0.58, 1);
+      --ease-card-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-shimmer: linear;
+    }
+
+    /* Koyu Tema — Sıcak Ege Gecesi */
+    [data-theme="dark"] {
+      --bg-canvas: #181512;
+      --bg-card: #231F1B;
+      --bg-card-warm: #28231E;
+      --bg-subtle: #2D2722;
+      --bg-glass: rgba(24, 21, 18, 0.86);
+      --border-default: #3A332C;
+      --border-lip: #100E0C;
+
+      --text-primary: #F5EFE6;
+      --text-secondary: #B5AA9C;
+      --text-muted: #8C8175;
+      --text-on-accent: #FFFFFF;
+
+      --terracotta: #E0724A;
+      --terracotta-lip: #A64825;
+      --terracotta-soft: rgba(224, 114, 74, 0.18);
+
+      --olive: #849B5C;
+      --olive-lip: #556739;
+      --olive-soft: rgba(132, 155, 92, 0.18);
+
+      --gold: #F0B849;
+      --gold-lip: #AE7E1D;
+      --gold-soft: rgba(240, 184, 73, 0.18);
+
+      --aegean: #5CA4B8;
+      --aegean-lip: #356D7D;
+      --aegean-soft: rgba(92, 164, 184, 0.18);
+
+      --coral-gentle: #E08A7B;
+      --coral-gentle-soft: rgba(224, 138, 123, 0.16);
+
+      --pamuk-halo: #312A24;
+      --skeleton-base: #302A24;
+      --skeleton-shine: #3E362E;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.56);
+    }
+
+    /* ==========================================================================
+       2. TEMEL SIFIRLAMA & GÖVDE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 92% 4%, var(--gold-soft), transparent 34%),
+        radial-gradient(circle at 6% 20%, var(--terracotta-soft), transparent 32%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.48;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. ÜST KONTROL ÇUBUĞU (STICKY, BUZLU CAM) & TOKEN TABLOSU
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-default);
+      padding: 10px var(--space-4);
+      view-transition-name: top-bar;
+    }
+
+    @supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
+      .top-bar {
+        background: var(--bg-glass);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+    }
+
+    .top-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 0 var(--terracotta-lip);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      box-shadow: 0 2px 0 var(--border-lip);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: transform var(--dur-press) var(--ease-spring-pop), background-color 180ms ease, border-color 180ms ease;
+    }
+    .ctrl-pill:active { transform: translateY(2px); box-shadow: none; }
+    .ctrl-pill[aria-pressed="true"] {
+      background: var(--olive);
+      border-color: var(--olive-lip);
+      box-shadow: 0 2px 0 var(--olive-lip);
+      color: #FFFFFF;
+    }
+
+    .calm-note-bar {
+      max-width: 1180px;
+      margin: var(--space-4) auto 0;
+      padding: 0 var(--space-4);
+    }
+    .calm-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--olive-soft);
+      color: var(--olive);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Katlanabilir Token Tablosu */
+    .token-drawer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-4);
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 340ms var(--ease-card-reveal);
+    }
+    .token-drawer.is-open {
+      grid-template-rows: 1fr;
+    }
+    .token-drawer-inner {
+      overflow: hidden;
+    }
+    .token-panel {
+      margin-top: var(--space-4);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-bottom: 3px solid var(--border-lip);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+      margin-top: var(--space-3);
+    }
+    .token-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .token-item strong { color: var(--terracotta); }
+
+    /* ==========================================================================
+       4. ANA VİTRİN IZGARASI & KART ÇERÇEVESİ
+       ========================================================================== */
+    .showcase-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-4) var(--space-8);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    @media (min-width: 1024px) {
+      .showcase-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-6);
+      }
+    }
+
+    .motion-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-bottom: 4px solid var(--border-lip);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      container-type: inline-size;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .card-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* Etkileşimli Sahne (Stage) */
+    .stage {
+      position: relative;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-3);
+      overflow: hidden;
+    }
+
+    /* Dokunsal 3B Düğmeler */
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.1;
+      transition: transform var(--dur-press) var(--ease-spring-pop), box-shadow var(--dur-press) ease, background-color 160ms ease;
+    }
+    .btn--primary {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--terracotta-lip);
+    }
+    .btn--primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--terracotta-lip); }
+
+    .btn--olive {
+      background: var(--olive);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--olive-lip);
+    }
+    .btn--olive:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--olive-lip); }
+
+    .btn--soft {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-default);
+      box-shadow: 0 3px 0 var(--border-lip);
+    }
+    .btn--soft:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-lip); }
+    .btn--soft[aria-pressed="true"] {
+      background: var(--aegean);
+      border-color: var(--aegean-lip);
+      box-shadow: 0 3px 0 var(--aegean-lip);
+      color: #FFFFFF;
+    }
+
+    /* Teknik Token & Reduced Motion Şeridi */
+    .tech-strip {
+      margin-top: auto;
+      padding-top: var(--space-3);
+      border-top: 1px dashed var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .tech-tokens {
+      font-family: var(--font-mono);
+      color: var(--terracotta);
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .tech-reduced {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .tech-reduced strong { color: var(--text-secondary); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .pill--olive { background: var(--olive-soft); color: var(--olive); }
+    .pill--gold { background: var(--gold-soft); color: var(--gold-lip); }
+    [data-theme="dark"] .pill--gold { color: var(--gold); }
+    .pill--terracotta { background: var(--terracotta-soft); color: var(--terracotta); }
+    .pill--aegean { background: var(--aegean-soft); color: var(--aegean); }
+
+    /* ==========================================================================
+       5. HAREKET 01: DOĞRU CEVAP
+       ========================================================================== */
+    .choice-box {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 2px solid var(--border-default);
+      border-bottom: 4px solid var(--border-lip);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      transition: background-color var(--dur-correct) ease, border-color var(--dur-correct) ease, color var(--dur-correct) ease, transform var(--dur-correct) var(--ease-spring-pop);
+    }
+    .choice-box.is-correct {
+      background: var(--olive-soft);
+      border-color: var(--olive);
+      border-bottom-color: var(--olive-lip);
+      color: var(--olive);
+      animation: correctPop var(--dur-correct) var(--ease-spring-pop);
+    }
+    @keyframes correctPop {
+      0% { transform: scale(1) translateY(0); }
+      45% { transform: scale(1.025) translateY(-4px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .check-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 220ms ease;
+    }
+    .choice-box.is-correct .check-circle {
+      background: var(--olive);
+      color: #FFFFFF;
+    }
+    .check-path {
+      stroke-dasharray: 28;
+      stroke-dashoffset: 28;
+    }
+    .choice-box.is-correct .check-path {
+      animation: drawCheck var(--dur-check-draw) ease-out forwards;
+    }
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .spark-layer {
+      position: absolute;
+      right: 26px;
+      top: 50%;
+      pointer-events: none;
+    }
+    .spark-dot {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      opacity: 0;
+    }
+    .choice-box.is-correct .spark-dot {
+      animation: sparkBurst 540ms var(--ease-spring-pop) forwards;
+    }
+    @keyframes sparkBurst {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.4); }
+      70% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.1); }
+    }
+
+    .micro-feedback {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--olive);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 240ms ease, transform 280ms var(--ease-spring-pop);
+    }
+    .micro-feedback.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       6. HAREKET 02: YANLIŞ CEVAP (NAZİK, CEZALANDIRMAYAN)
+       ========================================================================== */
+    .choice-box.is-gentle-wrong {
+      background: var(--coral-gentle-soft);
+      border-color: var(--coral-gentle);
+      border-bottom-color: var(--coral-gentle);
+      color: var(--text-primary);
+      animation: gentleSway var(--dur-gentle-nudge) var(--ease-gentle-sway);
+    }
+    @keyframes gentleSway {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    .coach-hint-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows var(--dur-hint-reveal) var(--ease-card-reveal), opacity var(--dur-hint-reveal) ease;
+    }
+    .coach-hint-wrap.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .coach-hint-inner { overflow: hidden; }
+    .coach-hint-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--coral-gentle);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       7. HAREKET 03: XP KAZANMA (SAYI YUKARI AKAR, HALKA DOLAR)
+       ========================================================================== */
+    .xp-mini-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .xp-ring-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .xp-ring-svg { width: 92px; height: 92px; transform: rotate(-90deg); }
+    .xp-ring-track { fill: none; stroke: var(--bg-subtle); stroke-width: 8; }
+    .xp-ring-fill {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 226.2;
+      transition: stroke-dashoffset var(--dur-xp-ring) var(--ease-xp-fill), filter 260ms ease;
+    }
+    .xp-ring-wrap.is-glowing .xp-ring-fill {
+      filter: drop-shadow(0 0 6px var(--gold));
+    }
+    .xp-float-badge {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gold);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      pointer-events: none;
+      animation: xpFloatUp var(--dur-xp-float) var(--ease-xp-fill) forwards;
+    }
+    @keyframes xpFloatUp {
+      0% { opacity: 0; transform: translateY(14px) scale(0.85); }
+      25% { opacity: 1; transform: translateY(0) scale(1.06); }
+      100% { opacity: 0; transform: translateY(-34px) scale(1); }
+    }
+
+    /* ==========================================================================
+       8. HAREKET 04: SEVİYE ATLAMA & YENİ UNVAN
+       ========================================================================== */
+    .level-stage-box {
+      position: relative;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .sunburst-bg {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      top: 50%;
+      left: 50%;
+      margin: -120px 0 0 -120px;
+      background: repeating-conic-gradient(from 0deg, var(--gold-soft) 0deg 15deg, transparent 15deg 30deg);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms ease;
+    }
+    .level-stage-box.is-celebrating .sunburst-bg {
+      opacity: 0.9;
+      animation: spinSun var(--dur-sunburst) linear infinite;
+    }
+    @keyframes spinSun {
+      to { transform: rotate(360deg); }
+    }
+
+    .level-crest {
+      position: relative;
+      z-index: 2;
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, var(--gold), var(--terracotta));
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(200, 90, 50, 0.28);
+    }
+    .level-stage-box.is-flipping .level-crest {
+      animation: crestFlip var(--dur-level-up) var(--ease-celebrate);
+    }
+    @keyframes crestFlip {
+      0% { transform: perspective(500px) rotateY(0deg) scale(1); }
+      50% { transform: perspective(500px) rotateY(180deg) scale(1.16); }
+      100% { transform: perspective(500px) rotateY(360deg) scale(1); }
+    }
+
+    .title-ribbon {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .title-ribbon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.65) 50%, transparent 75%);
+      transform: translateX(-120%);
+    }
+    .level-stage-box.is-flipping .title-ribbon::after {
+      animation: ribbonSheen 720ms ease-out;
+    }
+    @keyframes ribbonSheen {
+      to { transform: translateX(130%); }
+    }
+
+    .confetti-bit {
+      position: absolute;
+      width: 7px;
+      height: 10px;
+      border-radius: 2px;
+      top: 50%;
+      left: 50%;
+      pointer-events: none;
+      z-index: 3;
+      animation: confettiPop 820ms var(--ease-celebrate) forwards;
+    }
+    @keyframes confettiPop {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+      100% { opacity: 0; transform: translate(var(--cx), var(--cy)) rotate(var(--cr)) scale(1); }
+    }
+
+    /* ==========================================================================
+       9. HAREKET 05: GÜN SERİSİ ARTIŞI
+       ========================================================================== */
+    .streak-card-mini {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .streak-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .flame-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .flame-wrap.is-igniting svg {
+      animation: flameIgnite var(--dur-streak-ignite) var(--ease-flame-bounce);
+    }
+    @keyframes flameIgnite {
+      0% { transform: scale(0.82); }
+      45% { transform: scale(1.24) translateY(-4px); }
+      75% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+
+    .digit-slot {
+      height: 36px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      font-size: 30px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .digit-val {
+      display: inline-block;
+    }
+    .digit-val.is-rolling {
+      animation: digitRoll var(--dur-streak-digit) var(--ease-flame-bounce);
+    }
+    @keyframes digitRoll {
+      0% { transform: translateY(100%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .week-dots {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .day-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .day-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-default);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: transparent;
+      transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease;
+    }
+    .day-dot.is-lit {
+      background: var(--olive);
+      border-color: var(--olive-lip);
+      color: #FFFFFF;
+    }
+    .day-dot.is-just-lit {
+      background: var(--gold);
+      border-color: var(--gold-lip);
+      color: #FFFFFF;
+      animation: dotPop 420ms var(--ease-flame-bounce);
+    }
+    @keyframes dotPop {
+      0% { transform: scale(0.6); }
+      55% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    /* ==========================================================================
+       10. HAREKET 06: ROZET KAZANMA
+       ========================================================================== */
+    .medallion-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .medallion-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+    }
+    .medallion-disc {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 3px solid var(--border-default);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      filter: grayscale(0.85) opacity(0.75);
+      transition: filter 320ms ease, border-color 320ms ease, background 320ms ease, transform var(--dur-badge-unlock) var(--ease-badge-pop);
+    }
+    .medallion-wrap.is-unlocked .medallion-disc {
+      filter: none;
+      background: linear-gradient(145deg, var(--gold), var(--terracotta));
+      border-color: var(--gold-lip);
+      box-shadow: 0 8px 22px rgba(217, 155, 38, 0.35);
+      animation: badgePop var(--dur-badge-unlock) var(--ease-badge-pop);
+    }
+    @keyframes badgePop {
+      0% { transform: scale(0.82); }
+      55% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .medallion-disc::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 25%, rgba(255,255,255,0.7) 50%, transparent 75%);
+      transform: translateX(-140%);
+    }
+    .medallion-wrap.is-unlocked .medallion-disc::after {
+      animation: medalSheen var(--dur-sheen) ease-out 180ms;
+    }
+    @keyframes medalSheen {
+      to { transform: translateX(140%); }
+    }
+
+    .lock-badge-overlay {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      display: grid;
+      place-items: center;
+      transition: opacity 280ms ease, transform 340ms var(--ease-badge-pop);
+    }
+    .lock-shackle-path {
+      transform-origin: 15px 11px;
+      transition: transform 280ms var(--ease-badge-pop);
+    }
+    .medallion-wrap.is-unlocked .lock-shackle-path {
+      transform: translateY(-4px) rotate(-25deg);
+    }
+    .medallion-wrap.is-unlocked .lock-badge-overlay {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.7);
+    }
+
+    .badge-star {
+      position: absolute;
+      color: var(--gold);
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .medallion-wrap.is-unlocked .badge-star {
+      animation: starTwinkle 700ms var(--ease-badge-pop) forwards;
+    }
+    @keyframes starTwinkle {
+      0% { opacity: 0; transform: scale(0.3); }
+      50% { opacity: 1; transform: scale(1.25); }
+      100% { opacity: 0; transform: scale(0.9) translateY(-6px); }
+    }
+
+    /* ==========================================================================
+       11. HAREKET 07: DERS BİTİRME KUTLAMASI (PAMUK'LU)
+       ========================================================================== */
+    .pamuk-celebrate-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .pamuk-svg-box {
+      position: relative;
+      z-index: 2;
+    }
+    .pamuk-celebrate-stage.is-party .pamuk-svg-box {
+      animation: pamukHop var(--dur-pamuk-hop) var(--ease-pamuk-joy);
+    }
+    @keyframes pamukHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-14px) scale(1.06); }
+      65% { transform: translateY(2px) scale(0.97); }
+    }
+    .pamuk-tail-anim { transform-origin: 36px 86px; }
+    .pamuk-celebrate-stage.is-party .pamuk-tail-anim {
+      animation: tailWag 420ms ease-in-out 2;
+    }
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(16deg); }
+    }
+
+    .summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+    .stagger-pill {
+      opacity: 0.35;
+      transform: translateY(8px) scale(0.92);
+      transition: opacity var(--dur-lesson-celebrate) ease, transform var(--dur-lesson-celebrate) var(--ease-pamuk-joy);
+    }
+    .pamuk-celebrate-stage.is-party .stagger-pill {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .pamuk-celebrate-stage.is-party .stagger-pill:nth-child(2) { transition-delay: 110ms; }
+    .pamuk-celebrate-stage.is-party .stagger-pill:nth-child(3) { transition-delay: 220ms; }
+
+    .pamuk-speech {
+      position: relative;
+      z-index: 2;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       12. HAREKET 08: SEKME GEÇİŞİ (VIEW TRANSITIONS + YAYLI GÖSTERGE)
+       ========================================================================== */
+    .mini-tab-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+    }
+    .tab-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--terracotta);
+      transition: transform var(--dur-tab-indicator) var(--ease-tab-spring), width var(--dur-tab-indicator) var(--ease-tab-spring);
+      pointer-events: none;
+    }
+    .mini-tab-btn {
+      position: relative;
+      z-index: 2;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      text-align: center;
+      transition: color 180ms ease;
+    }
+    .mini-tab-btn[aria-selected="true"] { color: #FFFFFF; }
+
+    .tab-preview-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      view-transition-name: demo-tab-panel;
+    }
+    .tab-preview-card.is-sliding {
+      animation: tabSlideIn var(--dur-tab-content) var(--ease-card-reveal);
+    }
+    @keyframes tabSlideIn {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ==========================================================================
+       13. HAREKET 09: KART AÇILIŞI (STAGGER & AKIŞKAN GENİŞLEME)
+       ========================================================================== */
+    .stagger-deck {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .expand-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: box-shadow var(--dur-card-expand) ease, border-color var(--dur-card-expand) ease, transform var(--dur-card-enter) var(--ease-card-reveal), opacity var(--dur-card-enter) ease;
+    }
+    .expand-card.is-entering {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+    }
+    .expand-card.is-open {
+      border-color: var(--terracotta);
+      box-shadow: var(--shadow-md);
+    }
+    .expand-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--dur-card-expand) var(--ease-card-reveal);
+    }
+    .expand-card.is-open .expand-body {
+      grid-template-rows: 1fr;
+    }
+    .expand-body-inner { overflow: hidden; }
+    .expand-detail {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    /* ==========================================================================
+       14. HAREKET 10: İSKELET GÖRÜNÜMÜ (SKELETON SHIMMER -> İÇERİK)
+       ========================================================================== */
+    .skel-container {
+      position: relative;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-height: 176px;
+    }
+    .skel-bar {
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+      background-size: 200% 100%;
+      animation: shimmerWave var(--dur-skeleton-shimmer) var(--ease-shimmer) infinite;
+    }
+    @keyframes shimmerWave {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .real-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: contentReveal var(--dur-skeleton-reveal) var(--ease-card-reveal);
+    }
+    @keyframes contentReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       15. SADE HAREKET (REDUCED MOTION — GERÇEK MEDYA SORGUSU + CANLI SİMÜLASYON)
+       ========================================================================== */
+    [data-reduced-motion="true"] .choice-box.is-correct,
+    [data-reduced-motion="true"] .choice-box.is-gentle-wrong,
+    [data-reduced-motion="true"] .level-stage-box.is-flipping .level-crest,
+    [data-reduced-motion="true"] .level-stage-box.is-celebrating .sunburst-bg,
+    [data-reduced-motion="true"] .flame-wrap.is-igniting svg,
+    [data-reduced-motion="true"] .digit-val.is-rolling,
+    [data-reduced-motion="true"] .day-dot.is-just-lit,
+    [data-reduced-motion="true"] .medallion-wrap.is-unlocked .medallion-disc,
+    [data-reduced-motion="true"] .medallion-wrap.is-unlocked .medallion-disc::after,
+    [data-reduced-motion="true"] .pamuk-celebrate-stage.is-party .pamuk-svg-box,
+    [data-reduced-motion="true"] .pamuk-celebrate-stage.is-party .pamuk-tail-anim,
+    [data-reduced-motion="true"] .tab-preview-card.is-sliding,
+    [data-reduced-motion="true"] .skel-bar,
+    [data-reduced-motion="true"] .real-content {
+      animation: none !important;
+    }
+
+    [data-reduced-motion="true"] .spark-dot,
+    [data-reduced-motion="true"] .confetti-bit,
+    [data-reduced-motion="true"] .xp-float-badge,
+    [data-reduced-motion="true"] .badge-star,
+    [data-reduced-motion="true"] .sunburst-bg {
+      display: none !important;
+    }
+
+    [data-reduced-motion="true"] .choice-box,
+    [data-reduced-motion="true"] .xp-ring-fill,
+    [data-reduced-motion="true"] .tab-indicator,
+    [data-reduced-motion="true"] .expand-card,
+    [data-reduced-motion="true"] .expand-body,
+    [data-reduced-motion="true"] .stagger-pill {
+      transition-duration: var(--dur-reduced) !important;
+      transition-timing-function: ease !important;
+      transition-delay: 0ms !important;
+    }
+
+    [data-reduced-motion="true"] .expand-card.is-entering {
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: var(--dur-reduced) !important;
+        transition-delay: 0ms !important;
+      }
+      .spark-dot, .confetti-bit, .xp-float-badge, .badge-star, .sunburst-bg {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST KONTROL ÇUBUĞU -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Solis · Hareket Vitrini</div>
+          <div class="brand-sub">Ege Güneşi Sistemi</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button class="ctrl-pill" id="themeBtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeText">Açık Tema</span>
+        </button>
+        <button class="ctrl-pill" id="reducedBtn" type="button" aria-pressed="false">
+          <span>Sade Hareket</span>
+        </button>
+        <button class="ctrl-pill" id="tokenBtn" type="button" aria-expanded="false">
+          <span>Token Tablosu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KATLANABİLİR TOKEN TABLOSU -->
+  <section class="token-drawer" id="tokenDrawer" aria-label="Hareket CSS değişkenleri tablosu">
+    <div class="token-drawer-inner">
+      <div class="token-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="font-size:15px">Hareket Süreleri (--dur-*) &amp; Geçiş Eğrileri (--ease-*)</strong>
+          <span class="pill pill--olive">Tüm değerler :root altında tanımlı</span>
+        </div>
+        <div class="token-grid" id="tokenGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAKİN ÖĞRENME NOTU -->
+  <div class="calm-note-bar">
+    <div class="calm-note">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>
+      </svg>
+      <span>Hiçbir ekranda geri sayım veya süre baskısı yoktur.</span>
+    </div>
+  </div>
+
+  <!-- 10 HAREKET VİTRİNİ KARTI -->
+  <main class="showcase-main">
+
+    <!-- 01. DOĞRU CEVAP -->
+    <article class="motion-card">
+      <div class="card-head">
+        <span class="card-num">01</span>
+        <div>
+          <h2 class="card-title">Doğru Cevap</h2>
+          <p class="card-desc">Zeytin yeşili onay çizimi, hafif yay yükselişi ve 6 kıvılcım.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div style="font-size:13px;font-weight:700;color:var(--text-secondary)">"Odanız hazır efendim."</div>
+        <button class="choice-box" id="correctChoice" type="button">
+          <span>Your room is ready, sir.</span>
+          <span class="check-circle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline class="check-path" points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span class="spark-layer" aria-hidden="true">
+            <span class="spark-dot" style="background:var(--olive);--tx:-26px;--ty:-24px"></span>
+            <span class="spark-dot" style="background:var(--gold);--tx:22px;--ty:-28px"></span>
+            <span class="spark-dot" style="background:var(--olive);--tx:32px;--ty:2px"></span>
+            <span class="spark-dot" style="background:var(--gold);--tx:20px;--ty:24px"></span>
+            <span class="spark-dot" style="background:var(--terracotta);--tx:-18px;--ty:22px"></span>
+            <span class="spark-dot" style="background:var(--gold);--tx:-30px;--ty:-2px"></span>
+          </span>
+        </button>
+        <div class="micro-feedback" id="correctMsg">Harika! Doğru kullanım.</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--olive" id="triggerCorrect" type="button">Doğru Cevabı Tetikle</button>
+        <button class="btn btn--soft" id="resetCorrect" type="button">Sıfırla</button>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-tokens">--dur-correct: 420ms · --dur-check-draw: 360ms · --ease-spring-pop</div>
+        <div class="tech-reduced"><strong>Sade modda:</strong> Sıçrama ve kıvılcım yok; yumuşak renk ve opaklık geçişi (--dur-reduced: 180ms).</div>
+      </div>
+    </article>
+
+    <!-- 02. YANLIŞ CEVAP (NAZİK, CEZALANDIRMAYAN) -->
+    <article class="motion-card">
+      <div class="card-head">
+        <span class="card-num">02</span>
+        <div>
+          <h2 class="card-title">Yanlış Cevap (Nazik, Cezalandırmayan)</h2>
+          <p class="card-desc">Sıcak mercan tonu, ±5px sönümlenen salınım ve Pamuk koç ipucu.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <button class="choice-box" id="wrongChoice" type="button">
+          <span>Your room is finish, sir.</span>
+          <span class="pill pill--terracotta" style="font-size:11px">Tekrar dene</span>
+        </button>
+        <div class="coach-hint-wrap" id="wrongHintWrap">
+          <div class="coach-hint-inner">
+            <div class="coach-hint-box">
+              <div id="wrongPamukIcon" style="flex-shrink:0"></div>
+              <span>Çok yaklaştın! "Hazır" için <strong>ready</strong> kullanılır. İstediğin kadar tekrar deneyebilirsin.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--primary" id="triggerWrong" type="button">Nazik Yanlışı Tetikle</button>
+        <button class="btn btn--soft" id="resetWrong" type="button">Sıfırla</button>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-tokens">--dur-gentle-nudge: 440ms · --dur-hint-reveal: 320ms · --ease-gentle-sway</div>
+        <div class="tech-reduced"><strong>Sade modda:</strong> Yanal salınım yok; sadece yumuşak kenarlık rengi ve ipucu kutusunun opaklıkla açılması.</div>
+      </div>
+    </article>
+
+    <!-- 03. XP KAZANMA -->
+    <article class="motion-card">
+      <div class="card-head">
+        <span class="card-num">03</span>
+        <div>
+          <h2 class="card-title">XP Kazanma</h2>
+          <p class="card-desc">Yukarı akan sayı, süzülen +25 XP rozeti ve altın parlayan halka.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="xp-mini-card" id="xpCard">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span class="pill pill--gold" id="xpLevelPill" style="width:fit-content">SEVİYE 1</span>
+            <strong style="font-size:20px;font-variant-numeric:tabular-nums"><span id="xpCounter">115</span> / 150 XP</strong>
+            <span style="font-size:12.5px;color:var(--text-secondary);font-weight:600" id="xpSubText">Sonraki seviyeye 35 XP kaldı</span>
+          </div>
+          <div class="xp-ring-wrap" id="xpRingWrap">
+            <svg class="xp-ring-svg" viewBox="0 0 92 92" aria-hidden="true">
+              <circle class="xp-ring-track" cx="46" cy="46" r="36"></circle>
+              <circle class="xp-ring-fill" id="xpRingFill" cx="46" cy="46" r="36"></circle>
+            </svg>
+            <strong id="xpRingPct" style="position:absolute;font-size:16px;font-variant-numeric:tabular-nums">%77</strong>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--primary" id="triggerXp" type="button">+25 XP Kazan</button>
+        <button class="btn btn--soft" id="resetXp" type="button">Sıfırla</button>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-tokens">--dur-xp-ring: 720ms · --dur-xp-float: 750ms · --ease-xp-fill</div>
+        <div class="tech-reduced"><strong>Sade modda:</strong> Süzülen rozet ve parlama yok; sayı doğrudan güncellenir, halka sade geçişle dolar.</div>
+      </div>
+    </article>
+
+    <!-- 04. SEVİYE ATLAMA & YENİ UNVAN -->
+    <article class="motion-card">
+      <div class="card-head">
+        <span class="card-num">04</span>
+        <div>
+          <h2 class="card-title">Seviye Atlama ve Yeni Unvan</h2>
+          <p class="card-desc">Ege güneşi ışınları, 3B rozet dönüşü, ışık süpürmesi ve konfeti.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="level-stage-box" id="levelBox">
+          <div class="sunburst-bg" aria-hidden="true"></div>
+          <div class="level-crest" id="levelCrest">1</div>
+          <div style="position:relative;z-index:2;font-size:12px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em" id="levelLabel">SEVİYE 1</div>
+          <div class="title-ribbon" id="levelTitle">Kayıp Turist</div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--primary" id="triggerLevel" type="button">Seviye Atla</button>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-tokens">--dur-level-up: 680ms · --dur-sunburst: 8000ms · --ease-celebrate</div>
+        <div class="tech-reduced"><strong>Sade modda:</strong> Dönen ışın, 3B takla ve konfeti yok; yeni unvan sakin bir çapraz geçişle görünür.</div>
+      </div>
+    </article>
+
+    <!-- 05. GÜN SERİSİ ARTIŞI -->
+    <article class="motion-card">
+      <div class="card-head">
+        <span class="card-num">05</span>
+        <div>
+          <h2 class="card-title">Gün Serisi Artışı</h2>
+          <p class="card-desc">Tutuşan çift katmanlı alev, dikey kayan rakam ve yanan gün noktası.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="streak-card-mini">
+          <div class="streak-top">
+            <div class="flame-wrap" id="flameWrap" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C12.8 6.2 9.5 8.5 9.5 12C9.5 14.5 11.4 16.2 13.5 16.2C15.8 16.2 17.5 14.2 17.5 11.6C17.5 8.4 15.2 5.2 12 2Z" fill="#C85A32"></path>
+                <path d="M12 2C6.8 5.2 4 9.2 4 13.5C4 18.2 7.6 22 12 22C16.4 22 20 18.2 20 13.5C20 9.6 17.5 6.4 14.5 4.2C15.5 7 14 9.5 12.2 10.5C13 7.8 12.8 4.8 12 2Z" fill="#D99B26" opacity="0.88"></path>
+              </svg>
+            </div>
+            <div>
+              <div style="display:flex;align-items:baseline;gap:6px">
+                <span class="digit-slot"><span class="digit-val" id="streakDigit">6</span></span>
+                <strong style="font-size:16px">gün seri</strong>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);font-weight:600">Her gün 10 dakika, kesintisiz ritim</div>
+            </div>
+          </div>
+          <div class="week-dots" id="weekDots"></div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--primary" id="triggerStreak" type="button">Gün Serisini Artır</button>
+        <button class="btn btn--soft" id="resetStreak" type="button">Sıfırla</button>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-tokens">--dur-streak-ignite: 560ms · --dur-streak-digit: 420ms · --ease-flame-bounce</div>
+        <div class="tech-reduced"><strong>Sade modda:</strong> Alev sıçraması ve kayan rakam yok; gün sayısı ve aktif nokta sade geçişle güncellenir.</div>
+      </div>
+    </article>
+
+    <!-- 06. ROZET KAZANMA -->
+    <article class="motion-card">
+      <div class="card-head">
+        <span class="card-num">06</span>
+        <div>
+          <h2 class="card-title">Rozet Kazanma</h2>
+          <p class="card-desc">Açılan kilit halkası, altın mine dönüşümü, metalik parlama ve yıldızlar.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="medallion-stage">
+          <div class="medallion-wrap" id="medallionWrap">
+            <div class="medallion-disc">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <div class="lock-badge-overlay" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path class="lock-shackle-path" d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+              </svg>
+            </div>
+            <span class="badge-star" style="top:0;left:4px">✦</span>
+            <span class="badge-star" style="top:4px;right:2px;animation-delay:80ms">✦</span>
+            <span class="badge-star" style="bottom:6px;left:0;animation-delay:140ms">✦</span>
+            <span class="badge-star" style="bottom:0;right:8px;animation-delay:190ms">✦</span>
+          </div>
+          <strong id="badgeName" style="font-size:16px">İlk Karşılama</strong>
+          <span class="pill pill--gold" id="badgeStatus">Kilitli · 13/91 Rozet</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--primary" id="triggerBadge" type="button">Rozeti Aç</button>
+        <button class="btn btn--soft" id="resetBadge" type="button">Sıfırla</button>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-tokens">--dur-badge-unlock: 640ms · --dur-sheen: 900ms · --ease-badge-pop</div>
+        <div class="tech-reduced"><strong>Sade modda:</strong> Kilit sallanması ve parlama dalgası yok; rozet sade opaklık geçişiyle açılır.</div>
+      </div>
+    </article>
+
+    <!-- 07. DERS BİTİRME KUTLAMASI (PAMUK'LU) -->
+    <article class="motion-card">
+      <div class="card-head">
+        <span class="card-num">07</span>
+        <div>
+          <h2 class="card-title">Ders Bitirme Kutlaması (Pamuk'lu)</h2>
+          <p class="card-desc">Neşeyle zıplayan Pamuk, Ege konfetisi ve basamaklı özet hapları.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="pamuk-celebrate-stage" id="pamukPartyStage">
+          <div class="pamuk-svg-box" id="pamukPartySvg"></div>
+          <div class="pamuk-speech" id="pamukPartySpeech">Hazırsan dersi bitirip birlikte kutlayalım!</div>
+          <div class="summary-pills">
+            <span class="pill pill--gold stagger-pill">+40 XP</span>
+            <span class="pill pill--olive stagger-pill">%100 Doğru</span>
+            <span class="pill pill--aegean stagger-pill">1/63 Ders</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--olive" id="triggerLessonParty" type="button">Dersi Bitir ve Kutla</button>
+        <button class="btn btn--soft" id="resetLessonParty" type="button">Sıfırla</button>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-tokens">--dur-lesson-celebrate: 620ms · --dur-pamuk-hop: 760ms · --ease-pamuk-joy</div>
+        <div class="tech-reduced"><strong>Sade modda:</strong> Zıplama, kuyruk sallama ve konfeti yok; tebrik pozu ve haplar sade opaklıkla belirir.</div>
+      </div>
+    </article>
+
+    <!-- 08. SEKME GEÇİŞİ (VIEW TRANSITIONS + YAYLI GÖSTERGE) -->
+    <article class="motion-card">
+      <div class="card-head">
+        <span class="card-num">08</span>
+        <div>
+          <h2 class="card-title">Sekme Geçişi</h2>
+          <p class="card-desc">Yaylı kayan hap gösterge ve View Transitions API içerik geçişi.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="mini-tab-bar" id="miniTabBar" role="tablist">
+          <div class="tab-indicator" id="tabIndicator"></div>
+          <button class="mini-tab-btn" role="tab" aria-selected="true" data-tidx="0" type="button">Bugün</button>
+          <button class="mini-tab-btn" role="tab" aria-selected="false" data-tidx="1" type="button">Ders</button>
+          <button class="mini-tab-btn" role="tab" aria-selected="false" data-tidx="2" type="button">Otel</button>
+          <button class="mini-tab-btn" role="tab" aria-selected="false" data-tidx="3" type="button">Kelime</button>
+          <button class="mini-tab-btn" role="tab" aria-selected="false" data-tidx="4" type="button">Yarış</button>
+        </div>
+        <div class="tab-preview-card" id="tabPreviewCard">
+          <strong style="font-size:16px">Bugünün Rotası</strong>
+          <p style="font-size:13px;color:var(--text-secondary)">Sıradaki dersin hazır: İlk cümlen (A1) · 6 kelime kartı bekliyor.</p>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--primary" id="triggerNextTab" type="button">Sonraki Sekmeye Geç</button>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-tokens">--dur-tab-indicator: 360ms · --dur-tab-content: 280ms · --ease-tab-spring</div>
+        <div class="tech-reduced"><strong>Sade modda:</strong> Kayma hareketi yok; gösterge ve içerik sade opaklık geçişiyle değişir.</div>
+      </div>
+    </article>
+
+    <!-- 09. KART AÇILIŞI (BASAMAKLI GİRİŞ & AKIŞKAN GENİŞLEME) -->
+    <article class="motion-card">
+      <div class="card-head">
+        <span class="card-num">09</span>
+        <div>
+          <h2 class="card-title">Kart Açılışı</h2>
+          <p class="card-desc">Basamaklı (stagger) giriş ve akışkan grid-template-rows genişlemesi.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stagger-deck" id="staggerDeck">
+          <div class="expand-card" data-cidx="0" role="button" tabindex="0">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:14.5px">İlk cümlen · A1</strong>
+              <span class="pill pill--olive">Özne + Fiil</span>
+            </div>
+            <div class="expand-body"><div class="expand-body-inner"><div class="expand-detail">
+              <span style="color:var(--text-secondary)">"I drink tea." — Basit İngilizce cümle sırasını 17 kısa adımda kavra.</span>
+              <span class="pill pill--terracotta" style="width:fit-content">Derse Başla →</span>
+            </div></div></div>
+          </div>
+
+          <div class="expand-card" data-cidx="1" role="button" tabindex="0">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:14.5px">Giriş (Check-in) · Resepsiyon</strong>
+              <span class="pill pill--aegean">PRO</span>
+            </div>
+            <div class="expand-body"><div class="expand-body-inner"><div class="expand-detail">
+              <span style="color:var(--text-secondary)">"May I see your passport, please?" — 20 temel ve 19 profesyonel cümle.</span>
+              <span class="pill pill--terracotta" style="width:fit-content">Bölümü Aç →</span>
+            </div></div></div>
+          </div>
+
+          <div class="expand-card" data-cidx="2" role="button" tabindex="0">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:14.5px">Kahvaltı Saati · F&amp;B</strong>
+              <span class="pill pill--gold">Restoran</span>
+            </div>
+            <div class="expand-body"><div class="expand-body-inner"><div class="expand-detail">
+              <span style="color:var(--text-secondary)">"Would you like freshly brewed coffee?" — Alerjen ve servis kalıpları.</span>
+              <span class="pill pill--terracotta" style="width:fit-content">Cümlelere Geç →</span>
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--primary" id="triggerStagger" type="button">Kartları Sırayla Getir</button>
+        <button class="btn btn--soft" id="triggerExpand" type="button">Kartı Aç / Kapat</button>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-tokens">--dur-card-enter: 460ms · --dur-card-expand: 380ms · --dur-card-stagger: 75ms · --ease-card-reveal</div>
+        <div class="tech-reduced"><strong>Sade modda:</strong> Basamaklı kayma ve ölçekleme yok; kartlar ve detay alanı sade opaklıkla görünür.</div>
+      </div>
+    </article>
+
+    <!-- 10. İSKELET GÖRÜNÜMÜ (SKELETON SHIMMER -> İÇERİK) -->
+    <article class="motion-card">
+      <div class="card-head">
+        <span class="card-num">10</span>
+        <div>
+          <h2 class="card-title">Sayfa Yüklenirken İskelet Görünümü</h2>
+          <p class="card-desc">Sıcak kum tonlarında shimmer dalgası ve gerçek içeriğe pürüzsüz geçiş.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="skel-container" id="skelContainer"></div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--primary" id="triggerSkeleton" type="button">Yüklemeyi Simüle Et</button>
+        <button class="btn btn--soft" id="holdSkeletonBtn" type="button" aria-pressed="false">İskelette Tut</button>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-tokens">--dur-skeleton-shimmer: 1500ms · --dur-skeleton-reveal: 360ms · --ease-shimmer</div>
+        <div class="tech-reduced"><strong>Sade modda:</strong> Hareketli shimmer dalgası durur (sabit krem bloklar), içerik dikey kayma olmadan belirir.</div>
+      </div>
+    </article>
+
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const sysReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      function isReduced() {
+        return root.getAttribute("data-reduced-motion") === "true" || (sysReduced && sysReduced.matches);
+      }
+
+      function haptic(pattern) {
+        if (isReduced()) return;
+        try { navigator.vibrate && navigator.vibrate(pattern || 12); } catch (e) {}
+      }
+
+      function withViewTransition(fn) {
+        if (document.startViewTransition && !isReduced()) {
+          document.startViewTransition(fn);
+        } else {
+          fn();
+        }
+      }
+
+      /* ======================================================================
+         PAMUK SVG ÜRETİCİ (DÜŞÜNME & KUTLAMA)
+         ====================================================================== */
+      function pamukSvg(pose, size) {
+        const s = size || 72;
+        if (pose === "think") {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+            '<circle cx="60" cy="62" r="50" fill="var(--pamuk-halo)"/>' +
+            '<circle cx="94" cy="28" r="10" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<circle cx="94" cy="27" r="4" fill="#D99B26"/>' +
+            '<ellipse cx="56" cy="84" rx="28" ry="21" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<path d="M36 52 L32 28 L50 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+            '<path d="M76 52 L80 28 L62 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+            '<ellipse cx="56" cy="54" rx="24" ry="20" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<circle cx="48" cy="51" r="3.2" fill="#2A241E"/><circle cx="64" cy="51" r="3.2" fill="#2A241E"/>' +
+            '<path d="M54 58 L58 58 L56 61 Z" fill="#F08A9B"/>' +
+            '<path d="M46 72 L56 76 L46 80 Z M66 72 L56 76 L66 80 Z" fill="#56663A"/>' +
+            '<circle cx="56" cy="76" r="3" fill="#D99B26"/>' +
+          '</svg>';
+        }
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+          '<circle cx="60" cy="62" r="50" fill="var(--pamuk-halo)"/>' +
+          '<path class="pamuk-tail-anim" d="M34 86 C16 84, 16 62, 28 58" stroke="#FFFDF9" stroke-width="8" stroke-linecap="round"/>' +
+          '<ellipse cx="60" cy="84" rx="28" ry="21" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+          '<ellipse cx="32" cy="66" rx="7" ry="11" transform="rotate(-28 32 66)" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+          '<ellipse cx="88" cy="66" rx="7" ry="11" transform="rotate(28 88 66)" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+          '<path d="M40 52 L36 28 L54 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M42 47 L40 34 L50 41 Z" fill="#F6B9C3"/>' +
+          '<path d="M80 52 L84 28 L66 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M78 47 L80 34 L70 41 Z" fill="#F6B9C3"/>' +
+          '<ellipse cx="60" cy="54" rx="24" ry="20" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+          '<path d="M47 53 Q52 47 57 53" stroke="#2A241E" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<path d="M63 53 Q68 47 73 53" stroke="#2A241E" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<ellipse cx="44" cy="58" rx="4" ry="2.4" fill="#F6B9C3" opacity="0.8"/>' +
+          '<ellipse cx="76" cy="58" rx="4" ry="2.4" fill="#F6B9C3" opacity="0.8"/>' +
+          '<path d="M58 57 L62 57 L60 60 Z" fill="#F08A9B"/>' +
+          '<path d="M54 62 Q60 67 66 62" stroke="#6B6157" stroke-width="2" stroke-linecap="round"/>' +
+          '<path d="M50 72 L60 76 L50 80 Z M70 72 L60 76 L70 80 Z" fill="#56663A"/>' +
+          '<circle cx="60" cy="76" r="3" fill="#D99B26"/>' +
+        '</svg>';
+      }
+
+      /* ======================================================================
+         ÜST KONTROL ÇUBUĞU (TEMA, SADE HAREKET, TOKEN TABLOSU)
+         ====================================================================== */
+      const sunSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>';
+      const moonSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+      function syncThemeBtn() {
+        const dark = root.getAttribute("data-theme") === "dark";
+        document.getElementById("themeIcon").innerHTML = dark ? moonSvg : sunSvg;
+        document.getElementById("themeText").textContent = dark ? "Koyu Tema" : "Açık Tema";
+      }
+      document.getElementById("themeBtn").addEventListener("click", function () {
+        haptic(10);
+        withViewTransition(function () {
+          root.setAttribute("data-theme", root.getAttribute("data-theme") === "light" ? "dark" : "light");
+          syncThemeBtn();
+        });
+      });
+      syncThemeBtn();
+
+      const reducedBtn = document.getElementById("reducedBtn");
+      reducedBtn.addEventListener("click", function () {
+        const next = root.getAttribute("data-reduced-motion") !== "true";
+        root.setAttribute("data-reduced-motion", String(next));
+        reducedBtn.setAttribute("aria-pressed", String(next));
+        if (!next) haptic(10);
+      });
+
+      const tokenBtn = document.getElementById("tokenBtn");
+      const tokenDrawer = document.getElementById("tokenDrawer");
+      tokenBtn.addEventListener("click", function () {
+        haptic(10);
+        const open = tokenDrawer.classList.toggle("is-open");
+        tokenBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      const tokenList = [
+        ["--dur-correct", "420ms"], ["--dur-check-draw", "360ms"], ["--dur-gentle-nudge", "440ms"],
+        ["--dur-hint-reveal", "320ms"], ["--dur-xp-ring", "720ms"], ["--dur-xp-float", "750ms"],
+        ["--dur-level-up", "680ms"], ["--dur-sunburst", "8000ms"], ["--dur-streak-ignite", "560ms"],
+        ["--dur-streak-digit", "420ms"], ["--dur-badge-unlock", "640ms"], ["--dur-sheen", "900ms"],
+        ["--dur-lesson-celebrate", "620ms"], ["--dur-pamuk-hop", "760ms"], ["--dur-tab-indicator", "360ms"],
+        ["--dur-tab-content", "280ms"], ["--dur-card-enter", "460ms"], ["--dur-card-expand", "380ms"],
+        ["--dur-card-stagger", "75ms"], ["--dur-skeleton-shimmer", "1500ms"], ["--dur-skeleton-reveal", "360ms"],
+        ["--dur-reduced", "180ms"], ["--ease-spring-pop", "0.34, 1.56, 0.64, 1"], ["--ease-gentle-sway", "0.45, 0.05, 0.55, 0.95"],
+        ["--ease-xp-fill", "0.22, 1, 0.36, 1"], ["--ease-celebrate", "0.28, 1.48, 0.52, 1"]
+      ];
+      document.getElementById("tokenGrid").innerHTML = tokenList.map(function (t) {
+        return '<div class="token-item"><span>' + t[0] + '</span><strong>' + t[1] + '</strong></div>';
+      }).join("");
+
+      /* ======================================================================
+         01. DOĞRU CEVAP
+         ====================================================================== */
+      const correctChoice = document.getElementById("correctChoice");
+      const correctMsg = document.getElementById("correctMsg");
+      function playCorrect() {
+        haptic([12, 24, 14]);
+        correctChoice.classList.remove("is-correct");
+        void correctChoice.offsetWidth;
+        correctChoice.classList.add("is-correct");
+        correctMsg.classList.add("is-visible");
+      }
+      correctChoice.addEventListener("click", playCorrect);
+      document.getElementById("triggerCorrect").addEventListener("click", playCorrect);
+      document.getElementById("resetCorrect").addEventListener("click", function () {
+        correctChoice.classList.remove("is-correct");
+        correctMsg.classList.remove("is-visible");
+      });
+
+      /* ======================================================================
+         02. YANLIŞ CEVAP (NAZİK)
+         ====================================================================== */
+      document.getElementById("wrongPamukIcon").innerHTML = pamukSvg("think", 44);
+      const wrongChoice = document.getElementById("wrongChoice");
+      const wrongHintWrap = document.getElementById("wrongHintWrap");
+      function playWrong() {
+        haptic(10);
+        wrongChoice.classList.remove("is-gentle-wrong");
+        void wrongChoice.offsetWidth;
+        wrongChoice.classList.add("is-gentle-wrong");
+        wrongHintWrap.classList.add("is-open");
+      }
+      wrongChoice.addEventListener("click", playWrong);
+      document.getElementById("triggerWrong").addEventListener("click", playWrong);
+      document.getElementById("resetWrong").addEventListener("click", function () {
+        wrongChoice.classList.remove("is-gentle-wrong");
+        wrongHintWrap.classList.remove("is-open");
+      });
+
+      /* ======================================================================
+         03. XP KAZANMA
+         ====================================================================== */
+      let xpLevel = 1;
+      let xpValue = 115;
+      const xpGoal = 150;
+      const xpCirc = 2 * Math.PI * 36; // ~226.2
+      const xpCounter = document.getElementById("xpCounter");
+      const xpRingFill = document.getElementById("xpRingFill");
+      const xpRingPct = document.getElementById("xpRingPct");
+      const xpRingWrap = document.getElementById("xpRingWrap");
+      const xpLevelPill = document.getElementById("xpLevelPill");
+      const xpSubText = document.getElementById("xpSubText");
+      const xpCard = document.getElementById("xpCard");
+
+      function renderXp(val, animateCount) {
+        const pct = Math.min(100, Math.round((val / xpGoal) * 100));
+        xpRingFill.style.strokeDashoffset = (xpCirc * (1 - pct / 100)).toFixed(1);
+        xpRingPct.textContent = "%" + pct;
+        xpLevelPill.textContent = "SEVİYE " + xpLevel;
+        xpSubText.textContent = "Sonraki seviyeye " + Math.max(0, xpGoal - val) + " XP kaldı";
+        if (!animateCount || isReduced()) {
+          xpCounter.textContent = String(val);
+          return;
+        }
+        const start = Number(xpCounter.textContent) || 0;
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / 520);
+          const eased = 1 - Math.pow(1 - p, 3);
+          xpCounter.textContent = String(Math.round(start + (val - start) * eased));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      renderXp(xpValue, false);
+
+      document.getElementById("triggerXp").addEventListener("click", function () {
+        haptic(14);
+        if (!isReduced()) {
+          const fl = document.createElement("span");
+          fl.className = "xp-float-badge";
+          fl.textContent = "+25 XP";
+          xpCard.appendChild(fl);
+          setTimeout(function () { fl.remove(); }, 800);
+          xpRingWrap.classList.add("is-glowing");
+          setTimeout(function () { xpRingWrap.classList.remove("is-glowing"); }, 650);
+        }
+        xpValue += 25;
+        if (xpValue >= xpGoal) {
+          xpValue = xpValue - xpGoal;
+          xpLevel++;
+          renderXp(xpGoal, true);
+          setTimeout(function () { renderXp(xpValue, false); }, isReduced() ? 180 : 620);
+        } else {
+          renderXp(xpValue, true);
+        }
+      });
+
+      document.getElementById("resetXp").addEventListener("click", function () {
+        xpLevel = 1;
+        xpValue = 115;
+        renderXp(xpValue, false);
+      });
+
+      /* ======================================================================
+         04. SEVİYE ATLAMA & YENİ UNVAN
+         ====================================================================== */
+      const titles = [
+        { lvl: 1, name: "Kayıp Turist" },
+        { lvl: 2, name: "Anahtar Avcısı" },
+        { lvl: 3, name: "Check-in Ninjası" }
+      ];
+      let titleIdx = 0;
+      const levelBox = document.getElementById("levelBox");
+      const levelCrest = document.getElementById("levelCrest");
+      const levelLabel = document.getElementById("levelLabel");
+      const levelTitle = document.getElementById("levelTitle");
+
+      document.getElementById("triggerLevel").addEventListener("click", function () {
+        haptic([15, 25, 15]);
+        titleIdx = (titleIdx + 1) % titles.length;
+        const t = titles[titleIdx];
+        levelCrest.textContent = String(t.lvl);
+        levelLabel.textContent = "SEVİYE " + t.lvl;
+        levelTitle.textContent = t.name;
+
+        levelBox.classList.add("is-celebrating");
+        levelBox.classList.remove("is-flipping");
+        void levelBox.offsetWidth;
+        levelBox.classList.add("is-flipping");
+
+        if (!isReduced()) {
+          const cols = ["#C85A32", "#D99B26", "#56663A", "#3B7A8C"];
+          for (let i = 0; i < 12; i++) {
+            const c = document.createElement("span");
+            c.className = "confetti-bit";
+            const ang = (i / 12) * Math.PI * 2;
+            const dist = 58 + (i % 3) * 20;
+            c.style.background = cols[i % cols.length];
+            c.style.setProperty("--cx", Math.round(Math.cos(ang) * dist) + "px");
+            c.style.setProperty("--cy", Math.round(Math.sin(ang) * dist) + "px");
+            c.style.setProperty("--cr", (i * 45) + "deg");
+            levelBox.appendChild(c);
+            setTimeout(function () { c.remove(); }, 850);
+          }
+        }
+      });
+
+      /* ======================================================================
+         05. GÜN SERİSİ ARTIŞI
+         ====================================================================== */
+      const days = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+      let streakCount = 6;
+      const weekDots = document.getElementById("weekDots");
+      const streakDigit = document.getElementById("streakDigit");
+      const flameWrap = document.getElementById("flameWrap");
+
+      function renderWeek(litCount, justLitIdx) {
+        weekDots.innerHTML = days.map(function (d, i) {
+          const active = i < litCount;
+          const cls = i === justLitIdx ? "day-dot is-just-lit" : (active ? "day-dot is-lit" : "day-dot");
+          return '<div class="day-col"><span class="' + cls + '">✓</span><span>' + d + '</span></div>';
+        }).join("");
+      }
+      renderWeek(6, -1);
+
+      document.getElementById("triggerStreak").addEventListener("click", function () {
+        haptic(14);
+        streakCount++;
+        const litIdx = (streakCount - 1) % 7;
+        streakDigit.textContent = String(streakCount);
+        streakDigit.classList.remove("is-rolling");
+        flameWrap.classList.remove("is-igniting");
+        void streakDigit.offsetWidth;
+        streakDigit.classList.add("is-rolling");
+        flameWrap.classList.add("is-igniting");
+        renderWeek(Math.min(7, litIdx + 1), litIdx);
+      });
+
+      document.getElementById("resetStreak").addEventListener("click", function () {
+        streakCount = 6;
+        streakDigit.textContent = "6";
+        renderWeek(6, -1);
+      });
+
+      /* ======================================================================
+         06. ROZET KAZANMA
+         ====================================================================== */
+      const medallionWrap = document.getElementById("medallionWrap");
+      const badgeName = document.getElementById("badgeName");
+      const badgeStatus = document.getElementById("badgeStatus");
+      let badgeToggle = 0;
+
+      document.getElementById("triggerBadge").addEventListener("click", function () {
+        haptic([12, 22, 16]);
+        badgeToggle = (badgeToggle + 1) % 2;
+        badgeName.textContent = badgeToggle === 1 ? "İlk Karşılama" : "Ege Yıldızı";
+        medallionWrap.classList.remove("is-unlocked");
+        void medallionWrap.offsetWidth;
+        medallionWrap.classList.add("is-unlocked");
+        badgeStatus.textContent = "Yeni Rozet Kazanıldı · 14/91";
+      });
+
+      document.getElementById("resetBadge").addEventListener("click", function () {
+        medallionWrap.classList.remove("is-unlocked");
+        badgeStatus.textContent = "Kilitli · 13/91 Rozet";
+      });
+
+      /* ======================================================================
+         07. DERS BİTİRME KUTLAMASI (PAMUK'LU)
+         ====================================================================== */
+      const pamukPartyStage = document.getElementById("pamukPartyStage");
+      const pamukPartySvg = document.getElementById("pamukPartySvg");
+      const pamukPartySpeech = document.getElementById("pamukPartySpeech");
+      pamukPartySvg.innerHTML = pamukSvg("celebrate", 84);
+
+      document.getElementById("triggerLessonParty").addEventListener("click", function () {
+        haptic([14, 24, 14]);
+        pamukPartyStage.classList.remove("is-party");
+        void pamukPartyStage.offsetWidth;
+        pamukPartyStage.classList.add("is-party");
+        pamukPartySpeech.textContent = "Harikasın! İlk cümleni ustalıkla kurdun.";
+
+        if (!isReduced()) {
+          const cols = ["#56663A", "#D99B26", "#C85A32", "#3B7A8C"];
+          for (let i = 0; i < 10; i++) {
+            const c = document.createElement("span");
+            c.className = "confetti-bit";
+            const ang = (i / 10) * Math.PI * 2;
+            c.style.background = cols[i % cols.length];
+            c.style.setProperty("--cx", Math.round(Math.cos(ang) * 76) + "px");
+            c.style.setProperty("--cy", Math.round(Math.sin(ang) * 58) + "px");
+            c.style.setProperty("--cr", (i * 50) + "deg");
+            pamukPartyStage.appendChild(c);
+            setTimeout(function () { c.remove(); }, 850);
+          }
+        }
+      });
+
+      document.getElementById("resetLessonParty").addEventListener("click", function () {
+        pamukPartyStage.classList.remove("is-party");
+        pamukPartySpeech.textContent = "Hazırsan dersi bitirip birlikte kutlayalım!";
+      });
+
+      /* ======================================================================
+         08. SEKME GEÇİŞİ (VIEW TRANSITIONS + YAYLI GÖSTERGE)
+         ====================================================================== */
+      const tabData = [
+        { title: "Bugünün Rotası", desc: "Sıradaki dersin hazır: İlk cümlen (A1) · 6 kelime kartı bekliyor." },
+        { title: "Ders Haritası", desc: "A1–C1 arası 63 ders. Modül 1'de ilk durağın seni bekliyor." },
+        { title: "Otel İngilizcesi", desc: "Resepsiyon, Rezervasyon, Restoran ve Kat Hizmetleri cümleleri." },
+        { title: "Kelime Kartları", desc: "Dokununca dönen 3B kartlar ve Pamuk hafıza ipuçları." },
+        { title: "Yarış ve Lig", desc: "Zeytin Ligi'nde ilk 3 kürsüde · Süre baskısız günün yarışması." }
+      ];
+      let activeTabIdx = 0;
+      const miniTabBtns = document.querySelectorAll("#miniTabBar .mini-tab-btn");
+      const tabIndicator = document.getElementById("tabIndicator");
+      const tabPreviewCard = document.getElementById("tabPreviewCard");
+
+      function updateTabIndicator(idx) {
+        const btn = miniTabBtns[idx];
+        tabIndicator.style.width = btn.offsetWidth + "px";
+        tabIndicator.style.transform = "translateX(" + (btn.offsetLeft - 4) + "px)";
+      }
+
+      function selectTab(idx) {
+        haptic(10);
+        activeTabIdx = idx;
+        miniTabBtns.forEach(function (b, i) { b.setAttribute("aria-selected", String(i === idx)); });
+        updateTabIndicator(idx);
+        const updateContent = function () {
+          const d = tabData[idx];
+          tabPreviewCard.innerHTML = '<strong style="font-size:16px">' + d.title + '</strong><p style="font-size:13px;color:var(--text-secondary)">' + d.desc + '</p>';
+          if (!document.startViewTransition && !isReduced()) {
+            tabPreviewCard.classList.remove("is-sliding");
+            void tabPreviewCard.offsetWidth;
+            tabPreviewCard.classList.add("is-sliding");
+          }
+        };
+        withViewTransition(updateContent);
+      }
+
+      miniTabBtns.forEach(function (b) {
+        b.addEventListener("click", function () { selectTab(Number(b.dataset.tidx)); });
+      });
+      document.getElementById("triggerNextTab").addEventListener("click", function () {
+        selectTab((activeTabIdx + 1) % tabData.length);
+      });
+      window.addEventListener("resize", function () { updateTabIndicator(activeTabIdx); });
+      requestAnimationFrame(function () { updateTabIndicator(0); });
+
+      /* ======================================================================
+         09. KART AÇILIŞI (BASAMAKLI GİRİŞ & AKIŞKAN GENİŞLEME)
+         ====================================================================== */
+      const expandCards = document.querySelectorAll("#staggerDeck .expand-card");
+      expandCards.forEach(function (c) {
+        c.addEventListener("click", function () {
+          haptic(10);
+          c.classList.toggle("is-open");
+        });
+      });
+
+      document.getElementById("triggerStagger").addEventListener("click", function () {
+        haptic(12);
+        expandCards.forEach(function (c) {
+          c.classList.remove("is-open");
+          c.style.transitionDelay = "0ms";
+          c.classList.add("is-entering");
+        });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            expandCards.forEach(function (c, i) {
+              c.style.transitionDelay = isReduced() ? "0ms" : (i * 75) + "ms";
+              c.classList.remove("is-entering");
+            });
+          });
+        });
+      });
+
+      document.getElementById("triggerExpand").addEventListener("click", function () {
+        haptic(10);
+        expandCards[0].classList.toggle("is-open");
+      });
+
+      /* ======================================================================
+         10. İSKELET GÖRÜNÜMÜ (SKELETON SHIMMER -> İÇERİK)
+         ====================================================================== */
+      const skelContainer = document.getElementById("skelContainer");
+      const holdSkeletonBtn = document.getElementById("holdSkeletonBtn");
+      let skelTimer = null;
+      let holdSkeleton = false;
+
+      const skelHtml =
+        '<div style="display:flex;flex-direction:column;gap:12px">' +
+          '<div style="display:flex;align-items:center;gap:12px">' +
+            '<div class="skel-bar" style="width:42px;height:42px;border-radius:50%"></div>' +
+            '<div style="flex:1;display:flex;flex-direction:column;gap:6px">' +
+              '<div class="skel-bar" style="width:45%;height:14px"></div>' +
+              '<div class="skel-bar" style="width:68%;height:11px"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+            '<div class="skel-bar" style="height:44px"></div>' +
+            '<div class="skel-bar" style="height:44px"></div>' +
+          '</div>' +
+          '<div class="skel-bar" style="height:48px;border-radius:12px"></div>' +
+        '</div>';
+
+      const realHtml =
+        '<div class="real-content">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between">' +
+            '<div><span class="pill pill--gold">SEVİYE 1</span> <strong style="margin-left:6px">Kayıp Turist</strong></div>' +
+            '<span style="font-size:12.5px;font-weight:800;color:var(--olive)">35 / 50 XP</span>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+            '<div style="padding:10px;border-radius:10px;background:var(--bg-subtle)"><strong>4 gün</strong><div style="font-size:11.5px;color:var(--text-secondary)">gün seri</div></div>' +
+            '<div style="padding:10px;border-radius:10px;background:var(--bg-subtle)"><strong>42</strong><div style="font-size:11.5px;color:var(--text-secondary)">bilinen kelime</div></div>' +
+          '</div>' +
+          '<div style="padding:12px;border-radius:12px;background:var(--terracotta-soft);display:flex;justify-content:space-between;align-items:center">' +
+            '<strong style="color:var(--terracotta);font-size:14px">İlk cümlen · A1</strong>' +
+            '<span class="pill pill--terracotta">Devam et →</span>' +
+          '</div>' +
+        '</div>';
+
+      function showReal() { skelContainer.innerHTML = realHtml; }
+      function showSkeleton() { skelContainer.innerHTML = skelHtml; }
+      showReal();
+
+      document.getElementById("triggerSkeleton").addEventListener("click", function () {
+        haptic(10);
+        clearTimeout(skelTimer);
+        holdSkeleton = false;
+        holdSkeletonBtn.setAttribute("aria-pressed", "false");
+        showSkeleton();
+        skelTimer = setTimeout(showReal, 1600);
+      });
+
+      holdSkeletonBtn.addEventListener("click", function () {
+        haptic(10);
+        clearTimeout(skelTimer);
+        holdSkeleton = !holdSkeleton;
+        holdSkeletonBtn.setAttribute("aria-pressed", String(holdSkeleton));
+        if (holdSkeleton) showSkeleton();
+        else showReal();
+      });
+    })();
+  </script>
+</body>
+</html>

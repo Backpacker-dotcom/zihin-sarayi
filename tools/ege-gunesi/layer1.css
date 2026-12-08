@@ -1,0 +1,63 @@
+/* ================= EGE GÜNEŞİ · Aşama 1 temel katmanı ================= */
+html{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+body{font-family:var(--font-sans);background-color:var(--bg-canvas);background-image:radial-gradient(circle at 90% 6%,var(--color-gold-soft),transparent 36%),radial-gradient(circle at 8% 24%,var(--color-primary-soft),transparent 34%);background-attachment:fixed;color:var(--ink-primary)}
+.pamuk{display:block;flex:none}
+.pamuk-wave-paw{transform-origin:122px 112px;animation:pamukWave 2.4s ease-in-out infinite}
+.pamuk-sleep-body{transform-origin:90px 118px;animation:pamukBreathe 3.6s ease-in-out infinite}
+.pamuk-zzz{animation:floatZzz 2.8s ease-in-out infinite}
+@keyframes pamukWave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(14deg)}50%{transform:rotate(-6deg)}75%{transform:rotate(10deg)}}
+@keyframes pamukBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+@keyframes floatZzz{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(-6px);opacity:1}}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+/* yüzeyler: 1.5px kenar + 3px alt dudak */
+.card,.kpi,.qcard,.stats div{background:var(--bg-surface);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip);box-shadow:var(--shadow-sm)}
+.card{border-radius:var(--radius-lg)}
+.step,.row{background:var(--bg-surface);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip);box-shadow:none}
+.row:hover,.step:hover{background:var(--bg-elevated)}
+button.row,button.step,button.qcard,button.kpi,button.spot,button.card{transition:transform var(--dur-press) var(--ease-spring),border-color var(--dur-fast) ease}
+button.row:active,button.step:active,button.qcard:active,button.kpi:active,button.spot:active,button.card:active{transform:translateY(2px);border-bottom-width:1.5px}
+.bhero{background:linear-gradient(155deg,var(--bg-surface) 0%,var(--color-gold-soft) 100%);border:1.5px solid var(--color-gold);border-bottom:3px solid var(--color-gold-lip);box-shadow:var(--shadow-sm)}
+.spot{background:linear-gradient(160deg,var(--bg-surface) 30%,var(--color-primary-soft) 100%);border:1.5px solid var(--color-primary);border-bottom:3px solid var(--color-primary-lip);box-shadow:var(--shadow-sm)}
+.spot:hover{box-shadow:var(--shadow-md)}
+.solis-emblem{background:none;border:0;box-shadow:none}
+.solis-hero h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--ink-primary)}
+/* düğmeler */
+.btn{background:var(--color-primary);color:var(--ink-on-accent);border:0;border-bottom:3px solid var(--color-primary-lip);border-radius:var(--radius-md);box-shadow:none;font-weight:800;letter-spacing:0;transition:transform var(--dur-press) var(--ease-spring),filter var(--dur-fast) ease}
+.btn:hover:not(:disabled){box-shadow:none;filter:brightness(1.05)}
+.btn:active:not(:disabled){transform:translateY(2px);border-bottom-width:1px;filter:none}
+.btn.sm{box-shadow:none;border-bottom-width:2px}
+.btn.ghost{background:var(--bg-surface);color:var(--ink-primary);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip);font-weight:700}
+.btn.ghost:hover:not(:disabled){background:var(--bg-elevated);border-color:var(--border-lip);filter:none}
+.btn.ghost:active:not(:disabled){border-bottom-width:1.5px}
+.btn.ghost.sm{border-bottom-width:2px}
+.back,.ibtn{background:var(--bg-surface);border:1.5px solid var(--border-default);color:var(--ink-primary)}
+/* seçiciler */
+.seg button{background:var(--bg-surface);border:1.5px solid var(--border-default);color:var(--ink-secondary)}
+.seg .on{background:var(--color-primary);color:var(--ink-on-accent);border-color:var(--color-primary)}
+.lvtabs button{background:var(--bg-surface);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip)}
+.lvtabs .on{background:var(--color-primary-soft);border-color:var(--color-primary);border-bottom-color:var(--color-primary-lip)}
+.chip{background:var(--bg-surface);border:1.5px solid var(--border-default)}
+.chip.on{background:var(--color-primary);border-color:var(--color-primary);color:var(--ink-on-accent)}
+.opt{background:var(--bg-surface);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip);border-radius:var(--radius-md);font-weight:600;transition:transform var(--dur-press) var(--ease-spring),border-color var(--dur-fast) ease,background-color var(--dur-fast) ease}
+.opt:active:not(:disabled){transform:translateY(2px);border-bottom-width:1.5px}
+.opt.sel{background:var(--color-primary-soft);border-color:var(--color-primary);border-bottom-color:var(--color-primary-lip)}
+.opt.good{background:var(--color-success-soft);border-color:var(--color-success);color:var(--ink-primary)}
+.opt.bad{background:var(--color-gentle-wrong-soft);border-color:var(--color-gentle-wrong);color:var(--ink-primary)}
+/* giriş alanları */
+textarea,input,select{background:var(--bg-surface);color:var(--ink-primary);border:1.5px solid var(--border-default);border-radius:var(--radius-md)}
+textarea:focus,input:focus,select:focus{border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-soft);outline:0}
+::placeholder{color:var(--ink-muted);opacity:1}
+/* küçük parçalar */
+.tag{color:var(--aegean-ink)}
+.num{background:var(--bg-subtle);border:1.5px solid var(--border-default);color:var(--color-primary)}
+.prog{background:var(--bg-subtle)}
+.prog i{background:linear-gradient(90deg,var(--color-olive),var(--color-gold))}
+#toast{background:var(--bg-elevated);color:var(--ink-primary);border:1.5px solid var(--border-default);border-left:4px solid var(--color-gold);box-shadow:var(--shadow-lg)}
+#toast.ok{border-color:var(--border-default);border-left-color:var(--color-success)}
+#toast.err{background:var(--bg-elevated);color:var(--ink-primary);border-color:var(--border-default);border-left-color:var(--color-gentle-wrong)}
+/* menü (yerleşim Aşama 2'de değişecek; burada yalnızca yüzey) */
+nav{background:var(--bg-glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--border-default);box-shadow:var(--shadow-md)}
+nav button{color:var(--ink-muted)}
+nav .on{color:var(--color-primary);background:var(--color-primary-soft);box-shadow:none}
+.qcard.wide .qcard-ic{flex:none}
+.qcard.wide>div:not(.qcard-ic){display:flex;flex-direction:column;gap:2px}

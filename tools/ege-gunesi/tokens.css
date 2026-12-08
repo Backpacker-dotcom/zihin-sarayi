@@ -1,0 +1,44 @@
+:root{
+--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+--text-3xl:1.875rem;--text-2xl:1.5rem;--text-xl:1.25rem;--text-lg:1.0625rem;--text-md:.9375rem;--text-sm:.8125rem;--text-xs:.75rem;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;
+--radius-sm:10px;--radius-md:16px;--radius-lg:20px;--radius-xl:26px;--radius-pill:9999px;
+--bg-canvas:#FAF6F0;--bg-surface:#FFFFFF;--bg-elevated:#FFFDF9;--bg-subtle:#F2EAE0;--bg-glass:rgba(250,246,240,.86);
+--border-default:#E5D9C9;--border-lip:#D5C5B0;
+--ink-primary:#221E1A;--ink-secondary:#5E554B;--ink-muted:#84796D;--ink-on-accent:#FFFFFF;
+--color-primary:#D45B38;--color-primary-lip:#A64124;--color-primary-soft:#FCECE6;
+--color-olive:#536B42;--color-olive-lip:#3B4E2E;--color-olive-soft:#EBF1E6;
+--color-gold:#E2A02B;--color-gold-lip:#B07916;--color-gold-soft:#FDF3DC;
+--color-aegean:#2B6F7E;--color-aegean-lip:#1D515D;--color-aegean-soft:#E4F2F5;
+--color-success:#4B7846;--color-success-soft:#E8F3E6;
+--color-gentle-wrong:#C46A5A;--color-gentle-wrong-soft:#FAF0ED;
+--color-danger:#C9423B;--color-danger-soft:#FCE8E6;
+--pamuk-halo:#F4E9D8;--skeleton-base:#EDE4D8;--skeleton-shine:#FAF6F0;
+--shadow-sm:0 2px 8px rgba(34,30,26,.05);--shadow-md:0 8px 22px rgba(34,30,26,.08);--shadow-lg:0 16px 38px rgba(34,30,26,.13);
+--dur-press:130ms;--dur-fast:150ms;--dur-base:260ms;--dur-slow:460ms;--dur-reduced:180ms;
+--dur-correct:420ms;--dur-check-draw:360ms;--dur-gentle-nudge:440ms;--dur-hint-reveal:320ms;--dur-xp-ring:720ms;--dur-xp-float:750ms;--dur-level-up:680ms;--dur-streak-ignite:560ms;--dur-streak-digit:420ms;--dur-badge-unlock:640ms;--dur-sheen:900ms;--dur-lesson-celebrate:620ms;--dur-pamuk-hop:760ms;--dur-tab-indicator:360ms;--dur-card-enter:460ms;--dur-card-expand:380ms;--dur-card-stagger:75ms;--dur-skeleton-shimmer:1500ms;
+--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-smooth:cubic-bezier(.22,1,.36,1);--ease-gentle-sway:cubic-bezier(.45,.05,.55,.95);
+--nav-h:66px;--sidebar-w:244px;--safe-bottom:env(safe-area-inset-bottom,0px);
+/* alfa ile kullanılan renklerin sayı karşılıkları */
+--bg-canvas-rgb:250,246,240;--bg-surface-rgb:255,255,255;--primary-rgb:212,91,56;--gold-rgb:226,160,43;--aegean-rgb:43,111,126;--success-rgb:75,120,70;--wrong-rgb:196,106,90;--olive-rgb:83,107,66;
+--veil:34,30,26;--shadow-rgb:34,30,26;--shadow-k:.16;
+--gold-ink:#946410;--aegean-ink:#2B6F7E;
+/* eski değişken adları: yeni sisteme bağlanır */
+--bg:var(--bg-canvas);--deep:var(--bg-subtle);--card:var(--bg-surface);--card2:var(--bg-subtle);--line:var(--border-default);--ink:var(--ink-primary);--mut:var(--ink-secondary);--gold:var(--color-primary);--gold2:var(--color-primary);--goldbg:var(--color-primary-soft);--teal:var(--color-aegean);--red:var(--color-gentle-wrong);--grn:var(--color-success);--disp:var(--font-sans)}
+[data-theme="dark"]{
+--bg-canvas:#161311;--bg-surface:#221D19;--bg-elevated:#2A241F;--bg-subtle:#2D2621;--bg-glass:rgba(22,19,17,.86);
+--border-default:#39312A;--border-lip:#0F0D0B;
+--ink-primary:#F6EFE6;--ink-secondary:#BFB4A6;--ink-muted:#8E8275;--ink-on-accent:#FFFFFF;
+--color-primary:#E56F4B;--color-primary-lip:#A8472A;--color-primary-soft:rgba(229,111,75,.18);
+--color-olive:#82A166;--color-olive-lip:#526B3D;--color-olive-soft:rgba(130,161,102,.18);
+--color-gold:#F2BA49;--color-gold-lip:#AC7D1C;--color-gold-soft:rgba(242,186,73,.18);
+--color-aegean:#58A6B7;--color-aegean-lip:#316E7C;--color-aegean-soft:rgba(88,166,183,.18);
+--color-success:#6DB367;--color-success-soft:rgba(109,179,103,.18);
+--color-gentle-wrong:#E08A7B;--color-gentle-wrong-soft:rgba(224,138,123,.16);
+--color-danger:#E66B64;--color-danger-soft:rgba(230,107,100,.18);
+--pamuk-halo:#2F2923;--skeleton-base:#2F2823;--skeleton-shine:#3D352E;
+--shadow-sm:0 2px 10px rgba(0,0,0,.32);--shadow-md:0 10px 26px rgba(0,0,0,.44);--shadow-lg:0 18px 42px rgba(0,0,0,.58);
+--bg-canvas-rgb:22,19,17;--bg-surface-rgb:34,29,25;--primary-rgb:229,111,75;--gold-rgb:242,186,73;--aegean-rgb:88,166,183;--success-rgb:109,179,103;--wrong-rgb:224,138,123;--olive-rgb:130,161,102;
+--veil:255,255,255;--shadow-rgb:0,0,0;--shadow-k:.6;
+--gold-ink:#F2BA49;--aegean-ink:#58A6B7}

@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Solis — Ege Güneşi · 5 Ekran İnteraktif Prototip</title>
+  <style>
+    /* ==========================================================================
+       1. TASARIM SİSTEMİ DEĞİŞKENLERİ (EGE GÜNEŞİ · AÇIK & KOYU TEMA)
+       ========================================================================== */
+    :root {
+      /* Sistem Yazı Tipleri */
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      /* Açık Tema — Ege Güneşi */
+      --bg-canvas: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3ECE1;
+      --bg-glass: rgba(250, 246, 240, 0.86);
+      --border-default: #E6DDD0;
+      --border-lip: #D6C9B8;
+
+      --text-primary: #26231F;
+      --text-secondary: #5E574E;
+      --text-muted: #8C8377;
+      --text-on-accent: #FFFFFF;
+
+      --terracotta: #C85A32;
+      --terracotta-lip: #9E4220;
+      --terracotta-soft: #FBEAE2;
+
+      --olive: #56663A;
+      --olive-lip: #3E4B28;
+      --olive-soft: #EBF0E2;
+
+      --gold: #E2A02B;
+      --gold-lip: #B57A14;
+      --gold-soft: #FDF3DC;
+
+      --aegean: #2E6F8E;
+      --aegean-lip: #20526B;
+      --aegean-soft: #E5F1F6;
+
+      --coral: #C9423B;
+      --coral-lip: #9A2E28;
+      --coral-soft: #FCE8E6;
+
+      --pamuk-halo: #F4E9D8;
+
+      /* Boşluklar */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      /* Köşe Yarıçapları */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 9999px;
+
+      /* Gölgeler */
+      --shadow-sm: 0 2px 8px rgba(38, 35, 31, 0.05);
+      --shadow-md: 0 8px 22px rgba(38, 35, 31, 0.08);
+      --shadow-float: 0 14px 32px rgba(38, 35, 31, 0.14);
+
+      /* Hareket */
+      --dur-fast: 150ms;
+      --dur-med: 260ms;
+      --dur-slow: 460ms;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Yerleşim */
+      --proto-h: 48px;
+      --nav-h: 66px;
+      --sidebar-w: 240px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Koyu Tema — Sıcak Ege Gecesi */
+    [data-theme="dark"] {
+      --bg-canvas: #181613;
+      --bg-card: #23201C;
+      --bg-soft: #2E2923;
+      --bg-glass: rgba(24, 22, 19, 0.86);
+      --border-default: #3A342C;
+      --border-lip: #12100E;
+
+      --text-primary: #F5EFE6;
+      --text-secondary: #C4BAAF;
+      --text-muted: #8E8478;
+      --text-on-accent: #FFFFFF;
+
+      --terracotta: #E07248;
+      --terracotta-lip: #A64825;
+      --terracotta-soft: rgba(224, 114, 72, 0.18);
+
+      --olive: #8FA866;
+      --olive-lip: #5E733E;
+      --olive-soft: rgba(143, 168, 102, 0.18);
+
+      --gold: #F0B84D;
+      --gold-lip: #B07E1E;
+      --gold-soft: rgba(240, 184, 77, 0.18);
+
+      --aegean: #5CA4C4;
+      --aegean-lip: #36718C;
+      --aegean-soft: rgba(92, 164, 196, 0.18);
+
+      --coral: #E66B64;
+      --coral-lip: #A33A34;
+      --coral-soft: rgba(230, 107, 100, 0.18);
+
+      --pamuk-halo: #2F2A24;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.42);
+      --shadow-float: 0 16px 36px rgba(0, 0, 0, 0.56);
+    }
+
+    /* ==========================================================================
+       2. TEMEL SIFIRLAMA & GÖVDE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 90% 6%, var(--gold-soft), transparent 36%),
+        radial-gradient(circle at 8% 24%, var(--terracotta-soft), transparent 34%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.48;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color var(--dur-med) var(--ease-smooth), color var(--dur-med) var(--ease-smooth);
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input { font-family: inherit; color: inherit; }
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. PROTOTİP ÜST GEZİNME ÇUBUĞU (BUZLU CAM)
+       ========================================================================== */
+    .proto-bar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--proto-h);
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-default);
+      padding: 0 var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      view-transition-name: proto-bar;
+    }
+
+    @supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
+      .proto-bar {
+        background: var(--bg-glass);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+    }
+
+    .proto-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+    }
+    .proto-tabs::-webkit-scrollbar { display: none; }
+
+    .proto-btn {
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      background: var(--bg-soft);
+      border: 1px solid transparent;
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+    }
+    .proto-btn:active { transform: scale(0.94); }
+    .proto-btn[aria-current="page"] {
+      background: var(--terracotta);
+      color: var(--text-on-accent);
+    }
+
+    .theme-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: transform var(--dur-fast) var(--ease-spring);
+    }
+    .theme-btn:active { transform: scale(0.92); }
+    .theme-btn-label { display: none; }
+    @media (min-width: 520px) { .theme-btn-label { display: inline; } }
+
+    /* ==========================================================================
+       4. UYGULAMA KABUĞU & NAVİGASYON (MOBİL ALT MENÜ / MASAÜSTÜ YAN MENÜ)
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: calc(100dvh - var(--proto-h));
+    }
+
+    .side-nav {
+      display: none;
+    }
+
+    .screen-stage {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-4) calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    body.is-focus-mode .screen-stage {
+      padding-bottom: calc(92px + var(--safe-bottom));
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-4);
+      animation: screenFade var(--dur-med) var(--ease-smooth);
+    }
+    .screen.is-active { display: flex; }
+
+    @keyframes screenFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobil 7 Sekmeli Alt Menü */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-default);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+      transition: transform var(--dur-med) var(--ease-smooth), opacity var(--dur-med) ease;
+    }
+
+    @supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
+      .bottom-nav {
+        background: var(--bg-glass);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+    }
+
+    body.is-focus-mode .bottom-nav {
+      transform: translateY(110%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bottom-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      max-width: 520px;
+      margin: 0 auto;
+      gap: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: var(--radius-sm);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: transform var(--dur-fast) var(--ease-spring), color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    }
+    .nav-item:active { transform: scale(0.9); }
+    .nav-item.is-active {
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+    }
+
+    /* Masaüstü Düzeni (>= 1024px) */
+    @media (min-width: 1024px) {
+      .bottom-nav { display: none; }
+
+      .side-nav {
+        display: flex;
+        flex-direction: column;
+        width: var(--sidebar-w);
+        flex-shrink: 0;
+        position: sticky;
+        top: var(--proto-h);
+        height: calc(100dvh - var(--proto-h));
+        background: var(--bg-card);
+        border-right: 1px solid var(--border-default);
+        padding: var(--space-5) var(--space-4);
+        gap: var(--space-4);
+      }
+
+      .side-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: var(--space-4);
+        border-bottom: 1px solid var(--border-default);
+      }
+
+      .side-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+      }
+
+      .side-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: var(--radius-md);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-secondary);
+        transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring);
+      }
+      .side-nav-item:hover { background: var(--bg-soft); color: var(--text-primary); }
+      .side-nav-item:active { transform: scale(0.98); }
+      .side-nav-item.is-active {
+        background: var(--terracotta-soft);
+        color: var(--terracotta);
+      }
+
+      .screen-stage {
+        max-width: 920px;
+        padding: var(--space-6) var(--space-8) var(--space-8);
+      }
+      body.is-focus-mode .screen-stage {
+        padding-bottom: 108px;
+      }
+    }
+
+    /* ==========================================================================
+       5. ORTAK DOKUNSAL BİLEŞENLER (KARTLAR, 3D DÜĞMELER, ROZETLER)
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-bottom: 3px solid var(--border-lip);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+      container-type: inline-size;
+      transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) ease;
+    }
+
+    .card-interactive { cursor: pointer; text-align: left; width: 100%; }
+    .card-interactive:active {
+      transform: translateY(2px);
+      border-bottom-width: 1.5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.1;
+      transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    }
+
+    .btn--terracotta {
+      background: var(--terracotta);
+      color: var(--text-on-accent);
+      box-shadow: 0 3px 0 var(--terracotta-lip);
+    }
+    .btn--terracotta:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--terracotta-lip);
+    }
+
+    .btn--olive {
+      background: var(--olive);
+      color: var(--text-on-accent);
+      box-shadow: 0 3px 0 var(--olive-lip);
+    }
+    .btn--olive:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--olive-lip);
+    }
+
+    .btn--soft {
+      background: var(--bg-soft);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-default);
+      box-shadow: 0 3px 0 var(--border-lip);
+    }
+    .btn--soft:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border-lip);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--terracotta);
+      padding: 10px 14px;
+    }
+    .btn--ghost:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .badge--terracotta { background: var(--terracotta-soft); color: var(--terracotta); }
+    .badge--olive { background: var(--olive-soft); color: var(--olive); }
+    .badge--gold { background: var(--gold-soft); color: var(--gold-lip); }
+    [data-theme="dark"] .badge--gold { color: var(--gold); }
+    .badge--aegean { background: var(--aegean-soft); color: var(--aegean); }
+    .badge--coral { background: var(--coral-soft); color: var(--coral); }
+    .badge--soft { background: var(--bg-soft); color: var(--text-secondary); }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 0 var(--terracotta-lip);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: 0.06em; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    /* ==========================================================================
+       6. EKRAN 1: BUGÜN
+       ========================================================================== */
+    .today-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .hero-level {
+      background: linear-gradient(155deg, var(--bg-card) 0%, var(--gold-soft) 100%);
+      border-color: var(--gold);
+      border-bottom-color: var(--gold-lip);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .hero-level-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .xp-ring-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .xp-ring-svg { width: 78px; height: 78px; transform: rotate(-90deg); }
+    .xp-ring-track { fill: none; stroke: var(--bg-soft); stroke-width: 7; }
+    .xp-ring-fill {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 201;
+      stroke-dashoffset: 60.3;
+      transition: stroke-dashoffset 600ms var(--ease-spring);
+    }
+    .xp-ring-text {
+      position: absolute;
+      text-align: center;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pamuk-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .pamuk-tap {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: transform var(--dur-slow) var(--ease-spring);
+    }
+    .pamuk-tap:active { transform: scale(0.92); }
+    .pamuk-tap.is-bouncing { animation: pamukJump 500ms var(--ease-spring); }
+    @keyframes pamukJump {
+      0% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.08) translateY(-6px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stat-card {
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stat-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+    }
+    .stat-val { font-size: 21px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .stat-lbl { font-size: 11.5px; color: var(--text-secondary); font-weight: 600; }
+
+    .next-lesson-card {
+      background: linear-gradient(150deg, var(--bg-card) 0%, var(--terracotta-soft) 100%);
+      border-color: var(--terracotta);
+      border-bottom-color: var(--terracotta-lip);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .duo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 1024px) {
+      .today-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--space-4);
+      }
+      .today-col-7 { grid-column: span 7; }
+      .today-col-5 { grid-column: span 5; }
+      .today-col-6 { grid-column: span 6; }
+      .today-col-12 { grid-column: span 12; }
+    }
+
+    /* ==========================================================================
+       7. EKRAN 2: DERSLER (OYUN HARİTASI / WINDING PATH)
+       ========================================================================== */
+    .cefr-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .cefr-bar::-webkit-scrollbar { display: none; }
+
+    .cefr-pill {
+      flex: 1 0 auto;
+      min-width: 68px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-bottom: 3px solid var(--border-lip);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease;
+    }
+    .cefr-pill:active { transform: translateY(2px); border-bottom-width: 1.5px; }
+    .cefr-pill[aria-pressed="true"] {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      border-color: var(--terracotta);
+      border-bottom-color: var(--terracotta-lip);
+    }
+    .cefr-code { font-size: 15px; font-weight: 800; line-height: 1.1; }
+    .cefr-count { font-size: 11px; font-weight: 700; opacity: 0.85; font-variant-numeric: tabular-nums; }
+
+    .module-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .module-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--olive);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--olive-lip);
+    }
+    .module-banner--upcoming {
+      background: var(--bg-soft);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-default);
+      box-shadow: 0 3px 0 var(--border-lip);
+    }
+
+    .map-canvas {
+      position: relative;
+      padding: var(--space-4) 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .map-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .map-node-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .map-node-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transform: translateX(var(--offset, 0px));
+    }
+
+    .map-node {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) ease;
+    }
+
+    .map-node--done {
+      background: var(--olive);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 var(--olive-lip), 0 8px 18px rgba(86, 102, 58, 0.25);
+    }
+    .map-node--done:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--olive-lip); }
+
+    .map-node--current {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 var(--terracotta-lip), 0 10px 22px rgba(200, 90, 50, 0.32);
+    }
+    .map-node--current::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2.5px solid var(--terracotta);
+      opacity: 0.45;
+      animation: nodePulse 2s ease-out infinite;
+    }
+    @keyframes nodePulse {
+      0% { transform: scale(0.92); opacity: 0.6; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .map-node--current:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--terracotta-lip); }
+
+    .map-node--locked {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 2px solid var(--border-default);
+      box-shadow: 0 4px 0 var(--border-lip);
+    }
+    .map-node--locked.is-shaking { animation: lockShake 340ms ease; }
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      55% { transform: translateX(5px); }
+      80% { transform: translateX(-3px); }
+    }
+
+    .map-start-tag {
+      position: absolute;
+      top: -32px;
+      background: var(--bg-card);
+      color: var(--terracotta);
+      border: 1.5px solid var(--terracotta);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      box-shadow: var(--shadow-sm);
+      animation: floatTag 2.2s ease-in-out infinite;
+    }
+    @keyframes floatTag {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .map-stars {
+      display: flex;
+      gap: 2px;
+      color: var(--gold);
+    }
+
+    .map-label {
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      max-width: 150px;
+      line-height: 1.25;
+      background: var(--bg-canvas);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .map-pamuk-side {
+      position: absolute;
+      right: -86px;
+      top: 4px;
+      width: 66px;
+      height: 66px;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       8. EKRAN 3: DERS ADIMI
+       ========================================================================== */
+    .focus-top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold));
+      border-radius: var(--radius-pill);
+      transition: width var(--dur-slow) var(--ease-spring);
+    }
+
+    .rule-callout {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tok {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      margin: 0 1px;
+    }
+    .tok--subj { background: var(--terracotta-soft); color: var(--terracotta); }
+    .tok--verb { background: var(--olive-soft); color: var(--olive); }
+    .tok--obj { background: var(--aegean-soft); color: var(--aegean); }
+
+    .example-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .audio-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease;
+    }
+    .audio-btn:active { transform: scale(0.9); }
+    .audio-btn.is-speaking {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      animation: speakPulse 700ms ease-in-out infinite;
+    }
+    @keyframes speakPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200, 90, 50, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(200, 90, 50, 0); }
+    }
+
+    .focus-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 65;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-default);
+      padding: 12px var(--space-4) calc(12px + var(--safe-bottom));
+    }
+    .focus-footer-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+    }
+    @media (min-width: 1024px) {
+      .focus-footer { left: var(--sidebar-w); }
+      .focus-footer-inner { max-width: 856px; }
+    }
+
+    /* ==========================================================================
+       9. EKRAN 4: SINAV SORUSU
+       ========================================================================== */
+    .calm-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--olive-soft);
+      color: var(--olive);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .q-nav-strip {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .q-num-btn {
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-default);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+    }
+    .q-num-btn:active { transform: scale(0.92); }
+    .q-num-btn.is-answered {
+      background: var(--olive-soft);
+      border-color: var(--olive);
+      color: var(--olive);
+    }
+    .q-num-btn.is-current {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFFFF;
+      transform: scale(1.05);
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-bottom: 3px solid var(--border-lip);
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    }
+    .choice-btn:active { transform: translateY(2px); border-bottom-width: 1.5px; }
+    .choice-btn.is-selected {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      border-bottom-color: var(--terracotta-lip);
+    }
+    .choice-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .choice-btn.is-selected .choice-letter {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .blank-sentence {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.6;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+    }
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-radius: 10px;
+      border: 2px dashed var(--terracotta);
+      background: var(--bg-card);
+      color: var(--terracotta);
+      font-weight: 800;
+      vertical-align: baseline;
+    }
+    .blank-slot.is-filled {
+      border-style: solid;
+      background: var(--terracotta-soft);
+    }
+
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .word-chip {
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+      border-bottom: 3px solid var(--border-lip);
+      font-size: 15px;
+      font-weight: 700;
+      transition: transform var(--dur-fast) var(--ease-spring), opacity var(--dur-fast) ease;
+    }
+    .word-chip:active { transform: translateY(2px); border-bottom-width: 1.5px; }
+    .word-chip.is-used { opacity: 0.4; border-bottom-width: 1.5px; }
+
+    .write-input {
+      width: 100%;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 2px solid var(--border-default);
+      font-size: 16px;
+      font-weight: 600;
+      transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+    }
+    .write-input:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 4px var(--terracotta-soft);
+    }
+
+    /* ==========================================================================
+       10. EKRAN 5: SINAV SONUCU & KONFETİ
+       ========================================================================== */
+    .result-hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(160deg, var(--bg-card) 0%, var(--gold-soft) 100%);
+      border-color: var(--gold);
+      border-bottom-color: var(--gold-lip);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 12px;
+      border-radius: 2px;
+      top: -14px;
+      opacity: 0.85;
+      animation: confettiFall 3.2s linear infinite;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.95; }
+      100% { transform: translateY(260px) rotate(320deg); opacity: 0; }
+    }
+
+    .score-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-5);
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .score-ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+    }
+    .score-ring-svg { width: 112px; height: 112px; transform: rotate(-90deg); }
+    .score-ring-track { fill: none; stroke: var(--bg-soft); stroke-width: 9; }
+    .score-ring-fill {
+      fill: none;
+      stroke: var(--olive);
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-dasharray: 295.3;
+      stroke-dashoffset: 295.3;
+      transition: stroke-dashoffset 900ms var(--ease-spring);
+    }
+
+    .score-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+    .score-pill-box {
+      padding: 10px 8px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      text-align: center;
+    }
+
+    .review-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-default);
+    }
+    .review-item--correct { border-left: 4px solid var(--olive); }
+    .review-item--typo {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      border-left: 5px solid var(--gold);
+    }
+    .review-item--wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      border-left: 4px solid var(--coral);
+    }
+
+    /* ==========================================================================
+       11. TOAST BİLDİRİMİ & ERİŞİLEBİLİRLİK
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 18px);
+      transform: translateX(-50%) translateY(24px);
+      z-index: 120;
+      max-width: calc(100vw - 32px);
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 280ms var(--ease-spring);
+    }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (min-width: 1024px) { .toast { bottom: 26px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .confetti-layer { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST PROTOTİP GEZİNME ÇUBUĞU -->
+  <div class="proto-bar" role="region" aria-label="Prototip ekran seçici">
+    <div class="proto-tabs">
+      <button class="proto-btn" type="button" data-go="today" aria-current="page">1. Bugün</button>
+      <button class="proto-btn" type="button" data-go="lessons">2. Dersler</button>
+      <button class="proto-btn" type="button" data-go="lessonStep">3. Ders Adımı</button>
+      <button class="proto-btn" type="button" data-go="quiz">4. Sınav</button>
+      <button class="proto-btn" type="button" data-go="result">5. Sonuç</button>
+    </div>
+    <button class="theme-btn" id="protoThemeBtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap">
+      <span id="protoThemeIcon" aria-hidden="true"></span>
+      <span class="theme-btn-label" id="protoThemeLabel">Açık</span>
+    </button>
+  </div>
+
+  <!-- UYGULAMA KABUĞU -->
+  <div class="app-shell">
+    <!-- MASAÜSTÜ SOL SABİT YAN MENÜ (1024px+) -->
+    <aside class="side-nav" aria-label="Masaüstü ana menü">
+      <div class="side-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="11" r="4"></circle>
+            <path d="M12 3v2M4.5 11H3M21 11h-1.5M6.7 5.7 5.6 4.6M17.3 5.7l1.1-1.1M7 19h10M12 15v4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SOLIS</div>
+          <div class="brand-sub">Otel &amp; Dil Akademisi</div>
+        </div>
+      </div>
+
+      <nav class="side-nav-list" id="sideNavList"></nav>
+
+      <button class="btn btn--soft" id="sideThemeBtn" type="button" style="width:100%;font-size:13px;padding:10px">
+        Tema Değiştir
+      </button>
+    </aside>
+
+    <!-- EKRAN SAHNESİ -->
+    <main class="screen-stage">
+
+      <!-- ====================================================================
+           1. EKRAN: BUGÜN (ANA EKRAN)
+           ==================================================================== -->
+      <section class="screen is-active" id="screen-today" aria-label="Bugün ana ekranı">
+        <header class="today-header">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="11" r="4"></circle>
+                <path d="M12 3v2M4.5 11H3M21 11h-1.5M6.7 5.7 5.6 4.6M17.3 5.7l1.1-1.1M7 19h10M12 15v4"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title">SOLIS</div>
+              <div class="brand-sub">Otel &amp; Dil Akademisi</div>
+            </div>
+          </div>
+          <button class="theme-btn" id="todayThemeBtn" type="button" aria-label="Tema değiştir">
+            <span id="todayThemeIcon" aria-hidden="true"></span>
+          </button>
+        </header>
+
+        <div class="today-grid" style="display:flex;flex-direction:column;gap:var(--space-4)">
+          <!-- Seviye & XP Hero Kartı -->
+          <article class="card hero-level">
+            <div class="hero-level-top">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span class="badge badge--gold" style="width:fit-content">SEVİYE 1</span>
+                <h1 style="font-size:24px;font-weight:800;letter-spacing:-0.02em">Kayıp Turist</h1>
+                <p style="font-size:13px;color:var(--text-secondary);font-weight:600">
+                  <strong>35 / 50 XP</strong> · +15 XP kaldı
+                </p>
+                <p style="font-size:12px;color:var(--text-muted);font-weight:600">Sonraki unvan: Anahtar Avcısı</p>
+              </div>
+              <div class="xp-ring-wrap" aria-label="Günlük XP 50 üzerinden 35">
+                <svg class="xp-ring-svg" viewBox="0 0 78 78" aria-hidden="true">
+                  <circle class="xp-ring-track" cx="39" cy="39" r="32"></circle>
+                  <circle class="xp-ring-fill" cx="39" cy="39" r="32"></circle>
+                </svg>
+                <div class="xp-ring-text">
+                  <strong style="font-size:17px;display:block">35</strong>
+                  <span style="font-size:10px;color:var(--text-muted);font-weight:700">/ 50 XP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pamuk Karşılama -->
+            <div class="pamuk-strip">
+              <button class="pamuk-tap" id="todayPamukBtn" type="button" aria-label="Otel kedisi Pamuk'a dokun"></button>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:11px;font-weight:800;color:var(--terracotta);text-transform:uppercase;letter-spacing:0.04em">Pamuk · Otel Kedisi</div>
+                <p id="todayPamukMsg" style="font-size:13px;font-weight:600;margin-top:2px">Günaydın! Bugün 5 dakikada ilk cümleni kuralım mı?</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3'lü İstatistik Şeridi -->
+          <div class="stats-row">
+            <article class="card stat-card">
+              <div class="stat-icon" style="background:var(--gold-soft);color:var(--gold-lip)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-3-2-5-2-8.5 3 2 5 5.5 5 9a9 9 0 1 1-18 0c0-4 3-7.5 9-9z"/></svg>
+              </div>
+              <div class="stat-val">4</div>
+              <div class="stat-lbl">gün seri</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-icon" style="background:var(--aegean-soft);color:var(--aegean)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 4h11a2 2 0 0 1 2 2v11"/></svg>
+              </div>
+              <div class="stat-val">42</div>
+              <div class="stat-lbl">bilinen kelime</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-icon" style="background:var(--olive-soft);color:var(--olive)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div class="stat-val">1/63</div>
+              <div class="stat-lbl">biten ders</div>
+            </article>
+          </div>
+
+          <!-- Bugünün Rotası -->
+          <div style="display:flex;align-items:baseline;justify-content:space-between;padding:4px 2px 0">
+            <h2 style="font-size:19px;font-weight:800">Bugünün Rotası</h2>
+            <span style="font-size:12px;color:var(--text-muted);font-weight:600">Süre baskısı yok</span>
+          </div>
+
+          <!-- Sıradaki Ders Kartı -->
+          <article class="card next-lesson-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="badge badge--terracotta">A1</span>
+              <span class="badge badge--soft">Sıradaki ders</span>
+            </div>
+            <div>
+              <h3 style="font-size:22px;font-weight:800">İlk cümlen</h3>
+              <p style="font-size:14px;color:var(--text-secondary);margin-top:4px">Basit bir İngilizce cümleyi doğru sırayla kurabilirsin: kim, ne yapar, neyi.</p>
+            </div>
+            <button class="btn btn--terracotta" type="button" data-go="lessonStep" style="width:100%">
+              Derse başla →
+            </button>
+          </article>
+
+          <!-- 2'li Hızlı Görev Kartları -->
+          <div class="duo-grid">
+            <button class="card card-interactive" type="button" onclick="showToast('8 kelime kartı tekrarı yakında açılacak')">
+              <span class="badge badge--olive" style="margin-bottom:8px">8 kart hazır</span>
+              <div style="font-size:16px;font-weight:800">Kelime tekrarı</div>
+              <p style="font-size:12.5px;color:var(--text-secondary);margin-top:4px">Unutmadan hızlıca pekiştir</p>
+            </button>
+            <button class="card card-interactive" type="button" onclick="showToast('10 yeni otel kelimesi yakında açılacak')">
+              <span class="badge badge--aegean" style="margin-bottom:8px">10 otel kelimesi</span>
+              <div style="font-size:16px;font-weight:800">Yeni kelimeler</div>
+              <p style="font-size:12.5px;color:var(--text-secondary);margin-top:4px">Resepsiyon &amp; check-in</p>
+            </button>
+          </div>
+
+          <!-- Otel İngilizcesi Kısayolu -->
+          <button class="card card-interactive" type="button" onclick="showToast('Bu bölüm bir sonraki tasarım adımında eklenecek.')">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <span class="badge badge--aegean">Otel İngilizcesi</span>
+              <span style="font-size:12px;color:var(--text-muted);font-weight:700">20 temel cümle</span>
+            </div>
+            <div style="font-size:17px;font-weight:800">Resepsiyon · Check-in cümleleri</div>
+            <p style="font-size:13px;color:var(--text-secondary);margin-top:4px">"Welcome to Solis Hotel. May I see your passport?"</p>
+          </button>
+
+          <!-- Günün Yarışması -->
+          <article class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="badge badge--gold">Günün Yarışması</span>
+              <span style="font-size:12px;color:var(--text-muted);font-weight:700">+3 XP / doğru</span>
+            </div>
+            <p style="font-size:13.5px;color:var(--text-secondary)">Bugün herkes aynı 10 soruyu çözer. Süre yok, doğru başına 3 XP.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn--olive" type="button" data-go="quiz">Yarışmaya katıl</button>
+              <button class="btn btn--ghost" type="button" data-go="quiz">Sınavı dene →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           2. EKRAN: DERSLER (OYUN HARİTASI)
+           ==================================================================== -->
+      <section class="screen" id="screen-lessons" aria-label="Dersler oyun haritası">
+        <div style="display:flex;align-items:baseline;justify-content:space-between">
+          <h1 style="font-size:24px;font-weight:800">Dersler</h1>
+          <span style="font-size:12.5px;color:var(--text-muted);font-weight:700" id="cefrSummaryText">A1 · Başlangıç</span>
+        </div>
+
+        <!-- Seviye Seçici (A1–C1) -->
+        <div class="cefr-bar" id="cefrBar" role="group" aria-label="CEFR seviye seçici"></div>
+
+        <!-- Dinamik Oyun Haritası -->
+        <div id="lessonMapContainer" style="display:flex;flex-direction:column;gap:var(--space-6)"></div>
+      </section>
+
+      <!-- ====================================================================
+           3. EKRAN: DERS ADIMI (2/17 VARSAYILAN)
+           ==================================================================== -->
+      <section class="screen" id="screen-lessonStep" aria-label="Ders adımı">
+        <div class="focus-top-bar">
+          <button class="btn btn--soft" type="button" data-go="lessons" style="padding:8px 12px;font-size:13px" aria-label="Derslere dön">←</button>
+          <div class="progress-bar-wrap" aria-hidden="true">
+            <div class="progress-bar-fill" id="lessonProgressFill" style="width:11.8%"></div>
+          </div>
+          <span style="font-size:13px;font-weight:800;font-variant-numeric:tabular-nums" id="lessonStepCounter">2/17</span>
+        </div>
+
+        <div id="lessonStepBody" style="display:flex;flex-direction:column;gap:var(--space-4)"></div>
+
+        <div class="focus-footer" id="lessonFooter">
+          <div class="focus-footer-inner">
+            <button class="btn btn--soft" id="lessonPrevBtn" type="button" style="flex:1">← Geri</button>
+            <button class="btn btn--terracotta" id="lessonNextBtn" type="button" style="flex:2">Devam →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. EKRAN: SINAV SORUSU (8 SORU, 3 TİP, SÜRE YOK)
+           ==================================================================== -->
+      <section class="screen" id="screen-quiz" aria-label="Sınav sorusu">
+        <div class="focus-top-bar" style="justify-content:space-between">
+          <button class="btn btn--soft" type="button" data-go="lessons" style="padding:7px 12px;font-size:13px">‹ Çık</button>
+          <div style="text-align:center;flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ünite 1 · İlk cümlen · Seviye 3</div>
+          </div>
+          <span class="badge badge--terracotta" id="quizCounter">1/8</span>
+        </div>
+
+        <!-- Süre Yok Sakinleştirici Not -->
+        <div class="calm-banner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+          <span>Süre yok. Cevaplarını istediğin kadar değiştirebilirsin; doğru cevaplar sınav bitince görünür.</span>
+        </div>
+
+        <!-- 8 Soruluk Gezinme Şeridi -->
+        <div class="q-nav-strip" id="quizNavStrip" role="tablist" aria-label="Soru numaraları"></div>
+
+        <!-- Aktif Soru Kartı -->
+        <div class="card" id="quizQuestionCard" style="display:flex;flex-direction:column;gap:var(--space-4)"></div>
+
+        <div class="focus-footer" id="quizFooter">
+          <div class="focus-footer-inner">
+            <button class="btn btn--soft" id="quizPrevBtn" type="button" style="flex:1">‹ Önceki</button>
+            <button class="btn btn--terracotta" id="quizNextBtn" type="button" style="flex:2">Sonraki ›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. EKRAN: SINAV SONUCU
+           ==================================================================== -->
+      <section class="screen" id="screen-result" aria-label="Sınav sonucu">
+        <article class="card result-hero">
+          <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+          <div id="resultPamukWrap" style="position:relative;z-index:2"></div>
+          <span class="badge badge--gold" style="position:relative;z-index:2">+25 XP · Seviye 1'e 10 XP kaldı</span>
+          <h1 id="resultHeadline" style="font-size:24px;font-weight:800;position:relative;z-index:2">Harika iş çıkardın!</h1>
+
+          <div class="score-summary-row" style="position:relative;z-index:2">
+            <div class="score-ring-wrap">
+              <svg class="score-ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                <circle class="score-ring-track" cx="56" cy="56" r="47"></circle>
+                <circle class="score-ring-fill" id="resultRingFill" cx="56" cy="56" r="47"></circle>
+              </svg>
+              <div style="position:absolute;text-align:center">
+                <strong id="resultPercentText" style="font-size:26px;font-weight:800">%88</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="score-pills" style="position:relative;z-index:2">
+            <div class="score-pill-box">
+              <strong id="resCountCorrect" style="font-size:18px;color:var(--olive)">6</strong>
+              <div style="font-size:11px;font-weight:700;color:var(--text-secondary)">Doğru</div>
+            </div>
+            <div class="score-pill-box">
+              <strong id="resCountTypo" style="font-size:18px;color:var(--gold-lip)">1</strong>
+              <div style="font-size:11px;font-weight:700;color:var(--text-secondary)">Küçük Hata (Doğru)</div>
+            </div>
+            <div class="score-pill-box">
+              <strong id="resCountWrong" style="font-size:18px;color:var(--coral)">1</strong>
+              <div style="font-size:11px;font-weight:700;color:var(--text-secondary)">Yanlış</div>
+            </div>
+          </div>
+        </article>
+
+        <h2 style="font-size:18px;font-weight:800;padding-top:4px">Soru Detayları (8 Soru)</h2>
+        <div id="resultList" style="display:flex;flex-direction:column;gap:10px"></div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;padding-top:6px">
+          <button class="btn btn--olive" type="button" data-go="lessons" style="width:100%">Derslere Dön</button>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn--soft" type="button" id="retakeQuizBtn" style="flex:1">Sınavı Tekrar Çöz</button>
+            <button class="btn btn--ghost" type="button" data-go="today" style="flex:1">Bugün'e Git</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MOBİL 7 SEKMELİ ALT MENÜ -->
+  <nav class="bottom-nav" aria-label="Mobil alt menü">
+    <div class="bottom-nav-grid" id="bottomNavGrid"></div>
+  </nav>
+
+  <!-- TOAST BİLDİRİMİ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. YARDIMCI FONKSİYONLAR (HAPTIC, TOAST, VIEW TRANSITIONS, LEVENSHTEIN)
+         ====================================================================== */
+      const root = document.documentElement;
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function haptic(ms) {
+        try { navigator.vibrate && navigator.vibrate(ms || 10); } catch (e) {}
+      }
+
+      window.showToast = function (msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("is-visible");
+        }, 2600);
+      };
+
+      function withTransition(fn) {
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (document.startViewTransition && !reduce) {
+          document.startViewTransition(fn);
+        } else {
+          fn();
+        }
+      }
+
+      function normalizeStr(s) {
+        return (s || "").toLowerCase().replace(/[.,!?']/g, "").replace(/\s+/g, " ").trim();
+      }
+
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        const dp = Array.from({ length: m + 1 }, function (_, i) { return [i]; });
+        for (let j = 1; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            dp[i][j] = a[i - 1] === b[j - 1]
+              ? dp[i - 1][j - 1]
+              : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+        return dp[m][n];
+      }
+
+      /* ======================================================================
+         2. PAMUK SVG POZLARI (KARŞILAMA, DÜŞÜNME, KUTLAMA) & İKONLAR
+         ====================================================================== */
+      function pamukSvg(pose, size) {
+        const s = size || 60;
+        if (pose === "think") {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+            '<circle cx="60" cy="62" r="50" fill="var(--pamuk-halo)"/>' +
+            '<circle cx="94" cy="28" r="10" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<circle cx="94" cy="27" r="4" fill="#E2A02B"/>' +
+            '<ellipse cx="56" cy="84" rx="28" ry="21" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<g transform="rotate(-6 56 54)">' +
+              '<path d="M36 52 L32 28 L50 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+              '<path d="M76 52 L80 28 L62 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+              '<ellipse cx="56" cy="54" rx="24" ry="20" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+              '<circle cx="48" cy="51" r="3.2" fill="#26231F"/><circle cx="64" cy="51" r="3.2" fill="#26231F"/>' +
+              '<path d="M54 58 L58 58 L56 61 Z" fill="#F08A9B"/>' +
+            '</g>' +
+            '<path d="M46 72 L56 76 L46 80 Z M66 72 L56 76 L66 80 Z" fill="#C85A32"/>' +
+            '<circle cx="56" cy="76" r="3" fill="#E2A02B"/>' +
+          '</svg>';
+        }
+        if (pose === "celebrate") {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+            '<circle cx="60" cy="62" r="50" fill="var(--pamuk-halo)"/>' +
+            '<path d="M22 30 L24 24 L26 30 L32 32 L26 34 L24 40 L22 34 L16 32 Z" fill="#E2A02B"/>' +
+            '<path d="M96 26 L98 21 L100 26 L105 28 L100 30 L98 35 L96 30 L91 28 Z" fill="#C85A32"/>' +
+            '<ellipse cx="60" cy="84" rx="28" ry="21" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<ellipse cx="32" cy="68" rx="7" ry="11" transform="rotate(-28 32 68)" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<ellipse cx="88" cy="68" rx="7" ry="11" transform="rotate(28 88 68)" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<path d="M40 52 L36 28 L54 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+            '<path d="M80 52 L84 28 L66 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+            '<ellipse cx="60" cy="54" rx="24" ry="20" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+            '<path d="M47 53 Q52 47 57 53" stroke="#26231F" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<path d="M63 53 Q68 47 73 53" stroke="#26231F" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<path d="M54 61 Q60 67 66 61" stroke="#5E574E" stroke-width="2" stroke-linecap="round"/>' +
+            '<path d="M50 72 L60 76 L50 80 Z M70 72 L60 76 L70 80 Z" fill="#C85A32"/>' +
+            '<circle cx="60" cy="76" r="3" fill="#E2A02B"/>' +
+          '</svg>';
+        }
+        /* Varsayılan: Karşılama */
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+          '<circle cx="60" cy="62" r="50" fill="var(--pamuk-halo)"/>' +
+          '<path d="M36 88 C20 86, 18 66, 30 62" stroke="#FFFDF9" stroke-width="8" stroke-linecap="round"/>' +
+          '<ellipse cx="60" cy="84" rx="28" ry="21" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+          '<path d="M40 52 L36 28 L54 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M80 52 L84 28 L66 40 Z" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2" stroke-linejoin="round"/>' +
+          '<ellipse cx="60" cy="54" rx="24" ry="20" fill="#FFFDF9" stroke="#E2D5C5" stroke-width="2"/>' +
+          '<circle cx="52" cy="52" r="3.4" fill="#26231F"/><circle cx="53.2" cy="50.8" r="1.1" fill="#FFF"/>' +
+          '<circle cx="68" cy="52" r="3.4" fill="#26231F"/><circle cx="69.2" cy="50.8" r="1.1" fill="#FFF"/>' +
+          '<ellipse cx="44" cy="58" rx="4" ry="2.4" fill="#F6B9C3" opacity="0.75"/>' +
+          '<ellipse cx="76" cy="58" rx="4" ry="2.4" fill="#F6B9C3" opacity="0.75"/>' +
+          '<path d="M58 57 L62 57 L60 60 Z" fill="#F08A9B"/>' +
+          '<path d="M56 62 Q60 65 64 62" stroke="#5E574E" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<path d="M50 72 L60 76 L50 80 Z M70 72 L60 76 L70 80 Z" fill="#C85A32"/>' +
+          '<circle cx="60" cy="76" r="3" fill="#E2A02B"/>' +
+        '</svg>';
+      }
+
+      const sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      const moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+      /* ======================================================================
+         3. TEMA & NAVİGASYON (7 SEKME + 5 EKRAN GEÇİŞİ)
+         ====================================================================== */
+      function updateThemeUI() {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        document.getElementById("protoThemeIcon").innerHTML = isDark ? moonSvg : sunSvg;
+        document.getElementById("todayThemeIcon").innerHTML = isDark ? moonSvg : sunSvg;
+        document.getElementById("protoThemeLabel").textContent = isDark ? "Koyu" : "Açık";
+      }
+
+      function toggleTheme() {
+        haptic(12);
+        withTransition(function () {
+          const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          root.setAttribute("data-theme", next);
+          updateThemeUI();
+        });
+      }
+
+      document.getElementById("protoThemeBtn").addEventListener("click", toggleTheme);
+      document.getElementById("todayThemeBtn").addEventListener("click", toggleTheme);
+      document.getElementById("sideThemeBtn").addEventListener("click", toggleTheme);
+      updateThemeUI();
+
+      const navTabs = [
+        { id: "today", label: "Bugün", target: "today", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>' },
+        { id: "lessons", label: "Ders", target: "lessons", icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+        { id: "quiz", label: "Sınav", target: "quiz", icon: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>' },
+        { id: "hotel", label: "Otel", target: null, icon: '<path d="M18 16a6 6 0 0 0-12 0"/><path d="M12 7v3M2 16h20M4 20h16"/>' },
+        { id: "vocab", label: "Kelime", target: null, icon: '<rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 4h11a2 2 0 0 1 2 2v11"/>' },
+        { id: "race", label: "Yarış", target: null, icon: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+        { id: "puzzle", label: "Bulmaca", target: null, icon: '<path d="M15 4a2 2 0 1 1 2 2h3v5a2 2 0 1 1 0 4v5h-5a2 2 0 1 1-4 0H6v-5a2 2 0 1 0 0-4V6h5a2 2 0 1 1 4-2z"/>' }
+      ];
+
+      const bottomNavGrid = document.getElementById("bottomNavGrid");
+      const sideNavList = document.getElementById("sideNavList");
+
+      navTabs.forEach(function (t) {
+        const svg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.icon + '</svg>';
+
+        const mBtn = document.createElement("button");
+        mBtn.type = "button";
+        mBtn.className = "nav-item";
+        mBtn.dataset.navId = t.id;
+        mBtn.innerHTML = svg + '<span>' + t.label + '</span>';
+        mBtn.addEventListener("click", function () {
+          if (t.target) goToScreen(t.target);
+          else { haptic(10); showToast("Bu bölüm bir sonraki tasarım adımında eklenecek."); }
+        });
+        bottomNavGrid.appendChild(mBtn);
+
+        const sBtn = document.createElement("button");
+        sBtn.type = "button";
+        sBtn.className = "side-nav-item";
+        sBtn.dataset.navId = t.id;
+        sBtn.innerHTML = svg + '<span>' + t.label + '</span>';
+        sBtn.addEventListener("click", function () {
+          if (t.target) goToScreen(t.target);
+          else { haptic(10); showToast("Bu bölüm bir sonraki tasarım adımında eklenecek."); }
+        });
+        sideNavList.appendChild(sBtn);
+      });
+
+      let activeScreen = "today";
+      function goToScreen(screenId) {
+        haptic(12);
+        withTransition(function () {
+          activeScreen = screenId;
+          document.querySelectorAll(".screen").forEach(function (s) {
+            s.classList.toggle("is-active", s.id === "screen-" + screenId);
+          });
+          document.querySelectorAll(".proto-btn").forEach(function (b) {
+            if (b.dataset.go === screenId) b.setAttribute("aria-current", "page");
+            else b.removeAttribute("aria-current");
+          });
+          const focusMode = screenId === "lessonStep" || screenId === "quiz";
+          document.body.classList.toggle("is-focus-mode", focusMode);
+
+          const navMap = { today: "today", lessons: "lessons", lessonStep: "lessons", quiz: "quiz", result: "quiz" };
+          const activeNav = navMap[screenId];
+          document.querySelectorAll("[data-nav-id]").forEach(function (el) {
+            el.classList.toggle("is-active", el.dataset.navId === activeNav);
+          });
+
+          if (screenId === "result") renderResult();
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+      }
+
+      document.querySelectorAll("[data-go]").forEach(function (el) {
+        el.addEventListener("click", function () { goToScreen(el.dataset.go); });
+      });
+
+      /* ======================================================================
+         4. EKRAN 1: PAMUK ETKİLEŞİMİ
+         ====================================================================== */
+      const todayPamukBtn = document.getElementById("todayPamukBtn");
+      const todayPamukMsg = document.getElementById("todayPamukMsg");
+      todayPamukBtn.innerHTML = pamukSvg("welcome", 58);
+
+      const pamukLines = [
+        "Günaydın! Bugün 5 dakikada ilk cümleni kuralım mı?",
+        "Miyav! 4 günlük serin harika görünüyor.",
+        "Süre baskısı yok, kahveni al ve kendi hızında ilerle.",
+        "Resepsiyonda 'Welcome!' demek artık çok kolay!"
+      ];
+      let pamukLineIdx = 0;
+      todayPamukBtn.addEventListener("click", function () {
+        haptic(14);
+        todayPamukBtn.classList.remove("is-bouncing");
+        void todayPamukBtn.offsetWidth;
+        todayPamukBtn.classList.add("is-bouncing");
+        pamukLineIdx = (pamukLineIdx + 1) % pamukLines.length;
+        todayPamukMsg.textContent = pamukLines[pamukLineIdx];
+      });
+
+      /* ======================================================================
+         5. EKRAN 2: DERSLER (A1–C1 OYUN HARİTASI)
+         ====================================================================== */
+      const cefrLevels = [
+        {
+          code: "A1", label: "Başlangıç", done: 1, total: 12,
+          modules: [
+            {
+              title: "Modül 1 · Merhaba İngilizce", progress: "1/3", active: true,
+              lessons: [
+                { title: "Selamlaşma ve Tanışma", state: "done" },
+                { title: "İlk cümlen", state: "current" },
+                { title: "a / an / the", state: "locked" }
+              ]
+            },
+            {
+              title: "Modül 2 · Otelde İlk Gün", progress: "0/4", active: false,
+              lessons: [
+                { title: "To be: Olmak", state: "locked" },
+                { title: "Sayılar ve Oda No", state: "locked" },
+                { title: "Saatler ve Check-in", state: "locked" }
+              ]
+            }
+          ]
+        },
+        {
+          code: "A2", label: "Temel", done: 0, total: 12,
+          modules: [
+            {
+              title: "Modül 1 · Misafir Talepleri", progress: "0/3", active: false,
+              lessons: [
+                { title: "Oda Değişikliği", state: "locked" },
+                { title: "Kahvaltı ve Restoran", state: "locked" },
+                { title: "Yol Tarifi Verme", state: "locked" }
+              ]
+            }
+          ]
+        },
+        {
+          code: "B1", label: "Orta", done: 0, total: 12,
+          modules: [
+            {
+              title: "Modül 1 · Şikâyet Yönetimi", progress: "0/3", active: false,
+              lessons: [
+                { title: "Nazikçe Özür Dileme", state: "locked" },
+                { title: "Çözüm Önerileri", state: "locked" },
+                { title: "Telefon Görüşmeleri", state: "locked" }
+              ]
+            }
+          ]
+        },
+        {
+          code: "B2", label: "Üst Orta", done: 0, total: 8,
+          modules: [
+            {
+              title: "Modül 1 · VIP & Concierge", progress: "0/2", active: false,
+              lessons: [
+                { title: "VIP Karşılama Dili", state: "locked" },
+                { title: "Etkinlik & MICE", state: "locked" }
+              ]
+            }
+          ]
+        },
+        {
+          code: "C1", label: "İleri", done: 0, total: 8,
+          modules: [
+            {
+              title: "Modül 1 · Yönetim İletişimi", progress: "0/2", active: false,
+              lessons: [
+                { title: "Kriz Anında Diplomasi", state: "locked" },
+                { title: "Kurumsal Yazışmalar", state: "locked" }
+              ]
+            }
+          ]
+        }
+      ];
+
+      let selectedCefr = "A1";
+      const cefrBar = document.getElementById("cefrBar");
+      const lessonMapContainer = document.getElementById("lessonMapContainer");
+      const cefrSummaryText = document.getElementById("cefrSummaryText");
+
+      function renderCefrBar() {
+        cefrBar.innerHTML = "";
+        cefrLevels.forEach(function (lvl) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cefr-pill";
+          btn.setAttribute("aria-pressed", lvl.code === selectedCefr ? "true" : "false");
+          btn.innerHTML = '<span class="cefr-code">' + lvl.code + '</span><span class="cefr-count">' + lvl.done + '/' + lvl.total + '</span>';
+          btn.addEventListener("click", function () {
+            haptic(10);
+            selectedCefr = lvl.code;
+            renderCefrBar();
+            renderLessonMap();
+          });
+          cefrBar.appendChild(btn);
+        });
+      }
+
+      function renderLessonMap() {
+        const lvl = cefrLevels.find(function (l) { return l.code === selectedCefr; });
+        cefrSummaryText.textContent = lvl.code + " · " + lvl.label;
+        lessonMapContainer.innerHTML = "";
+
+        const offsets = [-44, 42, -36, 38];
+        lvl.modules.forEach(function (mod) {
+          const block = document.createElement("div");
+          block.className = "module-block";
+
+          const banner = document.createElement("div");
+          banner.className = "module-banner" + (mod.active ? "" : " module-banner--upcoming");
+          banner.innerHTML = '<strong>' + mod.title + '</strong><span class="badge ' + (mod.active ? 'badge--gold' : 'badge--soft') + '">' + mod.progress + '</span>';
+          block.appendChild(banner);
+
+          const canvas = document.createElement("div");
+          canvas.className = "map-canvas";
+
+          /* Kıvrımlı SVG Yol Çizgisi */
+          const pathSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          pathSvg.setAttribute("class", "map-svg-bg");
+          pathSvg.setAttribute("viewBox", "0 0 320 " + (mod.lessons.length * 108));
+          pathSvg.setAttribute("preserveAspectRatio", "none");
+          const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p.setAttribute("d", "M116 40 C 210 95, 210 140, 202 155 C 190 195, 110 220, 124 275");
+          p.setAttribute("fill", "none");
+          p.setAttribute("stroke", mod.active ? "var(--terracotta)" : "var(--border-default)");
+          p.setAttribute("stroke-width", "4");
+          p.setAttribute("stroke-dasharray", mod.active ? "8 7" : "6 6");
+          p.setAttribute("stroke-linecap", "round");
+          p.setAttribute("opacity", "0.55");
+          pathSvg.appendChild(p);
+          canvas.appendChild(pathSvg);
+
+          mod.lessons.forEach(function (les, idx) {
+            const row = document.createElement("div");
+            row.className = "map-node-row";
+            const wrap = document.createElement("div");
+            wrap.className = "map-node-wrap";
+            wrap.style.setProperty("--offset", offsets[idx % offsets.length] + "px");
+
+            if (les.state === "current") {
+              const tag = document.createElement("span");
+              tag.className = "map-start-tag";
+              tag.textContent = "BAŞLA";
+              wrap.appendChild(tag);
+            }
+
+            const nodeBtn = document.createElement("button");
+            nodeBtn.type = "button";
+            nodeBtn.className = "map-node map-node--" + les.state;
+            if (les.state === "done") {
+              nodeBtn.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+              nodeBtn.addEventListener("click", function () { currentLessonStep = 1; renderLessonStep(); goToScreen("lessonStep"); });
+            } else if (les.state === "current") {
+              nodeBtn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+              nodeBtn.addEventListener("click", function () { currentLessonStep = 2; renderLessonStep(); goToScreen("lessonStep"); });
+            } else {
+              nodeBtn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+              nodeBtn.addEventListener("click", function () {
+                haptic(15);
+                nodeBtn.classList.remove("is-shaking");
+                void nodeBtn.offsetWidth;
+                nodeBtn.classList.add("is-shaking");
+                showToast("Önce 'İlk cümlen' dersini tamamla.");
+              });
+            }
+            wrap.appendChild(nodeBtn);
+
+            if (les.state === "done") {
+              const stars = document.createElement("div");
+              stars.className = "map-stars";
+              stars.innerHTML = "★★★";
+              wrap.appendChild(stars);
+            }
+
+            if (les.state === "current") {
+              const pSide = document.createElement("div");
+              pSide.className = "map-pamuk-side";
+              pSide.innerHTML = pamukSvg("welcome", 64);
+              wrap.appendChild(pSide);
+            }
+
+            const lbl = document.createElement("span");
+            lbl.className = "map-label";
+            lbl.textContent = les.title;
+            wrap.appendChild(lbl);
+
+            row.appendChild(wrap);
+            canvas.appendChild(row);
+          });
+
+          block.appendChild(canvas);
+          lessonMapContainer.appendChild(block);
+        });
+      }
+
+      /* ======================================================================
+         6. EKRAN 3: DERS ADIMI (1/17 – 4/17 GERÇEK İÇERİK, VARSAYILAN 2/17)
+         ====================================================================== */
+      let currentLessonStep = 2;
+      const totalLessonSteps = 17;
+      const lessonStepBody = document.getElementById("lessonStepBody");
+      const lessonStepCounter = document.getElementById("lessonStepCounter");
+      const lessonProgressFill = document.getElementById("lessonProgressFill");
+      const lessonPrevBtn = document.getElementById("lessonPrevBtn");
+      const lessonNextBtn = document.getElementById("lessonNextBtn");
+
+      window.speakText = function (text, btn) {
+        haptic(10);
+        btn.classList.add("is-speaking");
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "en-US";
+            u.rate = 0.92;
+            u.onend = function () { btn.classList.remove("is-speaking"); };
+            u.onerror = function () { btn.classList.remove("is-speaking"); };
+            window.speechSynthesis.speak(u);
+          } else {
+            showToast("Sesli okuma: " + text);
+            setTimeout(function () { btn.classList.remove("is-speaking"); }, 900);
+          }
+        } catch (e) {
+          showToast("Sesli okuma: " + text);
+          setTimeout(function () { btn.classList.remove("is-speaking"); }, 900);
+        }
+      };
+
+      const speakerSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+
+      function renderLessonStep() {
+        lessonStepCounter.textContent = currentLessonStep + "/" + totalLessonSteps;
+        lessonProgressFill.style.width = ((currentLessonStep / totalLessonSteps) * 100).toFixed(1) + "%";
+        lessonPrevBtn.disabled = currentLessonStep <= 1;
+        lessonNextBtn.textContent = currentLessonStep >= 4 ? "Sınava Geç →" : "Devam →";
+
+        if (currentLessonStep === 1) {
+          lessonStepBody.innerHTML =
+            '<div style="display:flex;align-items:center;gap:8px"><span class="badge badge--aegean">Sahne</span><span class="badge badge--soft">A1 · İlk cümlen</span></div>' +
+            '<h1 style="font-size:22px;font-weight:800">Resepsiyonda sabah</h1>' +
+            '<div class="card" style="display:flex;flex-direction:column;gap:12px">' +
+              '<p style="font-size:15px">Sabah vardiyasında bir misafir lobide kahvesini içerken sana gülümsüyor. İngilizcede en temel cümleyi kurmak için sadece 3 parça yeterlidir.</p>' +
+              '<div class="pamuk-strip">' + pamukSvg("welcome", 56) + '<p style="font-size:13px;font-weight:600">Pamuk: "Hazırsan bir sonraki adımda bu 3 parçanın altın sırasına bakalım!"</p></div>' +
+            '</div>';
+        } else if (currentLessonStep === 2) {
+          lessonStepBody.innerHTML =
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+              '<div style="display:flex;align-items:center;gap:8px;color:var(--gold-lip)">' +
+                '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>' +
+                '<h1 style="font-size:21px;font-weight:800;color:var(--text-primary)">Kuralın özü</h1>' +
+              '</div>' +
+              '<span class="badge badge--terracotta">A1 · İlk cümlen</span>' +
+            '</div>' +
+            '<div class="card" style="display:flex;flex-direction:column;gap:14px">' +
+              '<div class="rule-callout"><strong>Kısaca:</strong> İngilizcede kelimelerin sırası sabittir: önce <strong>KİM</strong>, sonra <strong>NE YAPIYOR</strong>, sonra <strong>NEYİ</strong>. Türkçedeki gibi fiili sona atarsan cümle bozulur.</div>' +
+              '<p style="font-size:14.5px;color:var(--text-secondary)">Türkçede kelimelerin görevini ekler söyler. İngilizcede ise görevi kelimenin cümledeki <strong>yeri</strong> belirler.</p>' +
+              '<div class="legend-row">' +
+                '<span class="tok tok--subj">KİM (Özne)</span>' +
+                '<span class="tok tok--verb">NE YAPIYOR (Fiil)</span>' +
+                '<span class="tok tok--obj">NEYİ (Nesne)</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card example-card">' +
+              '<div><div style="font-size:17px"><span class="tok tok--subj">I</span> <span class="tok tok--verb">drink</span> <span class="tok tok--obj">tea</span>.</div><div style="font-size:13px;color:var(--text-secondary);margin-top:4px">Çay içerim.</div></div>' +
+              '<button class="audio-btn" type="button" aria-label="Cümleyi dinle" onclick="speakText(\'I drink tea.\', this)">' + speakerSvg + '</button>' +
+            '</div>' +
+            '<div class="card example-card">' +
+              '<div><div style="font-size:17px"><span class="tok tok--subj">The guest</span> <span class="tok tok--verb">has</span> <span class="tok tok--obj">a key</span>.</div><div style="font-size:13px;color:var(--text-secondary);margin-top:4px">Misafirin bir anahtarı var.</div></div>' +
+              '<button class="audio-btn" type="button" aria-label="Cümleyi dinle" onclick="speakText(\'The guest has a key.\', this)">' + speakerSvg + '</button>' +
+            '</div>' +
+            '<div class="card example-card">' +
+              '<div><div style="font-size:17px"><span class="tok tok--subj">We</span> <span class="tok tok--verb">welcome</span> <span class="tok tok--obj">guests</span>.</div><div style="font-size:13px;color:var(--text-secondary);margin-top:4px">Misafirleri karşılarız.</div></div>' +
+              '<button class="audio-btn" type="button" aria-label="Cümleyi dinle" onclick="speakText(\'We welcome guests.\', this)">' + speakerSvg + '</button>' +
+            '</div>' +
+            '<div class="pamuk-strip">' +
+              pamukSvg("think", 58) +
+              '<p style="font-size:13px;font-weight:600"><strong>Pamuk İpucu:</strong> Otelde <em>"I have your key"</em> derken sırayı hatırla: Ben + sahibim + anahtarınıza.</p>' +
+            '</div>';
+        } else if (currentLessonStep === 3) {
+          lessonStepBody.innerHTML =
+            '<span class="badge badge--olive" style="width:fit-content">Mini Kontrol</span>' +
+            '<h1 style="font-size:21px;font-weight:800">Hangisi doğru sıralanmıştır?</h1>' +
+            '<div class="choice-list">' +
+              '<button class="choice-btn" type="button" onclick="showToast(\'Tekrar dene: Özne önce gelmeli.\')"><span class="choice-letter">A</span> Coffee I drink.</button>' +
+              '<button class="choice-btn is-selected" type="button" onclick="showToast(\'Harika! Özne + Fiil + Nesne sırası tam doğru.\')"><span class="choice-letter">B</span> I drink coffee.</button>' +
+              '<button class="choice-btn" type="button" onclick="showToast(\'Tekrar dene: Fiil ortada olmalı.\')"><span class="choice-letter">C</span> Drink I coffee.</button>' +
+            '</div>';
+        } else {
+          lessonStepBody.innerHTML =
+            '<span class="badge badge--gold" style="width:fit-content">Sesli Tekrar &amp; Hazırlık</span>' +
+            '<h1 style="font-size:22px;font-weight:800">Sınava hazırsın!</h1>' +
+            '<div class="card" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
+              pamukSvg("celebrate", 84) +
+              '<p style="font-size:14.5px;color:var(--text-secondary)">Özne + Fiil + Nesne sırasını kaptın. Şimdi süre baskısı olmadan 8 soruluk kısa sınava geçebilirsin.</p>' +
+            '</div>';
+        }
+      }
+
+      lessonPrevBtn.addEventListener("click", function () {
+        if (currentLessonStep > 1) { haptic(10); currentLessonStep--; renderLessonStep(); }
+      });
+      lessonNextBtn.addEventListener("click", function () {
+        haptic(12);
+        if (currentLessonStep < 4) { currentLessonStep++; renderLessonStep(); }
+        else { goToScreen("quiz"); }
+      });
+
+      /* ======================================================================
+         7. EKRAN 4: SINAV SORUSU (8 SORU, 3 TİP) & EKRAN 5: SONUÇ
+         ====================================================================== */
+      const quizQuestions = [
+        {
+          type: "mcq",
+          prompt: "İngilizcede doğru cümle sırası hangisidir?",
+          options: ["Özne + Fiil + Nesne", "Nesne + Özne + Fiil", "Fiil + Nesne + Özne", "Özne + Nesne + Fiil"],
+          correct: "Özne + Fiil + Nesne",
+          explain: "İngilizcede sıra daima KİM + NE YAPIYOR + NEYİ şeklindedir."
+        },
+        {
+          type: "blank",
+          before: "The guest", after: "a room key.",
+          tr: "Misafirin oda anahtarı var.",
+          chips: ["has", "drink", "are", "key"],
+          correct: "has",
+          explain: "'The guest' tekil olduğu için 'has' (sahip) kullanılır."
+        },
+        {
+          type: "write",
+          prompt: "Çay içerim.",
+          hint: "Özne (I) + Fiil (drink) + Nesne (tea).",
+          correct: "I drink tea.",
+          explain: "Kısa ve net: I drink tea."
+        },
+        {
+          type: "mcq",
+          prompt: "'Anahtarınız burada' cümlesinin İngilizcesi hangisidir?",
+          options: ["Here is your key.", "Your key drink here.", "Is here key your.", "Key here is."],
+          correct: "Here is your key.",
+          explain: "Resepsiyonda anahtar teslim ederken 'Here is your key.' kullanılır."
+        },
+        {
+          type: "blank",
+          before: "We", after: "guests at the front desk.",
+          tr: "Ön büroda misafirleri karşılarız.",
+          chips: ["welcome", "welcomes", "drinking", "is"],
+          correct: "welcome",
+          explain: "'We' öznesiyle fiil yalın halde (welcome) kullanılır."
+        },
+        {
+          type: "write",
+          prompt: "Kahve içerim.",
+          hint: "Örnek: I drink coffee.",
+          correct: "I drink coffee.",
+          explain: "'coffee' kelimesi çift 'f' ve çift 'e' ile yazılır."
+        },
+        {
+          type: "mcq",
+          prompt: "Misafire 'Hoş geldiniz' derken hangisini kullanırsın?",
+          options: ["Welcome to our hotel.", "Goodbye to our hotel.", "Room is key.", "Please passport."],
+          correct: "Welcome to our hotel.",
+          explain: "Misafir karşılamada en doğal ifade 'Welcome to our hotel.' cümlesidir."
+        },
+        {
+          type: "write",
+          prompt: "Odamız hazır.",
+          hint: "Our room is ...",
+          correct: "Our room is ready.",
+          explain: "Hazır = ready. Doğru cümle: Our room is ready."
+        }
+      ];
+
+      /* Demo varsayılan cevapları (hiç dokunulmazsa Ekran 5'te %88, 1 küçük yazım hatası, 1 yanlış gösterir) */
+      const demoAnswers = [
+        "Özne + Fiil + Nesne",
+        "has",
+        "I drink tea.",
+        "Here is your key.",
+        "welcome",
+        "I drink coffe.",
+        "Welcome to our hotel.",
+        "Our room ready."
+      ];
+
+      let userAnswers = Array(8).fill("");
+      let hasUserInteracted = false;
+      let currentQ = 0;
+
+      const quizNavStrip = document.getElementById("quizNavStrip");
+      const quizQuestionCard = document.getElementById("quizQuestionCard");
+      const quizCounter = document.getElementById("quizCounter");
+      const quizPrevBtn = document.getElementById("quizPrevBtn");
+      const quizNextBtn = document.getElementById("quizNextBtn");
+
+      function renderQuizNav() {
+        quizNavStrip.innerHTML = "";
+        quizQuestions.forEach(function (_, i) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "q-num-btn" + (i === currentQ ? " is-current" : "") + (userAnswers[i] ? " is-answered" : "");
+          b.textContent = String(i + 1);
+          b.addEventListener("click", function () {
+            haptic(10);
+            currentQ = i;
+            renderQuiz();
+          });
+          quizNavStrip.appendChild(b);
+        });
+      }
+
+      function renderQuiz() {
+        const q = quizQuestions[currentQ];
+        quizCounter.textContent = (currentQ + 1) + "/8";
+        quizPrevBtn.disabled = currentQ === 0;
+        if (currentQ === 7) {
+          quizNextBtn.textContent = "Sınavı Bitir ✓";
+          quizNextBtn.className = "btn btn--olive";
+        } else {
+          quizNextBtn.textContent = "Sonraki ›";
+          quizNextBtn.className = "btn btn--terracotta";
+        }
+        renderQuizNav();
+
+        const ans = userAnswers[currentQ];
+        if (q.type === "mcq") {
+          const letters = ["A", "B", "C", "D"];
+          quizQuestionCard.innerHTML =
+            '<span class="badge badge--aegean" style="width:fit-content">Çoktan Seçmeli</span>' +
+            '<h2 style="font-size:19px;font-weight:800">' + q.prompt + '</h2>' +
+            '<div class="choice-list">' +
+              q.options.map(function (opt, idx) {
+                const sel = ans === opt ? " is-selected" : "";
+                return '<button class="choice-btn' + sel + '" type="button" data-opt="' + opt.replace(/"/g, "&quot;") + '">' +
+                  '<span class="choice-letter">' + letters[idx] + '</span>' + opt + '</button>';
+              }).join("") +
+            '</div>';
+          quizQuestionCard.querySelectorAll(".choice-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              haptic(12);
+              hasUserInteracted = true;
+              userAnswers[currentQ] = btn.dataset.opt;
+              renderQuiz();
+            });
+          });
+        } else if (q.type === "blank") {
+          quizQuestionCard.innerHTML =
+            '<span class="badge badge--olive" style="width:fit-content">Boşluk Doldurma</span>' +
+            '<p style="font-size:13.5px;color:var(--text-secondary);font-weight:600">' + q.tr + '</p>' +
+            '<div class="blank-sentence">' + q.before +
+              ' <button type="button" class="blank-slot' + (ans ? ' is-filled' : '') + '" id="blankSlot">' + (ans || "____") + '</button> ' +
+              q.after + '</div>' +
+            '<div class="chip-bank">' +
+              q.chips.map(function (c) {
+                return '<button type="button" class="word-chip' + (ans === c ? ' is-used' : '') + '" data-chip="' + c + '">' + c + '</button>';
+              }).join("") +
+            '</div>';
+          document.getElementById("blankSlot").addEventListener("click", function () {
+            if (!userAnswers[currentQ]) return;
+            haptic(10);
+            userAnswers[currentQ] = "";
+            renderQuiz();
+          });
+          quizQuestionCard.querySelectorAll(".word-chip").forEach(function (cBtn) {
+            cBtn.addEventListener("click", function () {
+              haptic(12);
+              hasUserInteracted = true;
+              userAnswers[currentQ] = cBtn.dataset.chip;
+              renderQuiz();
+            });
+          });
+        } else {
+          quizQuestionCard.innerHTML =
+            '<span class="badge badge--terracotta" style="width:fit-content">İngilizce Yaz</span>' +
+            '<h2 style="font-size:21px;font-weight:800">' + q.prompt + '</h2>' +
+            '<input class="write-input" id="writeInput" type="text" placeholder="İngilizce cümleyi yaz..." value="' + ans.replace(/"/g, "&quot;") + '" autocomplete="off">' +
+            '<div>' +
+              '<button class="btn btn--ghost" id="toggleHintBtn" type="button" style="padding-left:0;font-size:13px">Pamuk ipucu göster</button>' +
+              '<div id="hintBox" class="pamuk-strip" style="display:none;margin-top:8px">' + pamukSvg("think", 48) + '<span style="font-size:13px;font-weight:600">' + q.hint + '</span></div>' +
+            '</div>';
+          const inp = document.getElementById("writeInput");
+          inp.addEventListener("input", function () {
+            hasUserInteracted = true;
+            userAnswers[currentQ] = inp.value;
+            renderQuizNav();
+          });
+          document.getElementById("toggleHintBtn").addEventListener("click", function () {
+            haptic(10);
+            const hb = document.getElementById("hintBox");
+            hb.style.display = hb.style.display === "none" ? "flex" : "none";
+          });
+        }
+      }
+
+      quizPrevBtn.addEventListener("click", function () {
+        if (currentQ > 0) { haptic(10); currentQ--; renderQuiz(); }
+      });
+      quizNextBtn.addEventListener("click", function () {
+        haptic(12);
+        if (currentQ < 7) { currentQ++; renderQuiz(); }
+        else { goToScreen("result"); }
+      });
+
+      /* ======================================================================
+         8. EKRAN 5: SINAV SONUCU HESAPLAMA & KONFETİ
+         ====================================================================== */
+      function renderResult() {
+        const answersToGrade = hasUserInteracted ? userAnswers : demoAnswers;
+        let correctCount = 0, typoCount = 0, wrongCount = 0;
+
+        const listEl = document.getElementById("resultList");
+        listEl.innerHTML = "";
+
+        quizQuestions.forEach(function (q, idx) {
+          const given = (answersToGrade[idx] || "").trim();
+          const normGiven = normalizeStr(given);
+          const normCorrect = normalizeStr(q.correct);
+
+          let status = "wrong";
+          if (normGiven === normCorrect) {
+            status = "correct";
+            correctCount++;
+          } else if (q.type === "write" && normGiven.length > 0 && levenshtein(normGiven, normCorrect) <= 2) {
+            status = "typo";
+            typoCount++;
+          } else {
+            wrongCount++;
+          }
+
+          const item = document.createElement("div");
+          item.className = "review-item review-item--" + status;
+          const qTitle = q.prompt || (q.before + " ___ " + q.after);
+
+          if (status === "correct") {
+            item.innerHTML =
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+                '<strong style="font-size:14px">' + (idx + 1) + '. ' + qTitle + '</strong>' +
+                '<span class="badge badge--olive">✓ Doğru</span>' +
+              '</div>' +
+              '<div style="font-size:13.5px;color:var(--olive);font-weight:700">' + given + '</div>';
+          } else if (status === "typo") {
+            item.innerHTML =
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+                '<strong style="font-size:14px">' + (idx + 1) + '. ' + qTitle + '</strong>' +
+                '<span class="badge badge--gold">★ Küçük yazım hatası, doğru sayıldı</span>' +
+              '</div>' +
+              '<div style="font-size:13.5px;display:flex;gap:12px;flex-wrap:wrap">' +
+                '<span>Yazdığın: <strong>' + given + '</strong></span>' +
+                '<span>Doğrusu: <strong style="color:var(--olive)">' + q.correct + '</strong></span>' +
+              '</div>' +
+              '<p style="font-size:12.5px;color:var(--text-secondary);font-weight:600">Tek harf eksik ama anlam tam, puanını aldın!</p>';
+          } else {
+            item.innerHTML =
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+                '<strong style="font-size:14px">' + (idx + 1) + '. ' + qTitle + '</strong>' +
+                '<span class="badge badge--coral">✕ Yanlış</span>' +
+              '</div>' +
+              '<div style="font-size:13.5px">' +
+                '<span style="text-decoration:line-through;color:var(--coral);margin-right:10px">' + (given || "(Boş bırakıldı)") + '</span>' +
+                '<strong style="color:var(--olive)">Doğru: ' + q.correct + '</strong>' +
+              '</div>' +
+              '<p style="font-size:12.5px;color:var(--text-secondary)">' + q.explain + '</p>';
+          }
+          listEl.appendChild(item);
+        });
+
+        const pct = Math.round(((correctCount + typoCount) / quizQuestions.length) * 100);
+        document.getElementById("resultPercentText").textContent = "%" + pct;
+        document.getElementById("resCountCorrect").textContent = String(correctCount);
+        document.getElementById("resCountTypo").textContent = String(typoCount);
+        document.getElementById("resCountWrong").textContent = String(wrongCount);
+        document.getElementById("resultHeadline").textContent = pct >= 75 ? "Harika iş çıkardın!" : "Güzel deneme, devam!";
+
+        const circ = 295.3;
+        const ring = document.getElementById("resultRingFill");
+        ring.style.strokeDashoffset = circ;
+        requestAnimationFrame(function () {
+          ring.style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(1);
+        });
+
+        document.getElementById("resultPamukWrap").innerHTML = pamukSvg("celebrate", 86);
+
+        const confetti = document.getElementById("confettiLayer");
+        confetti.innerHTML = "";
+        const colors = ["#C85A32", "#E2A02B", "#56663A", "#2E6F8E"];
+        for (let i = 0; i < 16; i++) {
+          const c = document.createElement("span");
+          c.className = "confetti-piece";
+          c.style.left = (i * 6.2 + 2) + "%";
+          c.style.background = colors[i % colors.length];
+          c.style.animationDelay = (i * 0.19) + "s";
+          confetti.appendChild(c);
+        }
+      }
+
+      document.getElementById("retakeQuizBtn").addEventListener("click", function () {
+        userAnswers = Array(8).fill("");
+        hasUserInteracted = false;
+        currentQ = 0;
+        renderQuiz();
+        goToScreen("quiz");
+      });
+
+      /* Başlangıç Render */
+      renderCefrBar();
+      renderLessonMap();
+      renderLessonStep();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>

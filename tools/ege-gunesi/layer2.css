@@ -1,0 +1,71 @@
+/* ================= EGE GÜNEŞİ · Aşama 2: marka ve kabuk ================= */
+.solis-mark{display:block;flex:none}
+.solis-word{display:block;flex:none}
+.sbrand-txt b{line-height:1;display:block;padding:1px 0 3px;letter-spacing:0}
+.solis-hero h1{line-height:1;display:flex;justify-content:center;margin:2px 0 4px;letter-spacing:0}
+/* --- açılış ekranı --- */
+#splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 24px;background:radial-gradient(circle at 50% 38%,#FFF4DF 0%,#FAF6F0 65%);color:#1F1B17;pointer-events:none;transition:opacity 460ms cubic-bezier(.22,1,.36,1),transform 460ms cubic-bezier(.22,1,.36,1)}
+html[data-theme="dark"] #splash{background:radial-gradient(circle at 50% 38%,#282018 0%,#151210 68%);color:#F6EFE6}
+#splash.is-done{opacity:0;transform:translateY(-14px)}
+#splash .splash-greeting{font-size:14px;font-weight:600;text-align:center;max-width:260px;min-height:1.4em;opacity:0;transform:translateY(8px);font-family:var(--font-sans)}
+#splash .dh-arc{stroke-dasharray:80;stroke-dashoffset:80;animation:drawArc 450ms cubic-bezier(.22,1,.36,1) forwards}
+#splash .dh-sun{transform-origin:50px 42px;opacity:0;transform:translateY(14px) scale(.45);animation:riseSun 600ms cubic-bezier(.34,1.56,.64,1) 250ms forwards}
+#splash .dh-dot{transform-origin:65.5px 33.5px;opacity:0;transform:scale(0);animation:popDot 400ms cubic-bezier(.34,1.56,.64,1) 550ms forwards}
+#splash .splash-wordmark{opacity:0;transform:translateY(8px);animation:revealWord 560ms cubic-bezier(.22,1,.36,1) 520ms forwards}
+#splash .splash-greeting{animation:revealWord 420ms cubic-bezier(.22,1,.36,1) 720ms forwards}
+@keyframes drawArc{to{stroke-dashoffset:0}}
+@keyframes riseSun{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes popDot{to{opacity:1;transform:scale(1)}}
+@keyframes revealWord{to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}#splash{transition:opacity 180ms ease!important;transform:none!important}}
+@media print{#splash{display:none!important}}
+/* --- menü: telefonda 7 sütunlu cam alt çubuk --- */
+main{position:relative;padding-bottom:calc(var(--nav-h) + 34px + var(--safe-bottom))}
+nav,#app.wide nav{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;margin:0;display:block;border:0;border-top:1px solid var(--border-default);border-radius:0;padding:6px 4px calc(6px + var(--safe-bottom));background:var(--bg-glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:none;overflow:visible;gap:0}
+.nav-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;max-width:520px;margin:0 auto}
+nav button{flex:none;min-width:0;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;border-radius:var(--radius-sm);font-size:10px;font-weight:700;color:var(--ink-muted);white-space:nowrap;position:relative;transition:transform var(--dur-fast) var(--ease-spring),color var(--dur-fast) ease,background-color var(--dur-fast) ease}
+nav button:active{transform:scale(.9)}
+nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+nav i{display:grid;place-items:center;height:22px}
+nav .ic{width:21px;height:21px}
+nav .on{color:var(--color-primary);background:var(--color-primary-soft);box-shadow:none}
+.nav-brand,.nav-team,.nav-foot{display:none}
+#app.wide{margin-left:auto;margin-right:auto}
+@media (max-width:1023px){body.focus nav{display:none}body.focus main{padding-bottom:calc(28px + var(--safe-bottom))}}
+/* --- Ekip düğmesi (telefon) --- */
+.teamwrap{position:absolute;top:16px;right:16px;z-index:6}
+.teamwrap.inhead{position:relative;top:auto;right:auto}
+.teambtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 10px;border-radius:var(--radius-pill);background:var(--bg-surface);border:1.5px solid var(--border-default);color:var(--ink-primary);font-weight:700;font-size:13px;position:relative;transition:transform var(--dur-press) var(--ease-spring)}
+.teambtn:active{transform:scale(.95)}
+.teambtn.on{background:var(--color-primary-soft);border-color:var(--color-primary);color:var(--color-primary)}
+.teambtn .bdg{top:-7px;left:auto;right:-6px;margin:0}
+.teamscrim{position:fixed;inset:0;z-index:5}
+.teampop{position:absolute;right:0;top:44px;z-index:7;min-width:216px;display:flex;flex-direction:column;gap:2px;padding:6px;background:var(--bg-elevated);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);animation:solisIn .18s ease both}
+.teampop button{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border-radius:var(--radius-sm);font-weight:700;font-size:14.5px;color:var(--ink-primary);text-align:left}
+.teampop button i{display:grid;place-items:center;color:var(--ink-muted)}
+.teampop button.on{background:var(--color-primary-soft);color:var(--color-primary)}
+.teampop button.on i{color:inherit}
+.teampop .bdg{position:static;margin:0 0 0 auto}
+@media (max-width:1023px){#app.hasteam main>h1:first-of-type{padding-right:96px}}
+@media (max-width:430px){.sact .teamwrap~.upill span{display:none}.sact .teamwrap~.upill{padding:4px}}
+/* --- masaüstü: sol yan menü --- */
+@media (min-width:1024px){
+body.hasnav{padding-left:var(--sidebar-w)}
+#app{max-width:720px}
+#app.wide{max-width:960px}
+main{padding-bottom:48px}
+nav,#app.wide nav{top:0;bottom:0;left:0;right:auto;width:var(--sidebar-w);display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-5) var(--space-4);border-top:0;border-right:1px solid var(--border-default);background:var(--bg-surface);-webkit-backdrop-filter:none;backdrop-filter:none;overflow-y:auto}
+.nav-brand{display:flex;flex-direction:row;align-items:center;gap:10px;padding:2px 6px 16px;margin:0;border-bottom:1px solid var(--border-default);color:var(--ink-primary)}
+.nav-tabs{display:flex;flex-direction:column;gap:4px;max-width:none;margin:0}
+nav button{flex-direction:row;justify-content:flex-start;gap:12px;width:100%;padding:11px 12px;font-size:14.5px;border-radius:var(--radius-md)}
+nav button:active{transform:scale(.98)}
+nav button:hover:not(.on){background:var(--bg-subtle);color:var(--ink-primary)}
+nav .bdg{position:static;margin:0 0 0 auto}
+.nav-team{display:flex;flex-direction:column;gap:4px;padding-top:var(--space-3);border-top:1px solid var(--border-default)}
+.nav-team b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);padding:0 12px 4px}
+.nav-foot{display:block;margin-top:auto;padding-top:var(--space-3)}
+nav .nav-theme{background:var(--bg-surface);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip);color:var(--ink-primary);font-size:13.5px}
+nav .nav-theme:active{transform:translateY(2px);border-bottom-width:1.5px}
+.teamwrap{display:none}
+}
+@media (min-width:1024px){body.hasnav .sbar .sbrand{display:none}body.hasnav .sbar{justify-content:flex-end}}

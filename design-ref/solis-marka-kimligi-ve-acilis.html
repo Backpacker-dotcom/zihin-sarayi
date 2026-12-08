@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light" data-safezone="false" data-reduced="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Solis — Marka Kimliği &amp; Açılış Ekranı</title>
+  <style>
+    /* ==========================================================================
+       1. TASARIM SİSTEMİ DEĞİŞKENLERİ (EGE GÜNEŞİ · AÇIK & KOYU TEMA)
+       ========================================================================== */
+    :root {
+      /* Sistem Yazı Tipleri */
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Açık Tema — Ege Güneşi */
+      --bg-canvas: #FAF6F0;
+      --bg-subtle: #F2EAE0;
+      --bg-glass: rgba(250, 246, 240, 0.86);
+      --surface-card: #FFFFFF;
+      --surface-elevated: #FFFDF9;
+      --surface-border: #E5DACB;
+      --surface-lip: #D4C5B2;
+
+      --text-primary: #1F1B17;
+      --text-secondary: #5E554C;
+      --text-muted: #84796D;
+      --text-on-accent: #FFFFFF;
+
+      --accent-terracotta: #D45B38;
+      --accent-terracotta-lip: #A64124;
+      --accent-terracotta-soft: #FCECE6;
+
+      --accent-gold: #F4B942;
+      --accent-gold-lip: #BA8418;
+      --accent-gold-soft: #FEF5DF;
+
+      --accent-olive: #486B46;
+      --accent-olive-lip: #324D30;
+      --accent-olive-soft: #E9F1E8;
+
+      --accent-petrol: #1C3E47;
+      --accent-petrol-soft: #E4EFF2;
+
+      /* Boşluklar */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+
+      /* Köşeler */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --radius-squircle: 22.5%;
+      --radius-pill: 9999px;
+
+      /* Gölgeler */
+      --shadow-sm: 0 2px 8px rgba(31, 27, 23, 0.05);
+      --shadow-md: 0 10px 26px rgba(31, 27, 23, 0.08);
+      --shadow-lg: 0 18px 42px rgba(31, 27, 23, 0.14);
+
+      /* Hareket Süreleri & Eğrileri */
+      --dur-fast: 150ms;
+      --dur-med: 280ms;
+      --dur-slow: 520ms;
+      --dur-reduced: 180ms;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Koyu Tema — Sıcak Ege Gecesi */
+    [data-theme="dark"] {
+      --bg-canvas: #151210;
+      --bg-subtle: #211C18;
+      --bg-glass: rgba(21, 18, 16, 0.86);
+      --surface-card: #1E1A16;
+      --surface-elevated: #27211C;
+      --surface-border: #362E27;
+      --surface-lip: #0F0D0B;
+
+      --text-primary: #F6EFE6;
+      --text-secondary: #BFB4A7;
+      --text-muted: #8E8377;
+      --text-on-accent: #FFFFFF;
+
+      --accent-terracotta: #E66F4B;
+      --accent-terracotta-lip: #A8472A;
+      --accent-terracotta-soft: rgba(230, 111, 75, 0.18);
+
+      --accent-gold: #F6C252;
+      --accent-gold-lip: #B0811D;
+      --accent-gold-soft: rgba(246, 194, 82, 0.18);
+
+      --accent-olive: #7AA377;
+      --accent-olive-lip: #4D6E4B;
+      --accent-olive-soft: rgba(122, 163, 119, 0.18);
+
+      --accent-petrol: #5298AA;
+      --accent-petrol-soft: rgba(82, 152, 170, 0.18);
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.46);
+      --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.62);
+    }
+
+    /* ==========================================================================
+       2. TEMEL SIFIRLAMA & GÖVDE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 92% 4%, var(--accent-gold-soft), transparent 34%),
+        radial-gradient(circle at 6% 22%, var(--accent-terracotta-soft), transparent 32%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color var(--dur-med) var(--ease-smooth), color var(--dur-med) var(--ease-smooth);
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--accent-terracotta);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. ÜST YAPIŞKAN KONTROL ÇUBUĞU (CAM EFEKTLİ)
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--surface-border);
+      padding: 10px var(--space-4);
+      view-transition-name: top-bar;
+    }
+
+    @supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
+      .top-bar {
+        background: var(--bg-glass);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+    }
+
+    .top-bar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-card);
+      border: 1.5px solid var(--surface-border);
+      box-shadow: 0 2px 0 var(--surface-lip);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+    }
+    .ctrl-btn:active { transform: translateY(2px); box-shadow: none; }
+    .ctrl-btn[aria-pressed="true"],
+    .ctrl-btn.is-active {
+      background: var(--accent-terracotta);
+      border-color: var(--accent-terracotta-lip);
+      box-shadow: 0 2px 0 var(--accent-terracotta-lip);
+      color: #FFFFFF;
+    }
+    .ctrl-btn--olive[aria-pressed="true"] {
+      background: var(--accent-olive);
+      border-color: var(--accent-olive-lip);
+      box-shadow: 0 2px 0 var(--accent-olive-lip);
+    }
+
+    /* ==========================================================================
+       4. ANA YERLEŞİM & BÖLÜM BAŞLIKLARI
+       ========================================================================== */
+    .page-main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-4) var(--space-10);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-10);
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 720px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       5. LOGO KONSEPT KARTLARI (BRAND BOOK SUNUMU)
+       ========================================================================== */
+    .logo-card {
+      background: var(--surface-card);
+      border: 1.5px solid var(--surface-border);
+      border-bottom: 4px solid var(--surface-lip);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      container-type: inline-size;
+    }
+
+    @supports (animation-timeline: view()) {
+      .logo-card {
+        animation: cardReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 14%;
+      }
+      @keyframes cardReveal {
+        from { opacity: 0.78; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    .logo-card-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .logo-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .logo-num-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .logo-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .logo-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-subtitle {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .palette-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--surface-border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+
+    .logo-concept-sentence {
+      font-size: 15px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Alt Bölüm Başlıkları */
+    .sub-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 512 px Uygulama İkonu Alanı (Hem Squircle Hem Yuvarlak) */
+    .icons-512-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      justify-items: center;
+    }
+
+    @container (min-width: 1050px) {
+      .icons-512-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .icon-512-unit {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-mask {
+      position: relative;
+      overflow: hidden;
+      display: block;
+      box-shadow: var(--shadow-md);
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .icon-mask--512 {
+      width: min(100%, 512px);
+      aspect-ratio: 1;
+    }
+
+    .icon-mask--48 {
+      width: 48px;
+      height: 48px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-mask--24 {
+      width: 24px;
+      height: 24px;
+      box-shadow: none;
+    }
+
+    .icon-mask--squircle { border-radius: var(--radius-squircle); }
+    .icon-mask--circle { border-radius: 50%; }
+
+    .icon-mask svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Android %60 Güvenli Alan Kılavuzu */
+    .safe-guide {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-med) ease;
+    }
+    [data-safezone="true"] .safe-guide {
+      opacity: 1;
+    }
+
+    /* 48 px, 24 px ve Monokrom Izgarası */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @container (min-width: 760px) {
+      .specs-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .spec-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    /* 48px Telefon Ana Ekranı Şeridi */
+    .phone-dock-demo {
+      background: var(--surface-card);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 12px;
+    }
+    .app-launcher-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* 24px Tarayıcı Sekmesi & Alt Menü */
+    .browser-tab-demo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px 10px 0 0;
+      background: var(--surface-card);
+      border: 1px solid var(--surface-border);
+      border-bottom: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .mini-nav-demo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-card);
+      border: 1px solid var(--surface-border);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .mini-nav-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* Tek Renkli (Monokrom) Kutular */
+    .mono-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mono-tile {
+      border-radius: var(--radius-md);
+      padding: 18px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .mono-tile--light {
+      background: #FAF6F0;
+      color: #1B2428;
+      border: 1px solid #E5DACB;
+    }
+    .mono-tile--dark {
+      background: #161F24;
+      color: #FBF5EC;
+      border: 1px solid #2A3840;
+    }
+
+    /* Yazılı Logo (Wordmark: Yatay + Dikey) */
+    .wordmark-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+    @container (min-width: 640px) {
+      .wordmark-grid {
+        grid-template-columns: 1.3fr 1fr;
+      }
+    }
+    .wordmark-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .wordmark-lockup--row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .wordmark-lockup--col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       6. GÖREV 2: 2 HAREKETLİ AÇILIŞ EKRANI (SPLASH SCREEN)
+       ========================================================================== */
+    .splash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      justify-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .splash-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .splash-showcase-card {
+      width: 100%;
+      background: var(--surface-card);
+      border: 1.5px solid var(--surface-border);
+      border-bottom: 4px solid var(--surface-lip);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .splash-toolbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-terracotta);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 3px 0 var(--accent-terracotta-lip);
+      transition: transform var(--dur-fast) var(--ease-spring);
+    }
+    .play-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-terracotta-lip); }
+
+    /* Gerçekçi Mobil Çerçeve (360–390px) */
+    .phone-frame {
+      position: relative;
+      width: min(100%, 375px);
+      height: 620px;
+      border-radius: 38px;
+      border: 8px solid #2A241E;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      background: #FAF6F0;
+      color: #1F1B17;
+    }
+
+    .phone-frame[data-preview-theme="dark"] {
+      background: #161310;
+      color: #F6EFE6;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 22px;
+      border-radius: 999px;
+      background: #1A1714;
+      z-index: 30;
+    }
+
+    /* Alt Katman: Mini "Solis — Bugün" Ana Ekranı */
+    .mini-home {
+      position: absolute;
+      inset: 0;
+      padding: 46px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .mini-home-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mini-replay-btn {
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(212, 91, 56, 0.14);
+      color: #D45B38;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .phone-frame[data-preview-theme="dark"] .mini-replay-btn {
+      background: rgba(230, 111, 75, 0.22);
+      color: #F6C252;
+    }
+
+    .mini-home-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E5DACB;
+      border-bottom: 3px solid #D4C5B2;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .phone-frame[data-preview-theme="dark"] .mini-home-card {
+      background: #231E1A;
+      border-color: #362E27;
+      border-bottom-color: #100D0B;
+    }
+
+    /* Üst Katman: Hareketli Açılış Ekranı (Splash Overlay) */
+    .splash-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 32px 24px;
+      background: radial-gradient(circle at 50% 38%, #FFF4DF 0%, #FAF6F0 65%);
+      color: #1F1B17;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 420ms var(--ease-smooth), transform 420ms var(--ease-smooth);
+    }
+
+    .phone-frame[data-preview-theme="dark"] .splash-overlay {
+      background: radial-gradient(circle at 50% 38%, #282018 0%, #151210 68%);
+      color: #F6EFE6;
+    }
+
+    .splash-overlay.is-done {
+      opacity: 0;
+      transform: translateY(-14px);
+      pointer-events: none;
+    }
+
+    .splash-greeting {
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      max-width: 260px;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    /* ==========================================================================
+       7. AÇILIŞ EKRANI SVG + CSS ANİMASYONLARI (<= 1.15s)
+       ========================================================================== */
+    /* AÇILIŞ 1: DOĞAN HECE */
+    .splash-overlay.is-playing .dh-arc {
+      stroke-dasharray: 80;
+      stroke-dashoffset: 80;
+      animation: drawArc 450ms var(--ease-smooth) 0ms forwards;
+    }
+    @keyframes drawArc {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .splash-overlay.is-playing .dh-sun {
+      transform-origin: 50px 42px;
+      opacity: 0;
+      transform: translateY(14px) scale(0.45);
+      animation: riseSun 600ms var(--ease-spring) 250ms forwards;
+    }
+    @keyframes riseSun {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .splash-overlay.is-playing .dh-dot {
+      transform-origin: 65.5px 33.5px;
+      opacity: 0;
+      transform: scale(0);
+      animation: popDot 400ms var(--ease-spring) 550ms forwards;
+    }
+    @keyframes popDot {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .splash-overlay.is-playing .splash-wordmark {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: revealWord 560ms var(--ease-smooth) 520ms forwards;
+    }
+    @keyframes revealWord {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .splash-overlay.is-playing .splash-greeting {
+      animation: revealWord 420ms var(--ease-smooth) 720ms forwards;
+    }
+
+    /* AÇILIŞ 2: GÜNLÜK BASAMAK */
+    .splash-overlay.is-playing .gb-step-1 {
+      transform-origin: 34.5px 69px;
+      opacity: 0;
+      transform: scaleY(0.1);
+      animation: stepRise 360ms var(--ease-spring) 0ms forwards;
+    }
+    .splash-overlay.is-playing .gb-step-2 {
+      transform-origin: 50px 69px;
+      opacity: 0;
+      transform: scaleY(0.1);
+      animation: stepRise 360ms var(--ease-spring) 140ms forwards;
+    }
+    .splash-overlay.is-playing .gb-step-3 {
+      transform-origin: 65.5px 69px;
+      opacity: 0;
+      transform: scaleY(0.1);
+      animation: stepRise 360ms var(--ease-spring) 280ms forwards;
+    }
+    @keyframes stepRise {
+      to { opacity: 1; transform: scaleY(1); }
+    }
+
+    .splash-overlay.is-playing .gb-sun {
+      transform-origin: 38px 36.5px;
+      opacity: 0;
+      transform: scale(0.3);
+      animation: popDot 500ms var(--ease-spring) 420ms forwards;
+    }
+    .splash-overlay.is-playing .gb-halo {
+      transform-origin: 38px 36.5px;
+      opacity: 0;
+      transform: scale(0.5);
+      animation: haloPulse 680ms var(--ease-smooth) 460ms forwards;
+    }
+    @keyframes haloPulse {
+      0% { opacity: 0.7; transform: scale(0.6); }
+      100% { opacity: 0; transform: scale(1.9); }
+    }
+
+    /* Hareketsiz Mod (Reduced Motion — Genel veya Kart İçi) */
+    [data-reduced="true"] .splash-overlay *,
+    .phone-frame[data-preview-reduced="true"] .splash-overlay * {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+    [data-reduced="true"] .splash-overlay,
+    .phone-frame[data-preview-reduced="true"] .splash-overlay {
+      transition: opacity var(--dur-reduced) ease !important;
+      transform: none !important;
+    }
+    [data-reduced="true"] .gb-halo,
+    .phone-frame[data-preview-reduced="true"] .gb-halo {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: var(--dur-reduced) !important;
+      }
+      .gb-halo { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST YAPIŞKAN KONTROL ÇUBUĞU -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-brand">
+        <div class="icon-mask icon-mask--24 icon-mask--squircle" id="topMiniLogo" style="width:32px;height:32px"></div>
+        <span class="top-brand-title">Solis — Marka Kimliği &amp; Açılış Ekranı</span>
+      </div>
+
+      <div class="top-controls">
+        <button class="ctrl-btn is-active" type="button" data-jump="#sec-logos">6 Logo Fikri</button>
+        <button class="ctrl-btn" type="button" data-jump="#sec-splash">2 Açılış Ekranı</button>
+        <button class="ctrl-btn" id="themeBtn" type="button">Açık / Koyu Tema</button>
+        <button class="ctrl-btn ctrl-btn--olive" id="safeZoneBtn" type="button" aria-pressed="false">Android %60 Güvenli Alan</button>
+        <button class="ctrl-btn ctrl-btn--olive" id="reducedBtn" type="button" aria-pressed="false">Hareketsiz Mod</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+
+    <!-- ====================================================================
+         GÖREV 1: 6 ÖZGÜN LOGO FİKRİ
+         ==================================================================== -->
+    <section class="section-block" id="sec-logos" aria-label="6 Logo Fikri">
+      <div class="section-head">
+        <span class="kicker">Görev 1 · Marka Kimliği</span>
+        <h1 class="section-title">Sıfırdan 6 Özgün Solis Logo Fikri</h1>
+        <p class="section-desc">
+          Klişe otel ve eğitim simgelerinden uzak, en çok 3 renkli, birkaç basit geometrik parçadan oluşan ve Android %60 güvenli alanına uyan 6 konsept. Yazılı logolardaki "Solis" yazısı font kullanmadan doğrudan vektör <code>&lt;path&gt;</code> çizgileriyle çizildi.
+        </p>
+      </div>
+
+      <div id="logosContainer" style="display:flex;flex-direction:column;gap:var(--space-6)"></div>
+    </section>
+
+    <!-- ====================================================================
+         GÖREV 2: EN GÜÇLÜ 2 LOGO İÇİN HAREKETLİ AÇILIŞ EKRANI
+         ==================================================================== -->
+    <section class="section-block" id="sec-splash" aria-label="2 Hareketli Açılış Ekranı">
+      <div class="section-head">
+        <span class="kicker">Görev 2 · Açılış Ekranı</span>
+        <h2 class="section-title">En Güçlü 2 Logo İçin Hareketli Açılış Ekranı</h2>
+        <p class="section-desc">
+          Sahte yükleme çubuğu, yüzde veya geri sayım olmadan; 1,2 saniyeyi geçmeyen SVG + CSS birleşme hareketi, her açılışta değişen sıcak karşılama satırı ve ana ekrana yumuşak geçiş.
+        </p>
+      </div>
+
+      <div class="splash-grid" id="splashGrid"></div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+
+      function haptic(ms) {
+        if (root.getAttribute("data-reduced") === "true") return;
+        try { navigator.vibrate && navigator.vibrate(ms || 10); } catch (e) {}
+      }
+
+      function withTransition(fn) {
+        const reduced = root.getAttribute("data-reduced") === "true" ||
+          (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        if (document.startViewTransition && !reduced) {
+          document.startViewTransition(fn);
+        } else {
+          fn();
+        }
+      }
+
+      /* ======================================================================
+         1. ÖZEL VEKTÖR "Solis" YAZISI (<text> YOK, YALNIZCA <path> ÇİZGİLERİ)
+         ====================================================================== */
+      function solisWordmarkSvg(color, dotColor, heightPx) {
+        const h = heightPx || 32;
+        const w = Math.round(h * 3.12);
+        const dc = dotColor || color;
+        return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 156 50" fill="none" role="img" aria-label="Solis">' +
+          /* S */
+          '<path d="M 30 14.5 C 27.5 11, 22.5 9.5, 17 9.5 C 10.8 9.5, 6.5 13, 6.5 17.8 C 6.5 23, 11.5 24.8, 19 26.2 C 26.5 27.6, 31.5 29.8, 31.5 35.2 C 31.5 40.5, 26.5 44, 19.2 44 C 12.8 44, 8 41.8, 5.8 38.2" stroke="' + color + '" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          /* o (iki 180° yay — Safari/WebView uyumlu) */
+          '<path d="M 44 31.5 A 12 12 0 1 0 68 31.5 A 12 12 0 1 0 44 31.5" stroke="' + color + '" stroke-width="5.4" stroke-linecap="round"/>' +
+          /* l */
+          '<path d="M 82 9 L 82 43.5" stroke="' + color + '" stroke-width="5.6" stroke-linecap="round"/>' +
+          /* i gövde + güneş noktası */
+          '<path d="M 100 21.5 L 100 43.5" stroke="' + color + '" stroke-width="5.6" stroke-linecap="round"/>' +
+          '<circle cx="100" cy="11.5" r="3.8" fill="' + dc + '"/>' +
+          /* s */
+          '<path d="M 141 24 C 138.8 21, 134.8 19.5, 130 19.5 C 124.2 19.5, 120.5 22.4, 120.5 26.2 C 120.5 30.2, 124.8 31.5, 131 32.6 C 137.2 33.7, 141.5 35.4, 141.5 39.2 C 141.5 42.8, 137.2 44.5, 131 44.5 C 125.5 44.5, 121.5 42.8, 119.5 40" stroke="' + color + '" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>';
+      }
+
+      /* ======================================================================
+         2. 6 ÖZGÜN LOGO KONSEPTİ VERİSİ (HER BİRİ %60 GÜVENLİ ALAN İÇİNDE)
+         ====================================================================== */
+      const logos = [
+        {
+          num: "01",
+          id: "dogan-hece",
+          name: "Doğan Hece",
+          sub: "Gün Doğumu Diyaloğu",
+          sentence: "Ege ufkundan doğan güneş ile samimi bir konuşmanın gülümseyen ritmini tek bir sıcak ifadede birleştirir.",
+          colors: ["#D65A38", "#F4B63D", "#4B7048"],
+          bg: "#FCF3E3",
+          dotColor: "#F4B63D",
+          fgColor: function (mono) {
+            const c1 = mono || "#D65A38";
+            const c2 = mono || "#F4B63D";
+            const c3 = mono || "#4B7048";
+            return '<path d="M 29 53 A 21 21 0 0 0 71 53" fill="none" stroke="' + c1 + '" stroke-width="10" stroke-linecap="round"/>' +
+              '<circle cx="50" cy="42" r="12.5" fill="' + c2 + '"/>' +
+              '<circle cx="65.5" cy="33.5" r="4.8" fill="' + c3 + '"/>';
+          }
+        },
+        {
+          num: "02",
+          id: "isik-kivrimi",
+          name: "Işık Kıvrımı",
+          sub: "S-Şeridi",
+          sentence: "Solis'in baş harfini her gün ileri akan sıcak bir ışık yoluna ve odak noktasına dönüştürür.",
+          colors: ["#E56A43", "#F6BE42", "#FDF6E9"],
+          bg: "#1A3C42",
+          dotColor: "#E56A43",
+          fgColor: function (mono) {
+            const c1 = mono || "#E56A43";
+            const c2 = mono || "#F6BE42";
+            const c3 = mono || "#FDF6E9";
+            return '<path d="M 59 31.5 A 11.5 11.5 0 1 0 50 50" fill="none" stroke="' + c1 + '" stroke-width="9.5" stroke-linecap="round"/>' +
+              '<path d="M 50 50 A 11.5 11.5 0 1 1 41 68.5" fill="none" stroke="' + c2 + '" stroke-width="9.5" stroke-linecap="round"/>' +
+              '<circle cx="50" cy="38.5" r="4.4" fill="' + c3 + '"/>';
+          }
+        },
+        {
+          num: "03",
+          id: "gunluk-basamak",
+          name: "Günlük Basamak",
+          sub: "Yükselen Güneş",
+          sentence: "Her gün biraz daha iyi olma hissini üç yükselen adımla, aydınlanmayı ise tepedeki sıcak güneşle anlatır.",
+          colors: ["#D25937", "#FFF7EA", "#FAC244"],
+          bg: "#D25937",
+          dotColor: "#FAC244",
+          fgColor: function (mono) {
+            const cBar = mono || "#FFF7EA";
+            const cSun = mono || "#FAC244";
+            return '<rect x="29.5" y="54" width="10" height="15" rx="5" fill="' + cBar + '"/>' +
+              '<rect x="45" y="44" width="10" height="25" rx="5" fill="' + cBar + '"/>' +
+              '<rect x="60.5" y="34" width="10" height="35" rx="5" fill="' + cBar + '"/>' +
+              '<circle cx="38" cy="36.5" r="8.2" fill="' + cSun + '"/>';
+          }
+        },
+        {
+          num: "04",
+          id: "gunes-firildagi",
+          name: "Güneş Fırıldağı",
+          sub: "Oyunlu Işık",
+          sentence: "Akdeniz esintisiyle dönen oyunlu bir ışık fırıldağı gibi öğrenme keyfini ve dinamik enerjiyi yansıtır.",
+          colors: ["#F4BA3E", "#1F363D", "#D65A38"],
+          bg: "#F4BA3E",
+          dotColor: "#D65A38",
+          fgColor: function (mono) {
+            const cDark = mono || "#1F363D";
+            const cPop = mono || "#D65A38";
+            return '<path d="M 46 46 L 28 46 A 18 18 0 0 1 46 28 Z" fill="' + cDark + '"/>' +
+              '<path d="M 56.5 43.5 L 56.5 25.5 A 18 18 0 0 1 74.5 43.5 Z" fill="' + cPop + '"/>' +
+              '<path d="M 54 54 L 72 54 A 18 18 0 0 1 54 72 Z" fill="' + cDark + '"/>' +
+              '<path d="M 46 54 L 46 72 A 18 18 0 0 1 28 54 Z" fill="' + cDark + '"/>';
+          }
+        },
+        {
+          num: "05",
+          id: "gunes-filizi",
+          name: "Güneş Filizi",
+          sub: "Her Gün Büyüyen Işık",
+          sentence: "Güneş çekirdeğinden filizlenen iki sıcak ışınla günlük gelişimi ve Ege'nin doğal huzurunu simgeler.",
+          colors: ["#486B46", "#F6C143", "#FDF6E9"],
+          bg: "#486B46",
+          dotColor: "#F6C143",
+          fgColor: function (mono) {
+            const cSun = mono || "#F6C143";
+            const cLeaf = mono || "#FDF6E9";
+            return '<rect x="33" y="29" width="11" height="24" rx="5.5" transform="rotate(-32 38.5 41)" fill="' + cLeaf + '"/>' +
+              '<rect x="55" y="24" width="11" height="28" rx="5.5" transform="rotate(32 60.5 38)" fill="' + cSun + '"/>' +
+              '<circle cx="50" cy="62" r="9.8" fill="' + cSun + '"/>';
+          }
+        },
+        {
+          num: "06",
+          id: "acilan-isik",
+          name: "Açılan Işık",
+          sub: "Ege Taşı",
+          sentence: "Dil bariyerinin aralanmasıyla ortaya çıkan aydınlanma anını yalın ve çağdaş bir ışık yarığıyla betimler.",
+          colors: ["#21535F", "#D65A38", "#F5BC3E"],
+          bg: "#F3E7D3",
+          dotColor: "#F5BC3E",
+          fgColor: function (mono) {
+            const c1 = mono || "#21535F";
+            const c2 = mono || "#D65A38";
+            const c3 = mono || "#F5BC3E";
+            return '<path d="M 27 59 A 24 24 0 0 1 59 27 Z" fill="' + c1 + '"/>' +
+              '<path d="M 73 41 A 24 24 0 0 1 41 73 Z" fill="' + c2 + '"/>' +
+              '<circle cx="50" cy="50" r="9.5" fill="' + c3 + '"/>';
+          }
+        }
+      ];
+
+      function buildIconSvg(logo, opts) {
+        const o = opts || {};
+        const showGuide = o.guide !== false;
+        const mono = o.mono || null;
+        const bgLayer = o.noBg ? "" : '<g class="icon-bg"><rect width="100" height="100" fill="' + logo.bg + '"/></g>';
+        const guideLayer = showGuide
+          ? '<g class="safe-guide">' +
+              '<circle cx="50" cy="50" r="30" fill="none" stroke="#00A8FF" stroke-width="0.9" stroke-dasharray="3 2.5"/>' +
+              '<rect x="20" y="20" width="60" height="60" fill="none" stroke="#00A8FF" stroke-width="0.5" stroke-dasharray="2 3" opacity="0.65"/>' +
+            '</g>'
+          : "";
+        return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Solis ' + logo.name + '">' +
+          bgLayer +
+          '<g class="icon-fg">' + logo.fgColor(mono) + '</g>' +
+          guideLayer +
+        '</svg>';
+      }
+
+      /* Üst çubuktaki mini ikon */
+      document.getElementById("topMiniLogo").innerHTML = buildIconSvg(logos[0], { guide: false });
+
+      /* 6 Logo Kartını Render Et */
+      const logosContainer = document.getElementById("logosContainer");
+      logos.forEach(function (logo) {
+        const card = document.createElement("article");
+        card.className = "logo-card";
+
+        const swatchesHtml = logo.colors.map(function (hex) {
+          return '<span class="swatch-chip"><span class="swatch-dot" style="background:' + hex + '"></span>' + hex + '</span>';
+        }).join("");
+
+        card.innerHTML =
+          '<div class="logo-card-head">' +
+            '<div class="logo-title-row">' +
+              '<div class="logo-num-title">' +
+                '<span class="logo-num">' + logo.num + '</span>' +
+                '<h2 class="logo-name">' + logo.name + '</h2>' +
+                '<span class="logo-subtitle">' + logo.sub + '</span>' +
+              '</div>' +
+              '<div class="palette-chips">' + swatchesHtml + '</div>' +
+            '</div>' +
+            '<p class="logo-concept-sentence">' + logo.sentence + '</p>' +
+          '</div>' +
+
+          /* 512 px Uygulama İkonu: Hem Yumuşak Kare Hem Yuvarlak */
+          '<div>' +
+            '<div class="sub-label"><span>Uygulama İkonu · 512 px</span><span>Android %60 güvenli alan uyumlu (icon-bg + icon-fg)</span></div>' +
+            '<div class="icons-512-grid">' +
+              '<div class="icon-512-unit">' +
+                '<div class="icon-mask icon-mask--512 icon-mask--squircle">' + buildIconSvg(logo) + '</div>' +
+                '<span style="font-size:12px;font-weight:700;color:var(--text-muted)">Yumuşak Köşeli Kare · 512 × 512 px</span>' +
+              '</div>' +
+              '<div class="icon-512-unit">' +
+                '<div class="icon-mask icon-mask--512 icon-mask--circle">' + buildIconSvg(logo) + '</div>' +
+                '<span style="font-size:12px;font-weight:700;color:var(--text-muted)">Yuvarlak Maske · 512 × 512 px</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          /* 48 px, 24 px ve Tek Renkli */
+          '<div class="specs-grid">' +
+            /* 48 px */
+            '<div class="spec-box">' +
+              '<div class="sub-label" style="margin:0"><span>48 px · Ana Ekran</span></div>' +
+              '<div class="phone-dock-demo">' +
+                '<div class="app-launcher-item"><div class="icon-mask icon-mask--48 icon-mask--squircle">' + buildIconSvg(logo) + '</div><span>Kare</span></div>' +
+                '<div class="app-launcher-item"><div class="icon-mask icon-mask--48 icon-mask--circle">' + buildIconSvg(logo) + '</div><span>Yuvarlak</span></div>' +
+              '</div>' +
+            '</div>' +
+
+            /* 24 px */
+            '<div class="spec-box">' +
+              '<div class="sub-label" style="margin:0"><span>24 px · Sekme &amp; Menü</span></div>' +
+              '<div class="browser-tab-demo">' +
+                '<div class="icon-mask icon-mask--24 icon-mask--squircle">' + buildIconSvg(logo, { guide: false }) + '</div>' +
+                '<span>Solis — Bugün</span>' +
+              '</div>' +
+              '<div class="mini-nav-demo">' +
+                '<div class="mini-nav-cell"><div class="icon-mask icon-mask--24 icon-mask--circle">' + buildIconSvg(logo, { guide: false }) + '</div><span style="color:var(--accent-terracotta)">Bugün</span></div>' +
+                '<div class="mini-nav-cell" style="opacity:0.45"><span style="width:20px;height:20px;border-radius:6px;background:var(--surface-border);display:block"></span><span>Ders</span></div>' +
+                '<div class="mini-nav-cell" style="opacity:0.45"><span style="width:20px;height:20px;border-radius:6px;background:var(--surface-border);display:block"></span><span>Otel</span></div>' +
+              '</div>' +
+            '</div>' +
+
+            /* Tek Renkli (Monokrom) */
+            '<div class="spec-box">' +
+              '<div class="sub-label" style="margin:0"><span>Tek Renkli (Monokrom)</span></div>' +
+              '<div class="mono-pair">' +
+                '<div class="mono-tile mono-tile--light"><div style="width:52px;height:52px">' + buildIconSvg(logo, { noBg: true, mono: "#1B2428", guide: false }) + '</div><span>Açık Zemin</span></div>' +
+                '<div class="mono-tile mono-tile--dark"><div style="width:52px;height:52px">' + buildIconSvg(logo, { noBg: true, mono: "#FBF5EC", guide: false }) + '</div><span>Koyu Zemin</span></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          /* Yazılı Logo (Wordmark: Yatay + Dikey, Vektör Path) */
+          '<div>' +
+            '<div class="sub-label"><span>Yazılı Logo (Wordmark)</span><span>Özel vektör &lt;path&gt; harf çizimi (&lt;text&gt; yok)</span></div>' +
+            '<div class="wordmark-grid">' +
+              '<div class="wordmark-tile">' +
+                '<div class="wordmark-lockup--row">' +
+                  '<div class="icon-mask icon-mask--48 icon-mask--squircle" style="width:54px;height:54px">' + buildIconSvg(logo, { guide: false }) + '</div>' +
+                  solisWordmarkSvg("currentColor", logo.dotColor, 36) +
+                '</div>' +
+                '<span style="font-size:11.5px;font-weight:700;color:var(--text-muted)">Yan Yana (Yatay)</span>' +
+              '</div>' +
+              '<div class="wordmark-tile">' +
+                '<div class="wordmark-lockup--col">' +
+                  '<div class="icon-mask icon-mask--48 icon-mask--squircle" style="width:58px;height:58px">' + buildIconSvg(logo, { guide: false }) + '</div>' +
+                  solisWordmarkSvg("currentColor", logo.dotColor, 30) +
+                '</div>' +
+                '<span style="font-size:11.5px;font-weight:700;color:var(--text-muted)">Alt Alta (Dikey)</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        logosContainer.appendChild(card);
+      });
+
+      /* ======================================================================
+         3. GÖREV 2: 2 HAREKETLİ AÇILIŞ EKRANI (#1 DOĞAN HECE & #3 GÜNLÜK BASAMAK)
+         ====================================================================== */
+      const greetings = [
+        "Günaydın, bugün 5 dakikan var mı?",
+        "Güneş yükseldi, bugünkü adımın hazır.",
+        "Hoş geldin, 3 yeni cümleyle güne başla.",
+        "Vardiya öncesi kısa bir ısınmaya ne dersin?",
+        "İyi akşamlar, 2 dakikalık tekrar bile yeter."
+      ];
+
+      const splashConfigs = [
+        {
+          id: "splash-dh",
+          title: "Açılış 1 · Doğan Hece",
+          sub: "0–1.10 sn · Ufuk yayı çizilir, güneş doğar, zeytin noktası belirir",
+          logo: logos[0],
+          svgHtml: function () {
+            return '<svg width="112" height="112" viewBox="0 0 100 100" fill="none" aria-label="Solis Doğan Hece">' +
+              '<rect width="100" height="100" rx="22.5" fill="#FCF3E3"/>' +
+              '<path class="dh-arc" d="M 29 53 A 21 21 0 0 0 71 53" stroke="#D65A38" stroke-width="10" stroke-linecap="round"/>' +
+              '<circle class="dh-sun" cx="50" cy="42" r="12.5" fill="#F4B63D"/>' +
+              '<circle class="dh-dot" cx="65.5" cy="33.5" r="4.8" fill="#4B7048"/>' +
+            '</svg>';
+          }
+        },
+        {
+          id: "splash-gb",
+          title: "Açılış 2 · Günlük Basamak",
+          sub: "0–1.12 sn · 3 basamak ritmik yükselir, güneş hale dalgasıyla doğar",
+          logo: logos[2],
+          svgHtml: function () {
+            return '<svg width="112" height="112" viewBox="0 0 100 100" fill="none" aria-label="Solis Günlük Basamak">' +
+              '<rect width="100" height="100" rx="22.5" fill="#D25937"/>' +
+              '<rect class="gb-step-1" x="29.5" y="54" width="10" height="15" rx="5" fill="#FFF7EA"/>' +
+              '<rect class="gb-step-2" x="45" y="44" width="10" height="25" rx="5" fill="#FFF7EA"/>' +
+              '<rect class="gb-step-3" x="60.5" y="34" width="10" height="35" rx="5" fill="#FFF7EA"/>' +
+              '<circle class="gb-halo" cx="38" cy="36.5" r="8.2" fill="none" stroke="#FAC244" stroke-width="2.5"/>' +
+              '<circle class="gb-sun" cx="38" cy="36.5" r="8.2" fill="#FAC244"/>' +
+            '</svg>';
+          }
+        }
+      ];
+
+      const splashGrid = document.getElementById("splashGrid");
+      const splashTimers = {};
+      const greetingIndices = { "splash-dh": 0, "splash-gb": 1 };
+
+      splashConfigs.forEach(function (cfg) {
+        const card = document.createElement("article");
+        card.className = "splash-showcase-card";
+        card.innerHTML =
+          '<div style="width:100%">' +
+            '<h3 style="font-size:19px;font-weight:800">' + cfg.title + '</h3>' +
+            '<p style="font-size:13px;color:var(--text-secondary);margin-top:2px">' + cfg.sub + '</p>' +
+          '</div>' +
+
+          '<div class="splash-toolbar">' +
+            '<button class="play-btn" type="button" data-play="' + cfg.id + '">▶ Oynat</button>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+              '<button class="ctrl-btn" type="button" data-ptheme="' + cfg.id + '">Açık / Koyu</button>' +
+              '<button class="ctrl-btn ctrl-btn--olive" type="button" data-preduced="' + cfg.id + '" aria-pressed="false">Hareketsiz</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="phone-frame" id="frame-' + cfg.id + '" data-preview-theme="light" data-preview-reduced="false">' +
+            '<div class="phone-notch" aria-hidden="true"></div>' +
+
+            /* Alt Katman: Mini "Solis — Bugün" Ana Ekranı */
+            '<div class="mini-home">' +
+              '<div class="mini-home-top">' +
+                '<div style="display:flex;align-items:center;gap:8px">' +
+                  '<div class="icon-mask icon-mask--24 icon-mask--squircle" style="width:28px;height:28px">' + buildIconSvg(cfg.logo, { guide: false }) + '</div>' +
+                  '<strong style="font-size:14px">Solis · Bugün</strong>' +
+                '</div>' +
+                '<button class="mini-replay-btn" type="button" data-play="' + cfg.id + '">↻ Tekrar Oynat</button>' +
+              '</div>' +
+
+              '<div class="mini-home-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center">' +
+                  '<div>' +
+                    '<span style="font-size:10.5px;font-weight:800;color:#D45B38;letter-spacing:0.06em">SEVİYE 1</span>' +
+                    '<div style="font-size:18px;font-weight:800">Kayıp Turist</div>' +
+                    '<div style="font-size:12px;opacity:0.75;font-weight:600">35 / 50 XP · 4 gün seri</div>' +
+                  '</div>' +
+                  '<svg width="52" height="52" viewBox="0 0 52 52" style="transform:rotate(-90deg)">' +
+                    '<circle cx="26" cy="26" r="20" fill="none" stroke="rgba(212,91,56,0.16)" stroke-width="5"/>' +
+                    '<circle cx="26" cy="26" r="20" fill="none" stroke="#F4B942" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="37.7"/>' +
+                  '</svg>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="mini-home-card" style="border-color:#D45B38">' +
+                '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800">' +
+                  '<span style="color:#D45B38">A1 · SIRADAKİ DERS</span><span style="opacity:0.65">Süre yok</span>' +
+                '</div>' +
+                '<div style="font-size:18px;font-weight:800">İlk cümlen</div>' +
+                '<p style="font-size:12.5px;opacity:0.8">Basit bir İngilizce cümleyi doğru sırayla kur: kim, ne yapar, neyi.</p>' +
+                '<div style="padding:10px;border-radius:12px;background:#D45B38;color:#FFFFFF;text-align:center;font-size:13px;font-weight:800">Derse başla →</div>' +
+              '</div>' +
+
+              '<div class="mini-home-card">' +
+                '<div style="font-size:13.5px;font-weight:800">Otel İngilizcesi · Resepsiyon</div>' +
+                '<div style="font-size:12px;opacity:0.75">"Welcome to Solis Hotel. May I see your passport?"</div>' +
+              '</div>' +
+            '</div>' +
+
+            /* Üst Katman: Hareketli Açılış Ekranı */
+            '<div class="splash-overlay is-playing" id="overlay-' + cfg.id + '">' +
+              cfg.svgHtml() +
+              '<div class="splash-wordmark">' + solisWordmarkSvg("currentColor", cfg.logo.dotColor, 30) + '</div>' +
+              '<p class="splash-greeting" id="greet-' + cfg.id + '">' + greetings[greetingIndices[cfg.id]] + '</p>' +
+            '</div>' +
+          '</div>';
+
+        splashGrid.appendChild(card);
+      });
+
+      function playSplash(id, advanceGreeting) {
+        haptic(12);
+        clearTimeout(splashTimers[id]);
+        const overlay = document.getElementById("overlay-" + id);
+        const greetEl = document.getElementById("greet-" + id);
+
+        if (advanceGreeting) {
+          greetingIndices[id] = (greetingIndices[id] + 1) % greetings.length;
+          greetEl.textContent = greetings[greetingIndices[id]];
+        }
+
+        overlay.classList.remove("is-done", "is-playing");
+        void overlay.offsetWidth;
+        overlay.classList.add("is-playing");
+
+        /* ~1.75s sonra ana ekrana yumuşak geçiş */
+        splashTimers[id] = setTimeout(function () {
+          overlay.classList.add("is-done");
+        }, 1750);
+      }
+
+      document.querySelectorAll("[data-play]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          playSplash(btn.dataset.play, true);
+        });
+      });
+
+      document.querySelectorAll("[data-ptheme]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          haptic(10);
+          const frame = document.getElementById("frame-" + btn.dataset.ptheme);
+          const next = frame.getAttribute("data-preview-theme") === "light" ? "dark" : "light";
+          frame.setAttribute("data-preview-theme", next);
+        });
+      });
+
+      document.querySelectorAll("[data-preduced]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const frame = document.getElementById("frame-" + btn.dataset.preduced);
+          const next = frame.getAttribute("data-preview-reduced") !== "true";
+          frame.setAttribute("data-preview-reduced", String(next));
+          btn.setAttribute("aria-pressed", String(next));
+          playSplash(btn.dataset.preduced, false);
+        });
+      });
+
+      /* ======================================================================
+         4. ÜST KONTROL ÇUBUĞU ETKİLEŞİMLERİ
+         ====================================================================== */
+      document.querySelectorAll("[data-jump]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          haptic(10);
+          document.querySelectorAll("[data-jump]").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          const target = document.querySelector(btn.dataset.jump);
+          target && target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      document.getElementById("themeBtn").addEventListener("click", function () {
+        haptic(12);
+        withTransition(function () {
+          const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          root.setAttribute("data-theme", next);
+          document.querySelectorAll(".phone-frame").forEach(function (f) {
+            f.setAttribute("data-preview-theme", next);
+          });
+        });
+      });
+
+      const safeZoneBtn = document.getElementById("safeZoneBtn");
+      safeZoneBtn.addEventListener("click", function () {
+        haptic(10);
+        const next = root.getAttribute("data-safezone") !== "true";
+        root.setAttribute("data-safezone", String(next));
+        safeZoneBtn.setAttribute("aria-pressed", String(next));
+      });
+
+      const reducedBtn = document.getElementById("reducedBtn");
+      reducedBtn.addEventListener("click", function () {
+        const next = root.getAttribute("data-reduced") !== "true";
+        root.setAttribute("data-reduced", String(next));
+        reducedBtn.setAttribute("aria-pressed", String(next));
+      });
+
+      /* İlk yüklemede açılış ekranlarını 1 kez oynat */
+      playSplash("splash-dh", false);
+      playSplash("splash-gb", false);
+    })();
+  </script>
+</body>
+</html>

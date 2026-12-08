@@ -78,7 +78,7 @@ Dosya büyük: **asla tamamını okuma.** `grep -n` ile bölümü bul, sonra yal
 | 6 · Hareket vitrinindeki mikro-animasyonlar | ✅ `yeni/` içinde (iskelet görünümü yapılmadı: uygulamada gerçek bir yükleme anı yok; sekme göstergesi kayması yerine içerik geçişi var) |
 | 7 · Tasarımı çizilmemiş ekranlar: öğretmen paneli, mesajlar, ödev, karne, giriş, ayarlar (Claude'un eklediği aşama) | ✅ `yeni/` içinde |
 | Canlıya geçiş (web): dal `ege-gunesi` → kök `index.html` | ✅ 8 Ara 2026, sürüm 7.0. `yeni/` artık ana adrese yönlendiriyor. |
-| Canlıya geçiş (Android kabuğu): dalın `android/` klasörü (yeni simge, açık tema çubukları, `night()`/`bars()` köprüsü, titreşim izni) | ⏳ **bekliyor** — hiç derlenmedi, cihazda denenmedi. Depoda `APK_KEYSTORE_B64` yok: her derleme yeni anahtarla imzalanıyor (8 Ara'da doğrulandı), yani yeni APK eskisinin üstüne kurulmaz. Ufuk karar verince: önce sabit anahtar, sonra `android/` birleştirme, cihaz testi, sürüm 7.0 ile duyuru. |
+| Canlıya geçiş (Android kabuğu): yeni simge, açık tema çubukları, `night()`/`bars()` köprüsü, titreşim izni | 🔄 8 Ara 2026'da `main`'e alındı, APK sürümü 7.0. Cihaz testi Ufuk'ta (uygulamayı tek o kullanıyor). Depoda `APK_KEYSTORE_B64` yok: her derleme yeni anahtarla imzalanır, yeni APK eskisinin üstüne kurulmaz (önce eskisini silmek gerekir). |
 
 Her aşamanın kabulü: 375 px ve 1280 px genişlikte, açık ve koyu temada kontrol; `prefers-reduced-motion` desteği; Android WebView + iPhone Safari uyumu.
 Ders adımı, sınav ve kelime kartı oturumunda alt menü gizlenir, yerine sabit "Geri / Devam" çubuğu gelir. Emojiler tek çizgi ikonlarla değişir.

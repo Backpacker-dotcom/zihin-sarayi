@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#071117"));
+        webView.setBackgroundColor(Color.parseColor("#FAF6F0"));
         setContentView(webView);
 
         WebSettings s = webView.getSettings();
@@ -348,6 +348,50 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return "6.0";
             }
+        }
+
+        @JavascriptInterface
+        public String night() {
+            try {
+                int m = getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+                return m == android.content.res.Configuration.UI_MODE_NIGHT_YES ? "1" : "0";
+            } catch (Exception e) {
+                return "0";
+            }
+        }
+
+        @JavascriptInterface
+        public void bars(final String mode) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        boolean dark = "dark".equals(mode);
+                        int c = Color.parseColor(dark ? "#161311" : "#FAF6F0");
+                        android.view.Window w = getWindow();
+                        w.setStatusBarColor(c);
+                        w.setNavigationBarColor(c);
+                        if (webView != null) webView.setBackgroundColor(c);
+                        android.view.View d = w.getDecorView();
+                        int f = d.getSystemUiVisibility();
+                        if (dark) {
+                            f &= ~android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                        } else {
+                            f |= android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                        }
+                        if (Build.VERSION.SDK_INT >= 26) {
+                            if (dark) {
+                                f &= ~android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                            } else {
+                                f |= android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                            }
+                        }
+                        d.setSystemUiVisibility(f);
+                    } catch (Exception e) {
+                        // çubuk rengi değişmezse uygulama çalışmaya devam eder
+                    }
+                }
+            });
         }
 
         @JavascriptInterface

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solis · Doğan Hece: 100 birimlik çizim 108dp uyarlanabilir ikon alanına ölçeklenir; şekil ortadaki güvenli alanda kalır -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="1.08" android:scaleY="1.08">
+        <path
+            android:pathData="M29,53 A21,21 0 0 0 71,53"
+            android:strokeColor="#D65A38"
+            android:strokeWidth="10"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+        <path
+            android:pathData="M37.5,42 a12.5,12.5 0 1,0 25,0 a12.5,12.5 0 1,0 -25,0"
+            android:fillColor="#F4B63D" />
+        <path
+            android:pathData="M60.7,33.5 a4.8,4.8 0 1,0 9.6,0 a4.8,4.8 0 1,0 -9.6,0"
+            android:fillColor="#4B7048" />
+    </group>
+</vector>

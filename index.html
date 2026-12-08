@@ -973,6 +973,65 @@ main{animation:solisFade .22s ease both}
 .map-svg-bg path{stroke:var(--ink-muted);opacity:.38}
 .map-svg-bg path.on{stroke:var(--color-primary);opacity:.6}
 .fk-ex .xs{border:0;padding:0;background:none;box-shadow:none;margin:0}
+/* ================= EGE GÜNEŞİ · Aşama 4: Sınav ve sonuç ================= */
+.exbar{gap:10px}
+.exbar .back{display:inline-flex;align-items:center;gap:4px;flex:none}
+.extitle{font-weight:800;color:var(--ink-primary);text-align:center;font-size:14px;line-height:1.3}
+.exbar .badge{flex:none;font-variant-numeric:tabular-nums}
+.calm-band{display:flex;align-items:flex-start;gap:10px;background:var(--color-olive-soft);color:var(--color-olive);border-radius:var(--radius-md);padding:10px 14px;font-size:12.5px;font-weight:700;line-height:1.45;margin-bottom:14px}
+.calm-band .ic{flex:none;margin-top:1px}
+.dots{gap:7px;margin-bottom:14px}
+.dot{width:38px;height:38px;border-radius:var(--radius-sm);background:var(--bg-surface);border:1.5px solid var(--border-default);font-size:14px;font-weight:800;color:var(--ink-secondary);font-variant-numeric:tabular-nums;transition:transform var(--dur-fast) var(--ease-spring)}
+.dot:active{transform:scale(.92)}
+.dot.ok{background:var(--color-olive-soft);border-color:var(--color-olive);color:var(--color-olive)}
+.dot.cur{background:var(--color-primary);border-color:var(--color-primary);color:var(--ink-on-accent);box-shadow:0 2px 0 var(--color-primary-lip)}
+.qcardx{display:flex;flex-direction:column;gap:12px}
+.qcardx .badge{align-self:flex-start}
+.qcardx .qq{margin:0 0 2px;font-size:21px;font-weight:800;line-height:1.3}
+.qcardx .opt{margin-top:0}
+.opt.has-l{display:flex;align-items:center;gap:12px;padding:13px 14px}
+.optl{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg-subtle);color:var(--ink-secondary);font-style:normal;font-weight:800;font-size:13px}
+.opt.sel .optl{background:var(--color-primary);color:var(--ink-on-accent)}
+.qcardx input,.qcardx textarea{margin-top:0;border-width:2px;font-size:16px;font-weight:600;padding:15px 16px}
+.slots{border:2px dashed var(--border-lip);border-radius:var(--radius-md);background:var(--bg-subtle);gap:8px;padding:10px;margin:0}
+.slots.ok{border-color:var(--color-success);border-style:solid}
+.slots.no{border-color:var(--color-gentle-wrong);border-style:solid}
+.pool{gap:8px}
+.tile{padding:10px 15px;border-radius:var(--radius-md);background:var(--bg-surface);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip);font-size:15px;font-weight:700;color:var(--ink-primary);transition:transform var(--dur-fast) var(--ease-spring),opacity var(--dur-fast) ease}
+.tile:active{transform:translateY(2px);border-bottom-width:1.5px}
+.tile:disabled{opacity:.35;border-bottom-width:1.5px}
+.gapu{border-bottom-color:var(--color-primary)}
+.focus-footer .btn:disabled{opacity:.45}
+body.exam main{padding-bottom:calc(104px + var(--safe-bottom))}
+/* ---------- sonuç ---------- */
+.result-hero{background:linear-gradient(155deg,var(--bg-surface) 0%,var(--color-gold-soft) 100%);border-color:var(--color-gold);border-bottom-color:var(--color-gold-lip);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:20px 16px}
+.result-hero h3{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink-primary)}
+.result-hero p{margin:0}
+.result-ring{position:relative;width:118px;height:118px;display:grid;place-items:center}
+.result-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.rr-track{fill:none;stroke:var(--bg-subtle);stroke-width:9}
+.rr-fill{fill:none;stroke:var(--color-olive);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset var(--dur-xp-ring) var(--ease-smooth)}
+.result-ring b{position:relative;font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink-primary)}
+.result-sub{font-size:14px;font-weight:700;color:var(--ink-secondary)}
+.result-stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;width:100%;margin-top:4px}
+.rs{background:var(--bg-surface);border:1.5px solid var(--border-default);border-bottom:3px solid var(--border-lip);border-radius:var(--radius-md);padding:12px 6px;display:flex;flex-direction:column;gap:3px;align-items:center}
+.rs b{font-size:22px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.rs span{font-size:11.5px;font-weight:700;color:var(--ink-secondary);line-height:1.25}
+.rs.ok b{color:var(--color-olive)}.rs.ty b{color:var(--gold-ink)}.rs.no b{color:var(--color-gentle-wrong)}.rs.op b{color:var(--aegean-ink)}
+.rv{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start;background:var(--bg-surface);border:1.5px solid var(--border-default);border-left:4px solid var(--border-lip);border-radius:var(--radius-md);padding:11px 14px;margin:8px 0}
+.rv .rvi{grid-row:1 / span 3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg-subtle);color:var(--ink-secondary);margin-top:2px}
+.rv small,.rv b,.rv span{grid-column:2}
+.rv small{font-size:12px;color:var(--ink-secondary)}
+.rv b{font-weight:700}
+.rv span{font-size:13px;font-weight:600;color:var(--ink-secondary)}
+.rv.good{border-left-color:var(--color-olive)}.rv.good .rvi{background:var(--color-olive-soft);color:var(--color-olive)}
+.rv.ty{border-left-color:var(--color-gold);background:var(--color-gold-soft)}.rv.ty .rvi{background:var(--bg-surface);color:var(--gold-ink)}.rv.ty span{color:var(--gold-ink)}
+.rv.bad{border-left-color:var(--color-gentle-wrong);background:var(--color-gentle-wrong-soft)}.rv.bad .rvi{background:var(--bg-surface);color:var(--color-gentle-wrong)}.rv.bad span{color:var(--color-success)}
+.result-actions{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:14px}
+.result-actions .btn{margin:0}
+.wait-pamuk{display:grid;place-items:center;margin-bottom:6px}
+.rv.good,.rv.bad,.rv.ty,.rv.open{border-color:var(--border-default)}
+.rv.good{border-left-color:var(--color-olive)}.rv.ty{border-left-color:var(--color-gold)}.rv.bad{border-left-color:var(--color-gentle-wrong)}.rv.open{border-left-color:var(--color-aegean)}
 </style></head><body><div id="splash" aria-hidden="true"><svg width="112" height="112" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="22.5" fill="#FCF3E3"/><path class="dh-arc" d="M 29 53 A 21 21 0 0 0 71 53" stroke="#D65A38" stroke-width="10" stroke-linecap="round"/><circle class="dh-sun" cx="50" cy="42" r="12.5" fill="#F4B63D"/><circle class="dh-dot" cx="65.5" cy="33.5" r="4.8" fill="#4B7048"/></svg><div class="splash-wordmark"><svg class="solis-word" width="103" height="38" viewBox="0 0 136 50" fill="none" role="img" aria-label="Solis"><path d="M 30 14.5 C 27.5 11, 22.5 9.5, 17 9.5 C 10.8 9.5, 6.5 13, 6.5 17.8 C 6.5 23, 11.5 24.8, 19 26.2 C 26.5 27.6, 31.5 29.8, 31.5 35.2 C 31.5 40.5, 26.5 44, 19.2 44 C 12.8 44, 8 41.8, 5.8 38.2" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 44 31.5 A 12 12 0 1 0 68 31.5 A 12 12 0 1 0 44 31.5" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"/><path d="M 81 9 L 81 43.5" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"/><path d="M 95 21.5 L 95 43.5" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"/><circle cx="95" cy="11.5" r="3.8" fill="#F4B63D"/><g transform="translate(-11 0)"><path d="M 141 24 C 138.8 21, 134.8 19.5, 130 19.5 C 124.2 19.5, 120.5 22.4, 120.5 26.2 C 120.5 30.2, 124.8 31.5, 131 32.6 C 137.2 33.7, 141.5 35.4, 141.5 39.2 C 141.5 42.8, 137.2 44.5, 131 44.5 C 125.5 44.5, 121.5 42.8, 119.5 40" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="splash-greeting" id="splashGreeting"></div></div><script>(function(){var el=document.getElementById('splash');if(!el)return;var t0=Date.now(),ready=false,gone=false,red=false;
 try{red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 try{var h=new Date().getHours(),g=h>=5&&h<11?['Günaydın, bugün 5 dakikan var mı?','Güneş yükseldi, bugünkü adımın hazır.']:h>=11&&h<18?['Hoş geldin, 3 yeni cümleyle güne başla.','Vardiya öncesi kısa bir ısınmaya ne dersin?']:['İyi akşamlar, 2 dakikalık tekrar bile yeter.'];
@@ -8050,7 +8109,7 @@ function todayHead(){const m=T.uid?(me()||{}):null;let x='';
 function vToday0(){
   const due=dueList().length,left=Math.max(0,S.n-newToday()),nn=nextNew(left).length,k=known(),gi=nextG(),li=LESSONS.findIndex(x=>!(x.id in S.ls)),L=lvl(),tx=S.xd[today()]||0,dnL=Object.keys(S.ls||{}).length;
   const ringOff=(201*(1-Math.min(1,tx/50))).toFixed(1),hr=new Date().getHours();
-  const pose=tx>=50?'celebrate':(hr>=23||hr<5)?'sleep':'welcome',hello=hr>=5&&hr<11?'Günaydın!':hr>=11&&hr<18?'Hoş geldin!':'İyi akşamlar!';
+  const pose=tx>=50?'celebrate':(hr>=23||hr<5)?'sleep':'welcome',hello=hr>=5&&hr<11?'Günaydın!':hr>=11&&hr<18?'Hoş geldin!':hr>=18&&hr<23?'İyi akşamlar!':'İyi geceler!';
   const pmsg=tx>=50?'Bugünkü 50 XP hedefi tamam. Emeğine sağlık!':due?`${hello} ${due} kart tekrar bekliyor; önce onları bitirelim mi?`:li>=0?`${hello} Sıradaki dersin hazır: ${LESSONS[li].t}.`:`${hello} Bugün kısa bir tekrar bile yeter.`;
   const nextCard=li>=0
     ?`<div class="card next-lesson-card"><div class="nl-top"><span class="badge badge--primary">${LGN(LESSONS[li])}</span><span class="badge badge--soft">Sıradaki ders</span></div><div><h3>${esc(LESSONS[li].t)}</h3><p>${esc(LESSONS[li].can||LESSONS[li].s||'')}</p></div><button class="btn" onclick="openL(${li})">Derse başla ${ico('arrow','sm')}</button></div>`
@@ -8326,7 +8385,7 @@ function render(){const ae=document.activeElement,aid=ae&&ae.id&&/^f-/.test(ae.i
     v=V.as?vAnswerSheet():V.pr?vPrint():V.rep?vReport():V.kv&&T.uid?vKarneView():V.sess?vSess():V.tab=='today'?vToday():V.tab=='palace'?vPalace():V.tab=='gram'?vGram():V.tab=='otel'?vHotel():V.tab=='sinav'?vSinav():V.tab=='yaris'?vYaris():V.tab=='bulmaca'?vBulmaca():V.tab=='kutu'?vKutu():V.tab=='sor'?(T.uid?vSor():vToday()):V.tab=='panel'?vPanel():vRoad();
     if(V.sess||(V.tab=='sinav'&&V.ex&&!V.ex.done)||((V.tab=='yaris'||V.tab=='bulmaca')&&V.gm&&!V.gm.done))nav=false}
   if(v==='')return;const app=document.getElementById('app');app.className=!gate&&(V.tab=='panel'||V.pr)?'wide':'';
-  const tb=nav&&!!T.uid&&atRoot()&&V.tab!='today';if(tb)app.className+=' hasteam';app.innerHTML=`<main>${tb?teamBtn(false):''}${v}</main>`+(nav?navHtml():'');document.body.classList.toggle('hasnav',!!nav);document.body.classList.toggle('focus',!!(nav&&V.ls&&(V.ls.st>=0||V.ls.qi>=0||V.ls.full)));enFix(app);try{mapDraw()}catch(e){}
+  const tb=nav&&!!T.uid&&atRoot()&&V.tab!='today';if(tb)app.className+=' hasteam';app.innerHTML=`<main>${tb?teamBtn(false):''}${v}</main>`+(nav?navHtml():'');document.body.classList.toggle('hasnav',!!nav);document.body.classList.toggle('focus',!!(nav&&V.ls&&(V.ls.st>=0||V.ls.qi>=0||V.ls.full)));document.body.classList.toggle('exam',!gate&&V.tab=='sinav'&&!!V.ex&&!V.ex.done&&!V.ex.confirm);enFix(app);try{mapDraw()}catch(e){}
   if(aid){const e=document.getElementById(aid);if(e){e.focus();try{if(ss!=null)e.setSelectionRange(ss,se)}catch(x){}}}else{const a=document.getElementById('ans');if(a)a.focus()}
   badges()}
 function goBack(){if(V.as){V.as=null;render();return true}if(V.pr){V.pr=null;render();return true}if(V.rep){V.rep=null;render();return true}if(V.kv){V.kv=null;render();return true}if(V.st){if(typeof stStop=='function')stStop();V.st=null;render();return true}if(V.pzs){V.pzs=null;render();return true}if(V.rqf){V.rqf=null;render();return true}if(V.mv){V.mv=null;render();return true}if(V.mt){V.mt=null;render();return true}if(V.room!=null&&V.pal){V.room=null;render();return true}if(V.pal){V.pal=0;render();return true}if(V.dk){V.dk=null;render();return true}if(V.gm){V.gm=null;render();return true}if(V.ex){V.ex=null;render();return true}if(V.sess||V.g||V.ls||V.ot!=null||V.room!=null||(V.pn&&V.pn.sel)){V.sess=null;V.g=null;V.ls=null;V.ot=null;V.room=null;if(V.pn)V.pn.sel=null;render();return true}if(V.tab!='today'){go('today');return true}return false}
@@ -9307,29 +9366,33 @@ function exSubmit(){exDrop();const X=V.ex,items=X.qs.map((q,i)=>{const a=X.ans[i
   X.done=R;X.sent=!!T.uid;X.hid=hid;render();window.scrollTo(0,0);if(hid)confetti();else if(R.p!=null&&R.p>=70)confetti()}
 function vExamRun(){const X=V.ex,n=X.qs.length;
   if(X.done&&X.hid){const R=X.done;return `<div class="bar"><button class="back" onclick="V.ex=null;render()">‹ Sınavlar</button><span class="grow">${esc(R.t)}</span></div>
-    <div class="card center wait"><div class="big">📨</div><h3>Sınavın teslim edildi!</h3><p>${R.items.length} sorunun hepsi öğretmenine ulaştı.</p><p><b>Sonuçlar öğretmenin yayınlayınca açıklanacak.</b> Kaç aldığını, hangi soruyu doğru, hangisini yanlış yaptığını o zaman göreceksin. 🤞</p><p class="note">Açıklandığında Sınav sekmesinde bildirim görürsün.</p></div>
+    <div class="card center wait"><div class="wait-pamuk">${pamuk('welcome',92)}</div><h3>Sınavın teslim edildi!</h3><p>${R.items.length} sorunun hepsi öğretmenine ulaştı.</p><p><b>Sonuçlar öğretmenin yayınlayınca açıklanacak.</b> Kaç aldığını, hangi soruyu doğru, hangisini yanlış yaptığını o zaman göreceksin. 🤞</p><p class="note">Açıklandığında Sınav sekmesinde bildirim görürsün.</p></div>
     <button class="btn" onclick="V.ex=null;render()">Sınavlara dön</button>`}
-  if(X.done){const R=X.done;
+  if(X.done){const R=X.done,cTy=R.items.filter(it=>it.ok===true&&it.ty).length,cOk=R.items.filter(it=>it.ok===true).length-cTy,cNo=R.items.filter(it=>it.ok===false).length,cOp=R.items.length-cOk-cTy-cNo,RC=2*Math.PI*42;
+    const head=R.p==null?'Cevapların teslim edildi':R.p>=85?'Harika iş çıkardın!':R.p>=60?'İyi gidiyorsun!':'Bir tur daha, oturacak.';
     return `<div class="bar"><button class="back" onclick="V.ex=null;render()">‹ Sınavlar</button><span class="grow">${esc(R.t)}</span></div>
-    <div class="card center">${R.p!=null?`<div class="big">%${R.p}</div><h3>${R.c}/${R.n} doğru</h3>`:'<div class="big">✍</div>'}
-    ${R.open?`<p>${R.open} yazılı cevabın öğretmenin tarafından değerlendirilecek.</p>`:''}
+    <div class="card result-hero">${pamuk(R.p==null||R.p>=60?'celebrate':'think',84)}<h3>${head}</h3>
+    ${R.p!=null?`<div class="result-ring" role="img" aria-label="Yüzde ${R.p}"><svg viewBox="0 0 100 100"><circle class="rr-track" cx="50" cy="50" r="42"/><circle class="rr-fill" cx="50" cy="50" r="42" stroke-dasharray="${RC.toFixed(1)}" stroke-dashoffset="${(RC*(1-R.p/100)).toFixed(1)}"/></svg><b>%${R.p}</b></div><p class="result-sub">${R.c}/${R.n} doğru</p>`:''}
+    <div class="result-stats"><div class="rs ok"><b>${cOk}</b><span>Doğru</span></div>${cTy?`<div class="rs ty"><b>${cTy}</b><span>Küçük hata<br>(doğru sayıldı)</span></div>`:''}<div class="rs no"><b>${cNo}</b><span>Yanlış</span></div>${cOp?`<div class="rs op"><b>${cOp}</b><span>Yazılı</span></div>`:''}</div>
+    ${R.open?`<p class="note">${R.open} yazılı cevabın öğretmenin tarafından değerlendirilecek.</p>`:''}
     <p class="note">${X.sent?'Sonuç öğretmenine gönderildi.':'Sonuç bu cihazda kaydedildi.'}</p></div>
-    <h2>Cevapların</h2>${R.items.map((it,i)=>`<div class="rv ${it.ok===true?'good':it.ok===false?'bad':''}"><small>${i+1}. ${esc(it.q)}</small><b>${it.ok===true?'✓':it.ok===false?'✗':'✍'} ${esc(it.g||'— boş —')}</b>${it.ok===false?`<span>Doğrusu: ${esc(it.s)}</span>`:it.ty?`<span>Küçük yazım hatası, doğru sayıldı. Doğru yazılışı: ${esc(it.s)}</span>`:''}</div>`).join('')}
-    ${X.karne?`<button class="btn kbtn" onclick="openKarne('${T.uid||''}','${X.karne}')">🎓 Karnen çıktı! Hemen gör</button>`:''}<button class="btn ${X.karne?'ghost':''}" onclick="V.ex=null;render()">Sınavlara dön</button>`}
+    <h2>Soru detayları (${R.items.length} soru)</h2>${R.items.map((it,i)=>`<div class="rv ${it.ok===true?(it.ty?'ty':'good'):it.ok===false?'bad':'open'}"><i class="rvi">${ico(it.ok===true?'check':it.ok===false?'x':'msg','sm')}</i><small>${i+1}. ${esc(it.q)}</small><b>${esc(it.g||'— boş —')}</b>${it.ok===false?`<span>Doğrusu: ${esc(it.s)}</span>`:it.ty?`<span>Küçük yazım hatası, doğru sayıldı. Doğru yazılışı: ${esc(it.s)}</span>`:''}</div>`).join('')}
+    ${X.karne?`<button class="btn kbtn" onclick="openKarne('${T.uid||''}','${X.karne}')">🎓 Karnen çıktı! Hemen gör</button>`:''}<div class="result-actions"><button class="btn ${X.karne?'ghost':''}" onclick="V.ex=null;render()">Sınavlara dön</button><button class="btn ghost" onclick="go('today')">Bugün'e git</button></div>`}
   if(X.confirm){const empty=X.qs.filter((q,i)=>!filled(q,X.ans[i])).length;
     return `<div class="card center"><h3>Sınavı bitir</h3><p>${n-empty}/${n} soruyu cevapladın.${empty?` <b>${empty} soru boş.</b>`:''}</p>
     <button class="btn" onclick="exSubmit()">${T.uid?'Gönder':'Bitir'}</button><button class="btn ghost" onclick="V.ex.confirm=false;render()">Geri dön</button></div>`}
   const q=X.qs[X.i],a=X.ans[X.i],hint=/\(.+\)\s*$/.test(q.q||''),lab={mc:'Doğru olanı seç',gap:'Boşluğu doldur'+(hint?' · parantezdeki ipucuna bak':''),tr:'İngilizce yaz'+(hint?' · parantezdekiler yardımcı kelimeler':''),ord:'Kelimeleri sıraya diz',open:'Yazılı cevap · öğretmen değerlendirir'}[q.k];let body='';
   const Q=`<div class="qq">${hlQ(q.q).replace('___','<u class="gapu"></u>')}</div>`;
-  if(q.k=='mc')body=Q+q.o.map((o,k)=>`<button class="opt ${a===k?'sel':''}" onclick="exAns(${k});render()">${esc(o)}</button>`).join('');
+  if(q.k=='mc')body=Q+q.o.map((o,k)=>`<button class="opt has-l ${a===k?'sel':''}" onclick="exAns(${k});render()" aria-pressed="${a===k}"><i class="optl">${'ABCDEFGH'[k]||k+1}</i><span>${esc(o)}</span></button>`).join('');
   else if(q.k=='ord'){const o=exOrd(),used=new Set(X.ans[X.i]);body=Q+`<div class="slots">${X.ans[X.i].map((j,k)=>`<button class="tile" onclick="exUn(${k})">${esc(o.tok[j])}</button>`).join('')||'<span class="ph">Kelimelere sırayla dokun</span>'}</div><div class="pool">${o.pool.map(j=>`<button class="tile" ${used.has(j)?'disabled':''} onclick="exPick(${j})">${esc(o.tok[j])}</button>`).join('')}</div>`}
   else if(q.k=='open')body=`<div class="qq sm">${esc(q.q)}</div><textarea autocorrect="off" lang="en" spellcheck="false" id="f-ex-${X.i}" rows="9" placeholder="İngilizce yaz…" oninput="exAns(this.value)">${esc(a||'')}</textarea>`;
   else body=Q+`<input id="f-ex-${X.i}" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" lang="en" placeholder="${q.k=='tr'?(/\s/.test(String(q.q||'').replace(/\(.*\)\s*$/,'').trim())?'İngilizce cümleyi yaz…':'İngilizcesini yaz…'):'Cevabını yaz…'}" value="${esc(a||'')}" oninput="exAns(this.value)" onkeydown="if(event.key=='Enter')${X.i<n-1?'exGo(1)':'V.ex.confirm=true;render()'}">`;
   const dots=X.qs.map((qq,i)=>`<button class="dot ${i==X.i?'cur':''} ${filled(qq,X.ans[i])?'ok':''}" onclick="V.ex.i=${i};render()">${i+1}</button>`).join('');
-  return `<div class="bar"><button class="back" onclick="exQuit(this)">‹ Çık</button><span class="grow">${esc(X.t)}</span><span>${X.i+1}/${n}</span></div>
-  <div class="dots">${dots}</div><div class="card"><span class="tag">${lab}</span>${body}</div>
-  <div class="two">${X.i>0?`<button class="btn ghost" onclick="exGo(-1)">‹ Önceki</button>`:'<span></span>'}${X.i<n-1?`<button class="btn" onclick="exGo(1)">Sonraki ›</button>`:`<button class="btn" onclick="V.ex.confirm=true;render()">Bitir</button>`}</div>
-  <p class="note center">Süre yok. Cevaplarını istediğin kadar değiştirebilirsin; doğru cevaplar sınav bitince görünür.</p>`}
+  const phint=hint&&(q.k=='tr'||q.k=='gap')?`<div class="pamuk-hint">${pamuk('think',52)}<p>${q.k=='tr'?'Parantezdekiler yardımcı kelimeler; cümleyi onlarla kur.':'Parantezdeki ipucu doğru kelimeyi bulmana yardım eder.'}</p></div>`:'';
+  return `<div class="bar exbar"><button class="back" onclick="exQuit(this)">‹ Çık</button><span class="grow extitle">${esc(X.t)}</span><span class="badge badge--primary">${X.i+1}/${n}</span></div>
+  <div class="calm-band">${ico('sun')}<span>Süre yok. Cevaplarını istediğin kadar değiştirebilirsin; doğru cevaplar sınav bitince görünür.</span></div>
+  <div class="dots" role="group" aria-label="Sorular">${dots}</div><div class="card qcardx"><span class="badge badge--aegean">${lab}</span>${body}${phint}</div>
+  <div class="fnav focus-footer exfoot"><div class="focus-footer-inner"><button class="btn ghost" ${X.i>0?'':'disabled'} onclick="exGo(-1)">${ico('back','sm')} Önceki</button>${X.i<n-1?`<button class="btn" onclick="exGo(1)">Sonraki ${ico('arrow','sm')}</button>`:`<button class="btn" onclick="V.ex.confirm=true;render()">Bitir</button>`}</div></div>`}
 function unitCard(es,best){const name=es[0].un,L=es.filter(E=>E.lv<5),mix=es.find(E=>E.lv==5);
   const st=E=>{const b=best(E.key);return E.written?((S.exh||[]).some(x=>x.key==E.key)?'gönderildi':''):b!=null?'%'+b:''};
   const nx=L.find(E=>E.written?!(S.exh||[]).some(x=>x.key==E.key):(best(E.key)||0)<70);

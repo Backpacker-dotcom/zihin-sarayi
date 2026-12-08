@@ -73,8 +73,8 @@ Dosya büyük: **asla tamamını okuma.** `grep -n` ile bölümü bul, sonra yal
 | 1 · CSS değişkenleri (açık/koyu tema), tipografi, 24 ikon, Pamuk SVG bileşenleri | ✅ `yeni/` içinde |
 | 2 · Logo ("Doğan Hece"), açılış ekranı, navigasyon kabuğu (mobil 7 sekme / masaüstü yan menü) | ✅ `yeni/` içinde |
 | 3 · Bugün + Dersler + Ders Adımı | ✅ `yeni/` içinde |
-| 4 · Sınav + Sınav Sonucu | ⏳ **sıradaki** |
-| 5 · Otel İngilizcesi + Kelime Kartları + Yarış + Bulmaca (otel "Öğrendim"/ilerleme öğesi burada Ufuk'la netleşecek) | ⏳ |
+| 4 · Sınav + Sınav Sonucu | ✅ `yeni/` içinde |
+| 5 · Otel İngilizcesi + Kelime Kartları + Yarış + Bulmaca (otel "Öğrendim"/ilerleme öğesi burada Ufuk'la netleşecek) | ⏳ **sıradaki** |
 | 6 · Hareket vitrinindeki mikro-animasyonlar | ⏳ |
 | 7 · Tasarımı çizilmemiş ekranlar: öğretmen paneli, mesajlar, ödev, karne, giriş, ayarlar (Claude'un eklediği aşama) | ⏳ |
 
@@ -86,6 +86,7 @@ Tasarım teslim dokümanı Ufuk'un Google Drive'ında: "Solis — Tasarım Tesli
 Onaylanmış tasarım kararları:
 - Ders yıldızları, ünite sınavındaki en iyi puandan hesaplanır (kayıt yapısı değişmez): %85 ve üzeri 3, %60 ve üzeri 2, altı 1 yıldız; sınav yoksa boş yıldız.
 - Uygulamada ders kilidi yok; haritada bitmemiş dersler "açık" durak olarak görünür ve tıklanabilir (tasarımdaki kilitli durak kullanılmadı).
+- Sınavda boşluk doldurma soruları yazarak cevaplanır (tasarımdaki çip bankası için veri yok); sonuç ekranında "sınavı tekrar çöz" düğmesi eklenmedi (davranış değişikliği olurdu).
 - Tema tercihi `localStorage`'da `solis-theme` anahtarında (kayıt yapısının dışında); varsayılan "Sistem".
 - Kart düğmeleri uygulamanın gerçek puanlarını ve tekrar aralıklarını gösterir.
 - Öğretmen/owner sekmeleri (Panel, Kutu, Sor) telefonda tek bir **"Ekip"** düğmesi altında, masaüstünde yan menüde ayrı bir grup. Menü sıkışık olmamalı.

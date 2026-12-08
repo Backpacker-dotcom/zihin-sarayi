@@ -63,7 +63,8 @@ Dosya büyük: **asla tamamını okuma.** `grep -n` ile bölümü bul, sonra yal
 
 - Amaç: uygulama "eski" görünüyor; daha modern, canlı, eğlenceli bir görünüm. **Yalnızca görsel katman ve etkileşimler** yenilenir; iş mantığı, veri yapısı ve kayıt mekanizması aynen kalır.
 - İş akışı: Claude prompt yazar → Gemini örnek ekranlar tasarlar → çıkan HTML referans olarak gelir → Claude tasarımı çalışan uygulamaya uygular. Gemini gerçek `index.html`'i yeniden yazmaz. Ufuk, eksik bir şey olursa Claude'un Gemini sohbetine prompt yazıp kendisinin denemesine izin verdi.
-- Tasarım referansları (Ege Güneşi HTML/CSS/JS) `design-ref/` klasöründe tutulacaktı; **bu klasör depoda yok.** Renk, ölçü ve logo SVG'si Drive'daki teslim dokümanında; ekran HTML'leri gerekirse Ufuk'tan iste.
+- **Çalışma dalı: `ege-gunesi`.** Yeni tasarımın `index.html`'i, Android değişiklikleri (uyarlanabilir ikon, tema köprüsü), Gemini'nin beş referans HTML'i (`design-ref/`) ve aşama betikleri (`tools/ege-gunesi/`) bu dalda. `main`'deki `yeni/index.html`, o daldaki `index.html`'in kopyasıdır: aşama bitince `git show ege-gunesi:index.html > yeni/index.html` ile güncellenir.
+- Android değişiklikleri yalnızca dalda; APK canlıya geçiş günü derlenecek (cihazda henüz denenmedi). Geçişten önce `APK_KEYSTORE_B64` secret'ının tanımlı olduğunu kontrol et: yoksa her derleme yeni anahtarla imzalanır ve APK eskisinin üzerine kurulmaz.
 - Renk sistemi: `--color-primary` (gün batımı turuncusu), `--color-aegean` (Ege mavisi), altın vurgu; açık ve koyu tema değişkenleri `yeni/index.html` başında.
 - Yayın planı: tüm aşamalar `yeni/` önizlemesinde biter, sonra canlı uygulama ve APK **tek seferde** geçirilir. Aşama aşama canlıya alma yok.
 
@@ -71,8 +72,8 @@ Dosya büyük: **asla tamamını okuma.** `grep -n` ile bölümü bul, sonra yal
 |---|---|
 | 1 · CSS değişkenleri (açık/koyu tema), tipografi, 24 ikon, Pamuk SVG bileşenleri | ✅ `yeni/` içinde |
 | 2 · Logo ("Doğan Hece"), açılış ekranı, navigasyon kabuğu (mobil 7 sekme / masaüstü yan menü) | ✅ `yeni/` içinde |
-| 3 · Bugün + Dersler + Ders Adımı | ⏳ **sıradaki** |
-| 4 · Sınav + Sınav Sonucu | ⏳ |
+| 3 · Bugün + Dersler + Ders Adımı | ✅ `yeni/` içinde |
+| 4 · Sınav + Sınav Sonucu | ⏳ **sıradaki** |
 | 5 · Otel İngilizcesi + Kelime Kartları + Yarış + Bulmaca (otel "Öğrendim"/ilerleme öğesi burada Ufuk'la netleşecek) | ⏳ |
 | 6 · Hareket vitrinindeki mikro-animasyonlar | ⏳ |
 | 7 · Tasarımı çizilmemiş ekranlar: öğretmen paneli, mesajlar, ödev, karne, giriş, ayarlar (Claude'un eklediği aşama) | ⏳ |
@@ -83,7 +84,9 @@ Tasarımda olup veride karşılığı olmayan öğeler (kelime kartında IPA, 0,
 Tasarım teslim dokümanı Ufuk'un Google Drive'ında: "Solis — Tasarım Teslim Dokümanı (Claude Handoff).md".
 
 Onaylanmış tasarım kararları:
-- Ders yıldızları, ünite sınavındaki en iyi puandan hesaplanır (kayıt yapısı değişmez).
+- Ders yıldızları, ünite sınavındaki en iyi puandan hesaplanır (kayıt yapısı değişmez): %85 ve üzeri 3, %60 ve üzeri 2, altı 1 yıldız; sınav yoksa boş yıldız.
+- Uygulamada ders kilidi yok; haritada bitmemiş dersler "açık" durak olarak görünür ve tıklanabilir (tasarımdaki kilitli durak kullanılmadı).
+- Tema tercihi `localStorage`'da `solis-theme` anahtarında (kayıt yapısının dışında); varsayılan "Sistem".
 - Kart düğmeleri uygulamanın gerçek puanlarını ve tekrar aralıklarını gösterir.
 - Öğretmen/owner sekmeleri (Panel, Kutu, Sor) telefonda tek bir **"Ekip"** düğmesi altında, masaüstünde yan menüde ayrı bir grup. Menü sıkışık olmamalı.
 

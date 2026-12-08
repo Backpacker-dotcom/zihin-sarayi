@@ -92,4 +92,5 @@ Onaylanmış tasarım kararları:
 
 ### Açık konular
 
-- Ufuk İngilizceyi Türkçe deyimlerle düşündüğü için takılıyor ("bana asılıyor" gibi anlamları İngilizceye aktarmak). İleride buna yönelik bir bölüm iyi olabilir.
+- Ufuk İngilizceyi Türkçe deyimlerle düşündüğü için takılıyor ("bana asılıyor" gibi anlamları İngilizceye aktarmak). İlk adım: sesli hikâye **s7 "Word for Word"** (B1, 8 Ara 2026) bu konuyu işliyor. İleride ayrı bir deyim bölümü iyi olabilir.
+- Sesli hikâyeler `const STORIES=[` dizisinde (s1–s7). Yeni hikâye hem `index.html`'e hem `yeni/index.html`'e eklenmeli.

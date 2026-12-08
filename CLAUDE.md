@@ -74,8 +74,8 @@ Dosya büyük: **asla tamamını okuma.** `grep -n` ile bölümü bul, sonra yal
 | 2 · Logo ("Doğan Hece"), açılış ekranı, navigasyon kabuğu (mobil 7 sekme / masaüstü yan menü) | ✅ `yeni/` içinde |
 | 3 · Bugün + Dersler + Ders Adımı | ✅ `yeni/` içinde |
 | 4 · Sınav + Sınav Sonucu | ✅ `yeni/` içinde |
-| 5 · Otel İngilizcesi + Kelime Kartları + Yarış + Bulmaca (otel "Öğrendim"/ilerleme öğesi burada Ufuk'la netleşecek) | ⏳ **sıradaki** |
-| 6 · Hareket vitrinindeki mikro-animasyonlar | ⏳ |
+| 5 · Otel İngilizcesi + Kelime Kartları + Yarış + Bulmaca | ✅ `yeni/` içinde (otel "Öğrendim"/ilerleme çubuğu, yavaş dinleme ve rozet ilerleme çubukları yapılmadı: veri yok, Ufuk'un kararı bekleniyor) |
+| 6 · Hareket vitrinindeki mikro-animasyonlar | ⏳ **sıradaki** |
 | 7 · Tasarımı çizilmemiş ekranlar: öğretmen paneli, mesajlar, ödev, karne, giriş, ayarlar (Claude'un eklediği aşama) | ⏳ |
 
 Her aşamanın kabulü: 375 px ve 1280 px genişlikte, açık ve koyu temada kontrol; `prefers-reduced-motion` desteği; Android WebView + iPhone Safari uyumu.

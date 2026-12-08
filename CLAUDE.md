@@ -76,7 +76,8 @@ Dosya büyük: **asla tamamını okuma.** `grep -n` ile bölümü bul, sonra yal
 | 4 · Sınav + Sınav Sonucu | ✅ `yeni/` içinde |
 | 5 · Otel İngilizcesi + Kelime Kartları + Yarış + Bulmaca | ✅ `yeni/` içinde (otel "Öğrendim"/ilerleme çubuğu, yavaş dinleme ve rozet ilerleme çubukları yapılmadı: veri yok, Ufuk'un kararı bekleniyor) |
 | 6 · Hareket vitrinindeki mikro-animasyonlar | ✅ `yeni/` içinde (iskelet görünümü yapılmadı: uygulamada gerçek bir yükleme anı yok; sekme göstergesi kayması yerine içerik geçişi var) |
-| 7 · Tasarımı çizilmemiş ekranlar: öğretmen paneli, mesajlar, ödev, karne, giriş, ayarlar (Claude'un eklediği aşama) | ⏳ **sıradaki** |
+| 7 · Tasarımı çizilmemiş ekranlar: öğretmen paneli, mesajlar, ödev, karne, giriş, ayarlar (Claude'un eklediği aşama) | ✅ `yeni/` içinde |
+| Canlıya geçiş: dal → kök `index.html` + `android/`, APK derlemesi | ⏳ **sıradaki** (Ufuk'un onayıyla; önce `APK_KEYSTORE_B64` kontrolü, cihazda Android testi) |
 
 Her aşamanın kabulü: 375 px ve 1280 px genişlikte, açık ve koyu temada kontrol; `prefers-reduced-motion` desteği; Android WebView + iPhone Safari uyumu.
 Ders adımı, sınav ve kelime kartı oturumunda alt menü gizlenir, yerine sabit "Geri / Devam" çubuğu gelir. Emojiler tek çizgi ikonlarla değişir.

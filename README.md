@@ -63,6 +63,17 @@ Yöneticinin (owner) kendi sınav sonuçları, ilerlemesi, günün yarışması 
 
 > `database.rules.json` güncellendi; Firebase'e yeniden yapıştırıp Publish edin.
 
+## 7.0 · Ege Güneşi tasarımı
+
+- **Yeni görsel dil:** sıcak açık tema ve koyu tema (Ayarlar › Görünüm: Sistem / Açık / Koyu), yeni "Doğan Hece" logosu ve açılış ekranı, maskot Pamuk, tek çizgi ikon seti.
+- **Gezinme:** telefonda 7 sekmeli alt menü ve "Ekip" düğmesi, geniş ekranda yan menü. Ders, sınav ve kart oturumlarında alt menü gizlenir.
+- **Ekranlar:** Bugün, ders yolu haritası, ders adımları, sınav ve sınav sonucu, Otel İngilizcesi, çevrilen kelime kartları, Yarış (lig kürsüsü, rozet süzgeci), Bulmaca, panel, mesajlar, Hocaya Sor ve ayarlar yenilendi.
+- **Hareket:** doğru/yanlış cevap, XP, yeni unvan, rozet, gün serisi ve ders bitişi için kısa animasyonlar; telefonda "hareketi azalt" açıksa kapalıdır.
+- **İçerik (6.0.1–6.0.3):** yazma sorularında küçük yazım hatası toleransı, yeni sesli hikâye "Word for Word", yedi yeni kelime avı bulmacası.
+- İş mantığı, kayıt yapısı ve Firebase veri yolları aynıdır; `database.rules.json` değişmedi.
+
+> Android uygulamasının kabuğu (simge, çubuk renkleri, titreşim) bu sürümde değişmedi; yeni tasarım kurulu uygulamada da kendiliğinden görünür.
+
 ## 6.0 · Solis yenilemesi ve hata ayıklama
 
 - **Yeni marka & tasarım:** Özel SOLIS SVG amblemi, tek çizgi kalınlığında vektör ikon seti, dairesel XP halkalı Bento ana ekran, gradyan alan dolgulu SVG grafikler ve 4 kademeli çalışma ısı haritası.

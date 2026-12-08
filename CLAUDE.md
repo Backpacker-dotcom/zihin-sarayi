@@ -66,7 +66,7 @@ Dosya büyük: **asla tamamını okuma.** `grep -n` ile bölümü bul, sonra yal
 - **Çalışma dalı: `ege-gunesi`.** Yeni tasarımın `index.html`'i, Android değişiklikleri (uyarlanabilir ikon, tema köprüsü), Gemini'nin beş referans HTML'i (`design-ref/`) ve aşama betikleri (`tools/ege-gunesi/`) bu dalda. `main`'deki `yeni/index.html`, o daldaki `index.html`'in kopyasıdır: aşama bitince `git show ege-gunesi:index.html > yeni/index.html` ile güncellenir.
 - Android değişiklikleri yalnızca dalda; APK canlıya geçiş günü derlenecek (cihazda henüz denenmedi). Geçişten önce `APK_KEYSTORE_B64` secret'ının tanımlı olduğunu kontrol et: yoksa her derleme yeni anahtarla imzalanır ve APK eskisinin üzerine kurulmaz.
 - Renk sistemi: `--color-primary` (gün batımı turuncusu), `--color-aegean` (Ege mavisi), altın vurgu; açık ve koyu tema değişkenleri `yeni/index.html` başında.
-- Yayın planı: tüm aşamalar `yeni/` önizlemesinde biter, sonra canlı uygulama ve APK **tek seferde** geçirilir. Aşama aşama canlıya alma yok.
+- Yayın planı: tüm aşamalar `yeni/` önizlemesinde bitti; web tarafı 8 Ara 2026'da canlıya alındı (7.0). Android kabuğu ayrı adım olarak bekliyor (aşağıdaki tablo). Bundan sonra canlı değişiklikler doğrudan kök `index.html`'de yapılır; `ege-gunesi` dalı tasarım araçları (`tools/ege-gunesi/`, `design-ref/`) için arşivdir.
 
 | Aşama | Durum |
 |---|---|
@@ -77,7 +77,8 @@ Dosya büyük: **asla tamamını okuma.** `grep -n` ile bölümü bul, sonra yal
 | 5 · Otel İngilizcesi + Kelime Kartları + Yarış + Bulmaca | ✅ `yeni/` içinde (otel "Öğrendim"/ilerleme çubuğu, yavaş dinleme ve rozet ilerleme çubukları yapılmadı: veri yok, Ufuk'un kararı bekleniyor) |
 | 6 · Hareket vitrinindeki mikro-animasyonlar | ✅ `yeni/` içinde (iskelet görünümü yapılmadı: uygulamada gerçek bir yükleme anı yok; sekme göstergesi kayması yerine içerik geçişi var) |
 | 7 · Tasarımı çizilmemiş ekranlar: öğretmen paneli, mesajlar, ödev, karne, giriş, ayarlar (Claude'un eklediği aşama) | ✅ `yeni/` içinde |
-| Canlıya geçiş: dal → kök `index.html` + `android/`, APK derlemesi | ⏳ **sıradaki** (Ufuk'un onayıyla; önce `APK_KEYSTORE_B64` kontrolü, cihazda Android testi) |
+| Canlıya geçiş (web): dal `ege-gunesi` → kök `index.html` | ✅ 8 Ara 2026, sürüm 7.0. `yeni/` artık ana adrese yönlendiriyor. |
+| Canlıya geçiş (Android kabuğu): dalın `android/` klasörü (yeni simge, açık tema çubukları, `night()`/`bars()` köprüsü, titreşim izni) | ⏳ **bekliyor** — hiç derlenmedi, cihazda denenmedi. Depoda `APK_KEYSTORE_B64` yok: her derleme yeni anahtarla imzalanıyor (8 Ara'da doğrulandı), yani yeni APK eskisinin üstüne kurulmaz. Ufuk karar verince: önce sabit anahtar, sonra `android/` birleştirme, cihaz testi, sürüm 7.0 ile duyuru. |
 
 Her aşamanın kabulü: 375 px ve 1280 px genişlikte, açık ve koyu temada kontrol; `prefers-reduced-motion` desteği; Android WebView + iPhone Safari uyumu.
 Ders adımı, sınav ve kelime kartı oturumunda alt menü gizlenir, yerine sabit "Geri / Devam" çubuğu gelir. Emojiler tek çizgi ikonlarla değişir.
